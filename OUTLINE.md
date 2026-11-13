@@ -1,10 +1,11 @@
 # Project Outline — Freight Charging Hubs in Export-Constrained Pockets
 
-*ENERGY 176/276 · Fall 2026 · K. Hartfelder + partner*
+*ENERGY 176/276 · Fall 2026 · K. Hartfelder + A. Zhao*
 
-**Deadlines.** Pitch slides due **5:00 PM Tue 10/27** (.pptx preferred). 5-minute
-recorded Zoom presentation **10/28**. Poster session **Wed 12/4, 1:30–2:50 PM,
-Packard / Bytes Cafe**.
+*Last updated 2026-11-13. Repo: `github.com/kelsey-hartfelder/freight-flexibility`*
+
+**Deadlines.** Pitch slides and presentation — **delivered 10/28**. Poster session
+**Wed 12/4, 1:30–2:50 PM, Packard / Bytes Cafe**.
 
 **Pitch rubric (20 pts).** Need 4 · Approach 6 · Benefit 4 · Collaboration 3 ·
 Presentation 3. Approach is the heaviest line.
@@ -167,6 +168,7 @@ siting instead of generation siting.
 | Curtailment exposure | CAISO OASIS | Where surplus strands |
 | Shift factor $-\psi_{l,n}$ on binding lines | ISF matrix, built from network data ([L7 §2](../Study/L7-ShiftFactorsPlanning.md)) | Whether load here unloads or overloads the line |
 | Thermal headroom under N-1 | LODF screen, built from the same matrix ([L7 §3–4](../Study/L7-ShiftFactorsPlanning.md)) | Whether the node can host the hub |
+| Pocket shortlist | CAISO outage report × Caltrans truck counts × CEC substations (Alice) | Which pockets are worth screening at all |
 | Freight demand | FAF5 × Caltrans truck AADT | Whether trucks pass through |
 | Siteability | Parcel size, highway access, substation distance | Whether it can be built |
 
@@ -175,8 +177,16 @@ confidential. You build them from the network's branch reactances and topology. 
 notebook `Power Flow Lab/ENERGY276-DCPF-simple.ipynb` already inverts the reduced
 B-matrix, which is the hard part; the ISF matrix is one step past that, and every LODF
 follows from the ISFs by superposition
-([L7 §3](../Study/L7-ShiftFactorsPlanning.md)). So the real source is the RTS-GMLC
-branch table.
+([L7 §3](../Study/L7-ShiftFactorsPlanning.md)). The source is the **WECC240 branch
+table** (§6) — real reactances on a reduced model of the real network.
+
+**Report the screen the way a real study reports it** ([L12 §5](../Study/L12-LargeLoadInterconnection.md)):
+three columns, *before load / with load / with remedy*, one row per monitored case.
+Label every violation **caused** (the hub creates it, and under cost causation it is
+assignable to us) or **inherited** (already over rating before the hub arrives, and
+the hub only worsens it). L12 says the inherited case is where most large-load cost
+disputes actually live. Appendix A's RAS list tells us which pocket constraints are
+pre-existing.
 
 **Include a status-quo site** chosen on freight demand alone, ignoring the grid. That
 is how siting is done today. Without a baseline that can lose, every candidate wins
@@ -198,9 +208,14 @@ connection.
 | **No solar/storage** | Same hubs, grid-only — isolates what solar + battery buy you |
 | **Sizing sweep** | Solar and battery sizes varied at the best node |
 
-**Model:** PyPSA, chronological hourly dispatch over representative days (12 days by
-k-medoids on net load, or 4 seasons × 3 day types). PyPSA is load-bearing — curtailment
-and congestion results need a model that can actually curtail.
+**Model:** a **single-node hourly PyPSA model** — charging load, on-site solar, a
+battery, and a grid link with a capacity limit. A hub is one node, so the sizing
+question needs nothing bigger, and an hourly single-node model is finer in time and
+faster to build than any network run. Chronological dispatch over representative days
+(12 days by k-medoids on net load, or 4 seasons × 3 day types).
+
+*PyPSA-USA was considered and dropped:* its snakemake workflow is a week of setup and
+its output resolution is wrong for us (see `docs/network-notes.md`).
 
 **Outputs per case:** required interconnection MW, peak grid draw, load factor,
 curtailment absorbed (MWh), solar self-consumption, flows and binding hours on target
@@ -217,8 +232,11 @@ Each surviving design must pass, not score:
 
 | Check | Standard | Source |
 |---|---|---|
-| **N-1 and N-1-1 contingency** | No post-contingency overload. Report loading as % of emergency rating, base vs. each case | NERC TPL Table 1, [L6 §5](../Study/L6-PowerFlow.md) |
-| **Adequacy not degraded** | ΔLOLE and ΔEUE ≈ 0 or better | COPT code from `PSETS/PSET 2 - Reliability/` |
+| **N-1 and N-1-1 contingency** | No post-contingency overload. Report loading as % of **rateC** (emergency rating), base vs. each case. Runs on WECC240 | NERC TPL Table 1, [L6 §5](../Study/L6-PowerFlow.md) |
+| **Adequacy not degraded** | ΔLOLE and ΔEUE ≈ 0 or better. Zonal — needs no topology | COPT code from `PSETS/PSET 2 - Reliability/` |
+
+The two gates run on different systems. Security needs branch topology and lives on
+WECC240; adequacy is zonal and runs anywhere. Say which is which.
 
 The adequacy check reuses the COPT → LOLP → LOLE machinery already written for
 PSET 2 ([L4](../Study/L4-ReliabilityEvaluation.md)). Adding a hub raises load and
@@ -243,14 +261,27 @@ build-out in the pocket, freight electrification pace, discount rate.
 
 Report everything as a **difference from the status-quo site**.
 
+As delivered on the 10/28 deck:
+
 | Metric evaluated | Benefit / outcome |
 |---|---|
+| **Δ Post-contingency loading on the binding line** (% of emergency rating, base vs. candidate) | Adding load frees headroom instead of consuming it — the mechanism made measurable |
+| **Δ Curtailment** (MWh/yr) | Renewable energy used instead of spilled, with no new generation built |
 | **Interconnection capacity required** (MW) vs. hub charging power | A 20 MW hub may need only a ~6 MW grid connection — cheaper, faster interconnection |
 | **Peak grid draw and load factor** (MW, %) | Flatter, smaller connection puts less stress on the network |
-| **Δ Curtailment** (MWh/yr) | Renewable energy used instead of spilled, with no new generation built |
-| **Avoided interconnection cost** ($/yr, annualized) | Capital avoided on the hub's own grid connection, benchmarked against the cost shares in [L3 §4](../Study/L3-TechnologiesInterconnection.md) |
-| **Corridor nodes that can host the hub** (count, at full charging power vs. with solar + battery) | A smaller connection widens where hubs can go at all — the grid stops dictating siting |
-| **Solar self-consumption** (%) | Less grid energy needed per truck charged |
+
+**Open gap:** the Approach slide ranks on **congestion relieved** and nothing measures
+it. Add it as a fifth metric — binding hours and redispatch on the target lines, not
+LMP spreads ([L10 §2](../Study/L10-EconomicTransmissionPlanning.md)) — or drop it from
+the ranking.
+
+**Dropped, recorded so we do not re-argue them:**
+
+| Metric | Why |
+|---|---|
+| Avoided interconnection cost ($/yr) | No defensible $/kW exists for *load* interconnection, and NREL's EVI-X explicitly excludes grid upgrade costs. Would need the Kevala substation and feeder tables in the DOE Multi-State Transportation Electrification Impact Study. Revive only if those come together |
+| Corridor nodes that can host the hub (count) | Needs the two-pass screen explained first, and there was no slide space. **Keep for the poster** — it is exactly the result a station-design project cannot produce |
+| Solar self-consumption (%) | Partly duplicates peak grid draw |
 
 **Reliability rows — reported as gates, not benefits:**
 
@@ -266,29 +297,58 @@ PM co-benefits, if included, are post-processing estimates — not model outputs
 
 ## 6. Test system, tools, data
 
-**Anchor case:** an export-constrained pocket on the Central Valley corridor
-(I-5 / SR-99). Freight and curtailment overlap most tightly there, and the ACF drayage
-repeal does not touch it.
+**Network: WECC240** — `data/raw/wecc240[4].m`, supplied by the professor. A reduced
+243-bus model of the Western Interconnection, converted from PSS/E by MATPOWER 5.1.
+451 branches, 230 generators. **Area 2 is California**: 142 buses, 45.1 GW.
 
-**For the 10/27 pitch:** extend the 6-bus case you already have. Take
-`Power Flow Lab/6BusCase_networkdata.xlsx`, add a solar generator behind an
-export-constrained line, and show a hub inside the pocket versus outside it. One
-slide, two numbers. A working model at pitch time beats a bigger one that is not
-built.
+All three candidate pockets are distinct, correctly named buses, and **Path 15 is
+explicitly modelled** as Los Banos ↔ Gates ↔ Midway:
 
-**For the 12/4 poster:** RTS-GMLC (NREL/GridMod, on GitHub). 73 buses, bus
-coordinates, a full year of hourly wind, solar, and load. Geography is
-synthetic-Southwest, so corridor freight has to be stylized — say so.
+| Pocket | Buses in WECC240 |
+|---|---|
+| **Altamont / Tesla** (rank 1) | `TESLA` 500 (3903), `TESLA` 230 (3923), `TRACY` 500 (8002), `TRACYPMP` 230 (8005), `NEWARK` 230 (3203) |
+| **Westside Kern–Kings** (rank 2) | `MIDWAY` 500 (3803), `MIDWAY` 230 (3805), `MIDWAY1`–`MIDWAY6` 500 kV (3892–3897) |
+| **Pacheco / Los Banos** (rank 3) | `LOSBANOS` 500 (3901), `LOSBANOS` 230 (3917), `GATES` 500/230, `PANOCHE` 230, `MOSSLAND`, `METCALF` |
+
+**Three things to fix before the ISF code runs on it:**
+
+1. **Nine branches have `x = 0`** — zero-impedance jumpers. `1/x` blows up the
+   B-matrix. Merge those bus pairs or substitute 1e-5 pu. This bites first.
+2. **`rateA` is zero on every branch.** The PSS/E conversion did not populate normal
+   ratings. Use **`rateC`**, the short-term emergency rating — 250–3,600 MVA,
+   populated on 172 of 236 California transmission branches. That is the right one
+   anyway, since our metric is % of emergency rating. The 64 unrated branches cannot
+   be monitored in the N-1 screen; say so.
+3. **There is no belly hour.** The file is a single heavy-load PSS/E snapshot
+   (142.7 GW total). Construct the high-solar / low-load condition the way
+   `analysis/mechanism_6bus.py` already does.
+
+**Caveat for the poster:** WECC240 is a *reduced* model — each bus is an equivalenced
+aggregation, so a shift factor refers to an equivalent node, not a physical busbar.
+The file header reads "preliminary draft, research only." Cite it that way.
+
+**The 6-bus case stays** (`analysis/mechanism_6bus.py`) as the clean teaching figure:
+base 94.4% → 71.8% at the favourable node → 104.9% at the unfavourable one. Principle
+on a small network, application on WECC240.
+
+**Considered and rejected**, recorded so we do not revisit them:
+
+| Candidate | Why not |
+|---|---|
+| RTS-GMLC | Synthetic-Southwest geography; WECC240 is the real network |
+| 33-bus PyPSA-USA (`elec_s75_c33…nc`) | Transport model — zero lines, no reactances, and all three pockets fall inside one bus (`p9`, 109.5 TWh). See `docs/network-notes.md` |
+| `case_ACTIVSg2000` | Synthetic 2000-bus Texas grid, no California |
 
 ### Tools
 
 | Task | Tool |
 |---|---|
+| Shift factors, LODFs, N-1 screen | NumPy on the WECC240 branch table, extending `mechanism_6bus.py` |
+| Hub sizing sweep | **PyPSA**, single node, hourly |
 | Geospatial screening | GeoPandas or QGIS |
 | Poster map | ArcGIS Pro (optional polish) |
-| Power flow + dispatch | **PyPSA** — load-bearing |
-| Shift factors | NumPy, extending the DCPF notebook |
 | Adequacy check | Existing PSET 2 COPT code |
+| MATPOWER case reading | Plain Python — a `.m` case is a text file; MATLAB is not needed |
 
 *Google Earth Engine is not needed — it is for raster and satellite data; ours is
 vector and tabular.*
@@ -297,8 +357,12 @@ vector and tabular.*
 
 | Need | Source |
 |---|---|
-| Curtailment, prices, congestion | CAISO OASIS; daily renewables reports |
-| Network + hourly renewables | RTS-GMLC |
+| Network topology, reactances, ratings | **WECC240** (`data/raw/wecc240[4].m`) |
+| Pocket shortlist | CAISO transmission-induced outage report — GWh figures are capacity-unavailable × hours, an **upper bound** |
+| Constraint timeline | CAISO Transmission Plan **Appendix A** — RAS schemes and near-term rating upgrades |
+| Truck volumes by site | Caltrans truck AADT (five-axle counts) |
+| Substations and lines | CEC transmission layer (~2019 vintage) |
+| Economic curtailment, congestion | CAISO OASIS nodal LMP congestion components — **still needed** |
 | Forced outage rates | NERC GADS class averages; RTS-GMLC unit data |
 | Technology cost | NREL ATB — `ATB2024_LCOE_2022-2040.csv` already in hand |
 | Freight flows | FHWA FAF5 |
@@ -321,7 +385,8 @@ equipment cost and deployment pace are uncertain. Acceptable for a 2030–2035 h
 | [L6 — Power Flow](../Study/L6-PowerFlow.md) | DC power flow (§3) — the engine under PyPSA. §5 NERC TPL Table 1 defines the N-1 gate |
 | [L4 — Reliability Evaluation](../Study/L4-ReliabilityEvaluation.md) | COPT and LOLE for the adequacy check (§3), and the LOLE/EUE trade-off (§5) |
 | [L8 — Resource Adequacy](../Study/L8-ResourceAdequacy.md) | Deliverability (§2) and the "export vs. import constrained" distinction. Storage coupling (§4) |
-| [L11 — Policy-Driven Planning](../Study/L11-PolicyDrivenPlanning.md) | How network upgrades get assigned and priced — LDNU/ADNU (§3), self-funded upgrades and TPD zones (§5). Underpins the avoided interconnection cost metric. §3 names **Fresno** as a study area with zero available capacity |
+| [L11 — Policy-Driven Planning](../Study/L11-PolicyDrivenPlanning.md) | How network upgrades get assigned and priced — LDNU/ADNU (§3), self-funded upgrades and TPD zones (§5). §3 names **Fresno** as a study area with zero available capacity |
+| [L12 — Large Load Interconnection](../Study/L12-LargeLoadInterconnection.md) | **The closest lecture to this project.** §5 is a large-load study procedure: the inputs, the five-axis scenario matrix, the four-step method, and the *before / with load / with remedy* result format with **caused vs. inherited** violations. §6 — "load stops being an input and becomes a resource" — is our thesis in the professor's own words. §5 also notes real studies are AC, not DC: our scope answer is that Stage 1 is a **thermal** screen, which is what DC is for and what CAISO's PoI heatmaps use |
 
 **For specific slides:**
 
@@ -334,24 +399,68 @@ equipment cost and deployment pace are uncertain. Acceptable for a 2030–2035 h
 | [L10 — Economic Transmission Planning](../Study/L10-EconomicTransmissionPlanning.md) | **Congestion defined precisely** (§2): a dispatch phenomenon, not a price one — price separation is the signature, the substance is that the wrong generators are running. Report congestion relief that way, not as LMP spreads |
 | [L9&10 deck](../Lectures/ENERGY176276-9&10-PCM.pptx) | **Slide 1 is the project rubric.** |
 
-**If short on time, read:** L7 §2 and §5 → L6-PowerFlow §5 → L4 §3 → L8 §2 → L3 §4 → L11 §5.
+**If short on time, read:** L12 §5 → L7 §2 and §5 → L6-PowerFlow §5 → L4 §3 → L8 §2 → L11 §5.
 
 ---
 
-## 8. Open questions
+## 8. Division of labour
 
-1. **Adequacy or security?** Confirm which reliability check the professor wants
-   emphasized — probabilistic adequacy (LOLE/EUE) or deterministic security
-   (N-1/TPL). We currently carry both as gates.
-2. **Was a topic registered earlier in the quarter?** If so, reconcile this outline
-   with it.
-3. **The syllabus is not in the course folder.** Check the Approach slide against it
-   if it names required models.
-4. **Report or poster only** for the final deliverable?
+Roles as of **2026-11-13**. These have shifted since the pitch deck, where Alice led
+modelling and Kelsey led geospatial siting.
+
+| | Kelsey | Alice |
+|---|---|---|
+| **Now** | Charging load profiles | Geospatial siting |
+| **Next** | WECC240 shift-factor screen, reliability gates, L12 study framing | Hub sizing model, curtailment validation |
+| **Done** | 6-bus mechanism figure, curtailment trend chart, repo | Pocket ranking, freight overlay, Appendix A cross-check, workbook |
+
+### Kelsey — charging load profiles
+
+Deliverable: an **8,760-hour MW profile per depot**, scaled to hub size, saved as CSV
+for the sizing model. Everything in Stage 2 keys off this, so it is on the critical
+path. Sources are in §6 — NREL FleetDNA, NACFE *Run on Less*, EVI-X.
+
+Two things decide the shape:
+
+- **Duty cycle mix.** Drayage dwells and charges overnight; regional haul takes midday
+  top-ups. The mix decides whether the hub's draw lines up with the pocket's surplus.
+- **Whether the anchor pocket is solar or wind.** **Altamont is wind** — Mulqueeney
+  Ranch, Golden Hills and Vasco. Altamont Pass wind is thermally driven and peaks late
+  afternoon into evening, not midday. If Altamont stays the anchor, the
+  overnight-charging story gets *stronger* than the pitch claimed, but the
+  midday-solar-belly framing has to change. **Settle this before building the
+  profile** — it decides the whole shape.
+
+### Alice — geospatial siting
+
+Continuing from the pocket ranking: validating the pockets against economic
+curtailment, choosing the depot site within each pocket, and maintaining the
+Appendix A constraint timeline.
+
+### Working agreement
+
+- The repo is the shared source of truth. The workbook is binary — **one editor at a
+  time**.
+- Branch for anything that touches another person's files.
 
 ---
 
-## 9. Pitch deck — 7 slides
+## 9. Open questions
+
+1. **Is the anchor pocket wind or solar?** Altamont is wind. This changes the
+   charging-profile shape and the framing. Blocking — see §8.
+2. **Does the constraint show up in WECC240 in a belly hour?** The pocket buses exist;
+   whether Path 15 or the Tesla-area lines actually bind under high solar and low load
+   has not been tested. Blocking for Stage 1.
+3. **Do the pocket rankings survive economic curtailment?** The ranking rests on
+   outage GWh, which is an upper bound. Alice to validate against OASIS.
+4. **Adequacy or security?** Which reliability check the professor wants emphasized.
+   We carry both as gates; they now run on different systems (§4, Stage 3).
+5. **Report or poster only** for the final deliverable?
+
+---
+
+## 10. Pitch deck — 7 slides
 
 | # | Slide | Rubric line |
 |---|---|---|
@@ -369,11 +478,15 @@ versus outside it.
 
 ### Timeline
 
-- **10/26–10/27** — 6-bus demo; build deck; submit by 5 PM 10/27
-- **10/28** — present; ask the adequacy-vs-security question
-- **Late Oct–mid Nov** — RTS-GMLC into PyPSA; baseline dispatch; ISF/LODF matrices;
-  screening layers
-- **Mid Nov** — run and document the screen; fix the shortlist
-- **Mid–late Nov** — Stage 2 sizing sweeps; Stage 3 reliability gates
-- **Late Nov** — poster design
-- **12/4** — poster session
+- ~~**10/27–10/28**~~ — pitch deck and presentation. **Done.**
+- ~~**Early Nov**~~ — pocket screening, freight overlay, Appendix A check, repo.
+  **Done.**
+- **11/13–11/18** — WECC240 reader and ISF port; fix zero-x branches and ratings;
+  build the belly-hour snapshot. Charging load profiles in parallel.
+- **11/18–11/23** — run and document the Stage 1 screen on WECC240; settle the
+  anchor pocket.
+- **11/23–11/28** — Stage 2 sizing sweeps; Stage 3 reliability gates.
+- **11/28–12/03** — poster design; mock run-through.
+- **12/4** — poster session, 1:30–2:50 PM.
+
+Three weeks left. The screen is the long pole; the poster needs a week.

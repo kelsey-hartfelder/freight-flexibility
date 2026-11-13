@@ -5,6 +5,7 @@ Raw downloads live in `data/raw/` and are gitignored. Cleaned outputs go in
 
 | File | Source | Notes |
 |---|---|---|
+| `raw/wecc240[4].m` | Professor (PSERC project M21, converted from PSS/E by MATPOWER 5.1) | **The network we use.** Reduced 243-bus WECC; area 2 is California. Preliminary draft, research only — cite it that way. See `docs/network-notes.md`. |
 | `caiso_curtailment_monthly.csv` | CAISO monthly Production and Curtailments | System-wide wind+solar totals, 2014–2026. Motivation chart only — not nodal. |
 | CAISO transmission-induced outage report | CAISO | 772k rows. GWh figures are capacity-unavailable x hours, an **upper bound**, not delivered energy. |
 | Caltrans truck AADT | Caltrans traffic census | Count years vary by station, mostly 2012–2022. |

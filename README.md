@@ -16,22 +16,27 @@ relieves a constraint; the mirror is that a well-placed load does too.
 connection a hub needs, which lowers interconnection cost and widens where hubs can
 go at all.
 
-## Three tracks, and why
-
-No public model of the CAISO network has real topology, so the physics argument and
-the real-geography argument have to be made on different systems. We do both and say
-so.
+## How the work splits
 
 | Track | System | Answers | Owner |
 |---|---|---|---|
-| **Mechanism** | 6-bus case, DC power flow | *Why* siting matters: ISF sign, N-1, post-contingency loading | Kelsey |
-| **Screening** | Real CAISO data, no network model | *Which pocket*: curtailment x freight x grid access | Alice |
+| **Screening** | Real CAISO data | *Which pocket*: curtailment x freight x grid access | Alice |
+| **Siting** | **WECC240**, DC power flow | *Which bus*: ISF sign, N-1, post-contingency loading | Kelsey |
 | **Hub design** | Single-node PyPSA, hourly | *What to build*: solar MW x battery MW/MWh -> required interconnection | Alice |
 
-A fourth, optional layer — the 33-bus WECC network in `data/` — gives zonal context
-only. It is a transport model (links, no lines, no reactances) and all three candidate
-pockets fall inside one bus, `p9`. It cannot produce shift factors, contingency
-analysis, or a siting result. See `docs/network-notes.md`.
+`analysis/mechanism_6bus.py` stays as the clean teaching figure for the poster —
+94.4% base, 71.8% at the favourable node, 104.9% at the unfavourable one. Principle on
+a small network, application on WECC240.
+
+**WECC240** (`data/raw/wecc240[4].m`) is a reduced 243-bus model of the Western
+Interconnection supplied by the professor. Area 2 is California (142 buses, 45.1 GW),
+all three candidate pockets are distinct named buses, and Path 15 is explicitly
+modelled as Los Banos - Gates - Midway. Read `docs/network-notes.md` before using it:
+nine branches have zero reactance, `rateA` is empty, and there is no belly hour in the
+snapshot.
+
+Networks considered and rejected — RTS-GMLC, the 33-bus PyPSA-USA file, the synthetic
+Texas case — are recorded in `docs/network-notes.md` so we do not revisit them.
 
 ## Layout
 

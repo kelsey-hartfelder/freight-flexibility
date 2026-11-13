@@ -1,4 +1,53 @@
-# The 33-bus WECC network: what it can and cannot do
+# Network notes
+
+What each candidate network can and cannot do. Recorded so we do not revisit decisions.
+
+---
+
+# WECC240 — the one we use
+
+File: `data/raw/wecc240[4].m`. Supplied by the professor. Inspected 2026-11-13.
+
+Reduced 243-bus model of the Western Interconnection, converted from PSS/E by
+MATPOWER 5.1 ("SIMPLIFIED WECC240 MODEL: PRELIMINARY DRAFT, RESEARCH ONLY", PSERC
+project M21). 451 branches, 230 generators, `mpc.bus_name` present.
+
+| Area | Buses | Load |
+|---|---|---|
+| 1 — Southwest | 28 | 32.3 GW |
+| **2 — California** | **142** | **45.1 GW** |
+| 3 — Northwest / Rockies | 73 | 65.2 GW |
+
+## The pockets resolve
+
+| Pocket | Buses |
+|---|---|
+| Altamont / Tesla | `TESLA` 500 (3903), `TESLA` 230 (3923), `TRACY` 500 (8002), `TRACYPMP` 230 (8005), `NEWARK` 230 (3203) |
+| Westside Kern-Kings | `MIDWAY` 500 (3803), `MIDWAY` 230 (3805), `MIDWAY1`-`MIDWAY6` 500 kV (3892-3897) |
+| Pacheco / Los Banos | `LOSBANOS` 500 (3901), `LOSBANOS` 230 (3917), `GATES` 500/230, `PANOCHE` 230, `MOSSLAND`, `METCALF` |
+
+**Path 15 is explicitly modelled** as Los Banos - Gates - Midway, which is the
+constraint behind two of the three pockets.
+
+## Three things to fix first
+
+1. **Nine branches have `x = 0`** — zero-impedance jumpers. `1/x` blows up the
+   B-matrix. Merge the bus pairs or substitute 1e-5 pu.
+2. **`rateA` is zero everywhere.** The PSS/E conversion did not populate normal
+   ratings. Use `rateC` (short-term emergency, 250-3,600 MVA, on 172 of 236 California
+   transmission branches) — which matches our "% of emergency rating" metric anyway.
+   64 branches have no rating and cannot be monitored in the N-1 screen.
+3. **No belly hour.** Single heavy-load snapshot, 142.7 GW total. Construct the
+   high-solar / low-load condition the way `analysis/mechanism_6bus.py` does.
+
+## Caveat to state on the poster
+
+A reduced model equivalences buses, so a shift factor refers to an equivalent node,
+not a physical busbar. The header says preliminary draft, research only.
+
+---
+
+# Rejected: the 33-bus PyPSA-USA network
 
 File: `data/raw/elec_s75_c33_ec_lv1.0_REM-3h_E_v2.nc` (PyPSA-USA output, 8.4 MB)
 
@@ -55,3 +104,12 @@ on-site solar, a battery, and a grid link with a capacity limit. Sweeping solar 
 battery MW/MWh to find the required interconnection is a small hourly PyPSA model —
 faster to build, finer in time than 3-hourly, and it answers the question directly.
 PyPSA-USA is not needed for either question.
+
+---
+
+# Rejected: others
+
+| Candidate | Why not |
+|---|---|
+| RTS-GMLC | 73-bus, synthetic-Southwest geography. WECC240 is the real network with real California substations. |
+| `case_ACTIVSg2000` | Synthetic 2000-bus Texas grid, bundled with MATPOWER 7.1. No California. It is the example the professor listed as an aside, not WECC240. |
