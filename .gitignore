@@ -1,0 +1,16 @@
+# Raw downloads — large, redownloadable. See data/README.md for sources.
+data/raw/
+*.nc
+*.zip
+
+# Excel lock files
+~$*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+
+# OS
+.DS_Store
