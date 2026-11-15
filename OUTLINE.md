@@ -433,17 +433,37 @@ window from the off-shift dwell, and the depot profile from aggregating across
 vehicles, tiled across the year with weekday / weekend variation. Magnitude is
 sanity-checked against NACFE *Run on Less — Electric DEPOT*.
 
-**First result, and it contradicts the pitch.** At 350 kW a truck needing ~165 kWh is
-full in under half an hour, so the 14-hour overnight dwell is irrelevant — the profile
-is the plug-in-time distribution, not an overnight charging curve. 250 trucks/day
-gives a **12.4 MW peak at 17:00 against a 1.8 MW average, 14.8% load factor**, with
-**0.9% of energy drawn 22:00–06:00** and 19.5% midday. Two consequences: the
-overnight-wind framing does not survive immediate charging (though Altamont Pass wind
-peaks late afternoon, so the evening spike may still line up — check the wind shape),
-and the Q2 case gets stronger, because that load factor is precisely the gap solar and
-a battery close. The hub is peak-constrained, not energy-constrained: 51 MWh/weekday is
-only 1.3× NACFE's largest depot, so reaching 20–40 MW needs more trucks or faster
-chargers, not more energy.
+**Duty cycle: food delivery, with warehouse delivery as the sensitivity.** Of the
+three archetypes in the NREL data, food delivery is the one that looks like corridor
+freight — 130 miles/day against 76 and 82, runs to 437 miles, departures from 03:35,
+so a round-the-clock regional operation rather than a nine-to-five depot. It is also
+the conservative pick: it has the lowest peak and the best load factor of the three,
+so it makes the *weakest* case for our own thesis. Warehouse delivery is the other
+plausible read of a Tracy hub (regional runs out of a distribution centre) and is
+carried as the sensitivity.
+
+**First result, and it contradicts the pitch.** At 350 kW a truck replaces a day's
+driving in well under an hour, so dwell length barely constrains anything — the
+profile is the distribution of *when trucks are parked*, not an overnight charge.
+250 trucks/day:
+
+| | Food (primary) | Warehouse (sensitivity) |
+|---|---|---|
+| Peak | **11.5 MW** at 17:00 | 17.8 MW at 17:00 |
+| Load factor | **22.3%** | 9.1% |
+| Energy per weekday | 70.8 MWh (1.8× NACFE's largest depot) | 44.8 MWh |
+| Energy 10:00–15:00 | **35.6%** | 4.4% |
+| Energy 22:00–06:00 | 1.2% | 1.9% |
+
+Food spreads its load because 42 of its 236 vehicle-days have a second shift, so
+trucks return mid-day and charge then. Three consequences. The **overnight-wind
+framing does not survive immediate charging** under either duty cycle. The
+**wind-versus-solar question gets sharper**: food's 36% midday draw lines up with a
+solar pocket and warehouse's 4% does not, while Altamont Pass wind peaks late
+afternoon and suits both. And the **Q2 case survives either way** — even at food's
+better load factor the peak-to-average gap is large, and that gap is what solar and a
+battery close. The hub is peak-constrained, not energy-constrained, so reaching
+20–40 MW needs more trucks or faster chargers, not more energy.
 
 Two things decide the shape:
 
