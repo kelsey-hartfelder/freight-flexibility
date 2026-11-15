@@ -5,13 +5,13 @@ Raw downloads live in `data/raw/` and are gitignored. Cleaned outputs go in
 
 | File | Source | Notes |
 |---|---|---|
-| `raw/wecc240[4].m` | Professor (PSERC project M21, converted from PSS/E by MATPOWER 5.1) | **The network we use.** Reduced 243-bus WECC; area 2 is California. Preliminary draft, research only — cite it that way. See `docs/network-notes.md`. |
+| `raw/wecc240[4].m` | Professor (PSERC project M21, converted from PSS/E by MATPOWER 5.1) | **The network we use.** Reduced 243-bus WECC; area 2 is California. Preliminary draft, research only — cite it that way. See OUTLINE.md §6. |
 | `caiso_curtailment_monthly.csv` | CAISO monthly Production and Curtailments | System-wide wind+solar totals, 2014–2026. Motivation chart only — not nodal. |
 | CAISO transmission-induced outage report | CAISO | 772k rows. GWh figures are capacity-unavailable x hours, an **upper bound**, not delivered energy. |
 | Caltrans truck AADT | Caltrans traffic census | Count years vary by station, mostly 2012–2022. |
 | CEC transmission line / substation layer | California Energy Commission | Copy used dates to ~2019; newer lines missing. |
 | CAISO Transmission Plan, Appendix A | CAISO | RAS schemes and near-term rating upgrades. In-service dates come from the Jan-2025 Transmission Development Forum and may have slipped. |
-| `elec_s75_c33_ec_lv1.0_REM-3h_E_v2.nc` | PyPSA-USA | 33-bus WECC, 2024 weather, 3-hourly. Transport model. See `docs/network-notes.md`. |
+| `elec_s75_c33_ec_lv1.0_REM-3h_E_v2.nc` | PyPSA-USA | 33-bus WECC, 2024 weather, 3-hourly. Transport model — rejected, see OUTLINE.md §6. |
 
 ## Still needed
 

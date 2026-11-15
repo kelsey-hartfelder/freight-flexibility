@@ -215,7 +215,7 @@ faster to build than any network run. Chronological dispatch over representative
 (12 days by k-medoids on net load, or 4 seasons × 3 day types).
 
 *PyPSA-USA was considered and dropped:* its snakemake workflow is a week of setup and
-its output resolution is wrong for us (see `docs/network-notes.md`).
+its output resolution is wrong for us (see the rejected-networks table in §6).
 
 **Outputs per case:** required interconnection MW, peak grid draw, load factor,
 curtailment absorbed (MWh), solar self-consumption, flows and binding hours on target
@@ -336,7 +336,7 @@ on a small network, application on WECC240.
 | Candidate | Why not |
 |---|---|
 | RTS-GMLC | Synthetic-Southwest geography; WECC240 is the real network |
-| 33-bus PyPSA-USA (`elec_s75_c33…nc`) | Transport model — zero lines, no reactances, and all three pockets fall inside one bus (`p9`, 109.5 TWh). See `docs/network-notes.md` |
+| 33-bus PyPSA-USA (`elec_s75_c33…nc`) | Transport model — zero lines, no reactances, and all three pockets fall inside one bus (`p9`, 109.5 TWh) |
 | `case_ACTIVSg2000` | Synthetic 2000-bus Texas grid, no California |
 
 ### Tools
