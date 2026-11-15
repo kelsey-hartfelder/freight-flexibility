@@ -93,6 +93,42 @@ On-site solar does **not** absorb grid curtailment. It reduces grid draw. Adding
 to an already solar-saturated pocket does not help the surplus unless it is consumed
 on site.
 
+### What the battery is actually for
+
+**The Altamont pocket is wind, not solar.** The curtailed resources are Mulqueeney
+Ranch (~80 MW, Brookfield — its substation sits beside PG&E's **Tesla** substation),
+Vasco Winds (~78 MW, NextEra) and Golden Hills, inside an Altamont Pass fleet of
+roughly 576 MW. So the midday-solar-belly framing from the pitch does not describe
+this pocket and should not be used for it.
+
+**Wind barely has a daily cycle, and that changes the argument.** In the 2024 PyPSA-USA
+profiles for central and northern California, wind runs from a trough of CF 0.08 at
+07:00 to a peak of 0.16 at 19:00 — a **1.95× swing**, against solar going from 3,191 MW
+to zero. A 2025 *Wind Energy Science* study attributes Altamont's output to the sea
+breeze and terrain speedup, strongest in the afternoon, which matches.
+
+So the hub's value here is **not** hour-matching. It is persistence. Alice's duration
+curves show pocket curtailment arriving in flat-topped, multi-day blocks — which is
+what a transmission-constrained *wind* pocket looks like. A battery fills on the first
+day of a block and then has nowhere to put the next day's surplus. A charging hub
+absorbs every day the block lasts.
+
+**That splits the two jobs cleanly:**
+
+| | What absorbs the curtailment | What shrinks the interconnection |
+|---|---|---|
+| Wind pocket | **the charging load itself**, continuously across a multi-day block | the battery, shaving the hub's own peak |
+| Solar pocket | the battery, time-shifting into the midday belly | the battery, same asset doing both |
+
+In a wind pocket the battery is mainly an **interconnection-reduction device**, not a
+curtailment-absorption device. Say which job it is doing; do not let one argument
+borrow the other's evidence.
+
+*Caveats: the diurnal shapes are zonal (all of central and northern California, not
+Altamont alone), 3-hourly, 2024, and the zonal wind CF of 0.12 is low for real wind —
+treat the shape as indicative and the level as unreliable. CAISO hourly generation for
+the Altamont area would firm this up.*
+
 ### The trade-off worth studying
 
 The two goals pull against each other:
@@ -469,12 +505,9 @@ Two things decide the shape:
 
 - **Duty cycle mix.** Drayage dwells and charges overnight; regional haul takes midday
   top-ups. The mix decides whether the hub's draw lines up with the pocket's surplus.
-- **Whether the anchor pocket is solar or wind.** **Altamont is wind** — Mulqueeney
-  Ranch, Golden Hills and Vasco. Altamont Pass wind is thermally driven and peaks late
-  afternoon into evening, not midday. If Altamont stays the anchor, the
-  overnight-charging story gets *stronger* than the pitch claimed, but the
-  midday-solar-belly framing has to change. **Settle this before building the
-  profile** — it decides the whole shape.
+- **Whether the anchor pocket is solar or wind — settled: wind** (§2). Hour-matching
+  turns out not to be where the value is, so the profile does not need to chase a
+  particular hour.
 
 ### Alice — geospatial siting
 
@@ -492,8 +525,8 @@ Appendix A constraint timeline.
 
 ## 9. Open questions
 
-1. **Is the anchor pocket wind or solar?** Altamont is wind. This changes the
-   charging-profile shape and the framing. Blocking — see §8.
+1. ~~**Is the anchor pocket wind or solar?**~~ **Settled 2026-11-15: wind.** See
+   §2, "What the battery is actually for."
 2. **Does the constraint show up in WECC240 in a belly hour?** The pocket buses exist;
    whether Path 15 or the Tesla-area lines actually bind under high solar and low load
    has not been tested. Blocking for Stage 1.
