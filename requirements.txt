@@ -5,3 +5,5 @@ scipy
 openpyxl
 pypsa
 geopandas
+jupyter
+nbformat

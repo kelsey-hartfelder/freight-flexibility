@@ -426,13 +426,24 @@ Deliverable: an **8,760-hour MW profile per depot**, scaled to hub size, saved a
 for the sizing model. Everything in Stage 2 keys off this, so it is on the critical
 path.
 
-Built from a handful of archetype day-shapes tiled across the year with weekday /
-weekend variation — not 8,760 independently derived values. The source is
-`data/raw/hdev-depot-charging-2021/`, NREL's generator for Borlaug et al. (2021). Its
-`data/fleet-schedules/` holds real vehicle operating days: on/off-shift windows and
-VMT for three delivery fleets. Energy per truck comes from VMT, the charging window
-from the off-shift dwell, and the depot profile from aggregating across vehicles.
-Magnitude is sanity-checked against NACFE *Run on Less — Electric DEPOT*.
+**Built — `analysis/build_loadshape.ipynb` → `data/processed/charging_profile_8760.csv`.**
+412 real vehicle operating days from `data/raw/hdev-depot-charging-2021/`, NREL's
+generator for Borlaug et al. (2021). Energy per truck comes from VMT, the charging
+window from the off-shift dwell, and the depot profile from aggregating across
+vehicles, tiled across the year with weekday / weekend variation. Magnitude is
+sanity-checked against NACFE *Run on Less — Electric DEPOT*.
+
+**First result, and it contradicts the pitch.** At 350 kW a truck needing ~165 kWh is
+full in under half an hour, so the 14-hour overnight dwell is irrelevant — the profile
+is the plug-in-time distribution, not an overnight charging curve. 250 trucks/day
+gives a **12.4 MW peak at 17:00 against a 1.8 MW average, 14.8% load factor**, with
+**0.9% of energy drawn 22:00–06:00** and 19.5% midday. Two consequences: the
+overnight-wind framing does not survive immediate charging (though Altamont Pass wind
+peaks late afternoon, so the evening spike may still line up — check the wind shape),
+and the Q2 case gets stronger, because that load factor is precisely the gap solar and
+a battery close. The hub is peak-constrained, not energy-constrained: 51 MWh/weekday is
+only 1.3× NACFE's largest depot, so reaching 20–40 MW needs more trucks or faster
+chargers, not more energy.
 
 Two things decide the shape:
 

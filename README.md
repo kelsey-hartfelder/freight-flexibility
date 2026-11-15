@@ -14,9 +14,10 @@ Read it first. This file only covers how the repo works.
 
 ```
 analysis/
-  mechanism_6bus.py     mechanism figure: ISF/LODF, N-1, post-contingency loading
-  curtailment_trend.py  CAISO curtailment trend chart
-  screening/            pocket validation against economic curtailment + OASIS
+  build_loadshape.ipynb  charging load profile -> data/processed/charging_profile_8760.csv
+  mechanism_6bus.py      mechanism figure: ISF/LODF, N-1, post-contingency loading
+  curtailment_trend.py   CAISO curtailment trend chart
+  screening/             pocket validation against economic curtailment + OASIS
 pypsa/                  hub design model: configs, scenario matrix
 workbook/               CAISO curtailment workbook (.xlsx)
 data/
