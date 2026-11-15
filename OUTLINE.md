@@ -211,8 +211,14 @@ connection.
 **Model:** a **single-node hourly PyPSA model** — charging load, on-site solar, a
 battery, and a grid link with a capacity limit. A hub is one node, so the sizing
 question needs nothing bigger, and an hourly single-node model is finer in time and
-faster to build than any network run. Chronological dispatch over representative days
-(12 days by k-medoids on net load, or 4 seasons × 3 day types).
+faster to build than any network run.
+
+**Run the full 8,760 hours, not representative days.** At one node with a handful of
+components this is a trivial LP — representative days were in the plan when PyPSA was
+going to carry a network dispatch, and that reason is gone. Representative days also
+break chronology between days, which matters here specifically: pocket curtailment
+arrives in multi-day blocks, and a steady load beating a battery over a long block is
+the whole argument. Sampling days would hide the result we are trying to show.
 
 *PyPSA-USA was considered and dropped:* its snakemake workflow is a week of setup and
 its output resolution is wrong for us (see the rejected-networks table in §6).
@@ -418,7 +424,15 @@ modelling and Kelsey led geospatial siting.
 
 Deliverable: an **8,760-hour MW profile per depot**, scaled to hub size, saved as CSV
 for the sizing model. Everything in Stage 2 keys off this, so it is on the critical
-path. Sources are in §6 — NREL FleetDNA, NACFE *Run on Less*, EVI-X.
+path.
+
+Built from a handful of archetype day-shapes tiled across the year with weekday /
+weekend variation — not 8,760 independently derived values. The source is
+`data/raw/hdev-depot-charging-2021/`, NREL's generator for Borlaug et al. (2021). Its
+`data/fleet-schedules/` holds real vehicle operating days: on/off-shift windows and
+VMT for three delivery fleets. Energy per truck comes from VMT, the charging window
+from the off-shift dwell, and the depot profile from aggregating across vehicles.
+Magnitude is sanity-checked against NACFE *Run on Less — Electric DEPOT*.
 
 Two things decide the shape:
 

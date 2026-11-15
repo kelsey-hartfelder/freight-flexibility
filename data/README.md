@@ -12,6 +12,7 @@ Raw downloads live in `data/raw/` and are gitignored. Cleaned outputs go in
 | CEC transmission line / substation layer | California Energy Commission | Copy used dates to ~2019; newer lines missing. |
 | CAISO Transmission Plan, Appendix A | CAISO | RAS schemes and near-term rating upgrades. In-service dates come from the Jan-2025 Transmission Development Forum and may have slipped. |
 | `elec_s75_c33_ec_lv1.0_REM-3h_E_v2.nc` | PyPSA-USA | 33-bus WECC, 2024 weather, 3-hourly. Transport model — rejected, see OUTLINE.md §6. |
+| `raw/hdev-depot-charging-2021/` | [NREL GitHub](https://github.com/NREL/hdev-depot-charging-2021), BSD-3, archived | **Charging profile generator** for Borlaug et al. (2021), *Nature Energy* 6, 673–682. Ships the code and real fleet schedules; `data/outputs/` is empty, so profiles are generated not downloaded. Cloned 2026-11-15. |
 
 ## Still needed
 
