@@ -129,6 +129,41 @@ Altamont alone), 3-hourly, 2024, and the zonal wind CF of 0.12 is low for real w
 treat the shape as indicative and the level as unreliable. CAISO hourly generation for
 the Altamont area would firm this up.*
 
+### First network result (2026-11-15)
+
+`analysis/network_screen.ipynb`, on WECC240. **No dispatch is assumed.** Shift factors
+are network geometry, and flow direction on a pocket's export lines follows from the
+definition of an export-constrained pocket rather than from a chosen hour.
+
+Relief per MW of hub load on each pocket's own export corridor, positive = relieves:
+
+| Hub at | Altamont corridor | Westside Kern corridor |
+|---|---|---|
+| **`TESLA` 230** (Altamont, wind) | **+0.046** | +0.010 |
+| **`MIDWAY` 230** (Westside Kern, solar) | −0.008 | **+0.158** |
+| `LOSBANOS` 230 | −0.008 | +0.012 |
+| `METCALF` 230 (status quo) | +0.022 | +0.010 |
+
+**The siting rule holds.** For each pocket, the node inside it relieves its own
+corridor most; nodes elsewhere do little or slightly worsen it. That is L7's sign
+mirror, measured on a real reduced network.
+
+**But Midway beats Tesla 3.4× on relief**, despite ranking second on curtailment,
+freight and grid access. Midway sits on Path 15 — six high-voltage lines — while Tesla
+sits in a Bay Area mesh of eighteen export branches that diffuses any injection. So
+empirical screening and network sensitivity disagree, and the disagreement is the
+finding: curtailment volume says where the stranded energy is, shift factors say where
+a load can act on it.
+
+**Hosting capacity does not discriminate.** 986–4,104 MW at an assumed 85% corridor
+loading, against an 11.5 MW hub. Relief and hosting are the same lever pointed
+opposite ways — high sensitivity means a node can help most or hurt most.
+
+**What we do not claim.** A "98% → 91% of emergency rating" headline. That needs a
+real operating point, and WECC240 ships one snapshot with no cost curves behind it. A
+constructed surplus hour was tried and discarded: with no fuel labels or costs, any
+dispatch would have been arithmetic dressed as a study. The 6-bus case keeps that job.
+
 ### The trade-off worth studying
 
 The two goals pull against each other:
