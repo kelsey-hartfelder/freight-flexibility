@@ -137,26 +137,35 @@ definition of an export-constrained pocket rather than from a chosen hour.
 
 Relief per MW of hub load on each pocket's own export corridor, positive = relieves:
 
-| Hub at | Altamont corridor | Westside Kern corridor |
-|---|---|---|
-| **`TESLA` 230** (Altamont, wind) | **+0.046** | +0.010 |
-| **`MIDWAY` 230** (Westside Kern, solar) | −0.008 | **+0.158** |
-| `LOSBANOS` 230 | −0.008 | +0.012 |
-| `METCALF` 230 (status quo) | +0.022 | +0.010 |
+| Hub at | Altamont corridor | Westside Kern corridor | Pacheco corridor |
+|---|---|---|---|
+| **`TESLA` 230** (in Altamont) | **+0.048** | +0.010 | −0.001 |
+| **`MIDWAY` 230** (in Westside Kern) | −0.006 | **+0.158** | +0.005 |
+| **`LOSBANOS` 230** (in Pacheco) | −0.006 | +0.012 | **+0.100** |
+| `METCALF` 230 (status quo) | +0.014 | +0.010 | +0.000 |
 
-**The siting rule holds.** For each pocket, the node inside it relieves its own
-corridor most; nodes elsewhere do little or slightly worsen it. That is L7's sign
-mirror, measured on a real reduced network.
+Computed against a generation-weighted distributed slack. The reference bus is
+irrelevant — the distributed matrix is identical to 1.5e-13 whether referenced from
+`TESLA` or from a bus in Area 3 — and the ranking holds at 3.0–3.3× across WECC-wide
+and CAISO-only weightings and across nameplate (`Pmax`) and dispatch (`Pg`) bases.
 
-**But Midway beats Tesla 3.4× on relief**, despite ranking second on curtailment,
-freight and grid access. Midway sits on Path 15 — six high-voltage lines — while Tesla
-sits in a Bay Area mesh of eighteen export branches that diffuses any injection. So
-empirical screening and network sensitivity disagree, and the disagreement is the
-finding: curtailment volume says where the stranded energy is, shift factors say where
-a load can act on it.
+**The siting rule holds on all three pockets.** For each pocket, the node inside it
+relieves its own corridor most; nodes elsewhere do little or slightly worsen it. The
+status-quo site at `METCALF` scores +0.000 on the Pacheco corridor and +0.010 on
+Westside Kern — a baseline that does nothing, which is what a baseline should do. That
+is L7's sign mirror, measured on a real reduced network.
+
+**But the relief ranking is not the empirical ranking.** By relief per MW, Midway
+(+0.158) beats Los Banos (+0.100) beats Tesla (+0.048) — so Altamont, which ranks
+**first** on curtailment, freight and grid access, comes **last** on the network
+lever, and Midway beats it 3.26×. The reason is structural: Midway sits on Path 15 —
+six high-voltage lines — while Tesla sits in a Bay Area mesh of eighteen export
+branches that diffuses any injection. So empirical screening and network sensitivity
+disagree, and the disagreement is the finding: curtailment volume says where the
+stranded energy is, shift factors say where a load can act on it.
 
 **Hosting capacity does not discriminate.** 986–4,104 MW at an assumed 85% corridor
-loading, against an 11.5 MW hub. Relief and hosting are the same lever pointed
+loading, against a 9.9 MW hub. Relief and hosting are the same lever pointed
 opposite ways — high sensitivity means a node can help most or hurt most.
 
 **What we do not claim.** A "98% → 91% of emergency rating" headline. That needs a
@@ -385,12 +394,14 @@ explicitly modelled** as Los Banos ↔ Gates ↔ Midway:
 |---|---|
 | **Altamont / Tesla** (rank 1) | `TESLA` 500 (3903), `TESLA` 230 (3923), `TRACY` 500 (8002), `TRACYPMP` 230 (8005), `NEWARK` 230 (3203) |
 | **Westside Kern–Kings** (rank 2) | `MIDWAY` 500 (3803), `MIDWAY` 230 (3805), `MIDWAY1`–`MIDWAY6` 500 kV (3892–3897) |
-| **Pacheco / Los Banos** (rank 3) | `LOSBANOS` 500 (3901), `LOSBANOS` 230 (3917), `GATES` 500/230, `PANOCHE` 230, `MOSSLAND`, `METCALF` |
+| **Pacheco / Los Banos** (rank 3) | `LOSBANOS` 500 (3901), `LOSBANOS` 230 (3917), `GATES` 500 (3802), `GATES` 230 (3804), `PANOCHE` 230 (3404), `MOSSLAND` 500/230/20 (3902, 3918, 3932). **`METCALF` is excluded** — it is our status-quo candidate and scoring it as an insider would destroy the baseline (+0.051 inside vs +0.001 outside). `GATES1` 500 (3891) is also excluded, though the analogous `MIDWAY1`–`6` terminals sit inside the Kern pocket; pocket boundaries are a modelling choice and worth a sensitivity |
 
 **Three things to fix before the ISF code runs on it:**
 
-1. **Nine branches have `x = 0`** — zero-impedance jumpers. `1/x` blows up the
-   B-matrix. Merge those bus pairs or substitute 1e-5 pu. This bites first.
+1. ~~**Nine branches have `x = 0`**~~ — **this turned out not to be true.** No branch
+   has `x = 0`. Nine have `x < 0`, which is series compensation (Path 15 and the
+   California–Oregon Intertie really are series-compensated) and the DC formulation
+   handles it. Nothing needed fixing.
 2. **`rateA` is zero on every branch.** The PSS/E conversion did not populate normal
    ratings. Use **`rateC`**, the short-term emergency rating — 250–3,600 MVA,
    populated on 172 of 236 California transmission branches. That is the right one
@@ -520,14 +531,18 @@ profile is the distribution of *when trucks are parked*, not an overnight charge
 
 | | Food (primary) | Warehouse (sensitivity) |
 |---|---|---|
-| Peak | **11.5 MW** at 17:00 | 17.8 MW at 17:00 |
-| Load factor | **22.3%** | 9.1% |
+| Peak | **9.9 MW** at 17:00 | 18.5 MW at 17:00 |
+| Load factor | **25.8%** | 8.7% |
 | Energy per weekday | 70.8 MWh (1.8× NACFE's largest depot) | 44.8 MWh |
-| Energy 10:00–15:00 | **35.6%** | 4.4% |
-| Energy 22:00–06:00 | 1.2% | 1.9% |
+| Energy 10:00–15:00 | **39.6%** | 4.4% |
+| Energy 22:00–06:00 | 1.9% | 0.1% |
 
-Food spreads its load because 42 of its 236 vehicle-days have a second shift, so
-trucks return mid-day and charge then. Three consequences. The **overnight-wind
+Food spreads its load mainly because **its trucks finish early**: 78 of 236
+vehicle-days end their last shift before 14:00 and another 57 by 16:00, so charging
+starts in the afternoon rather than piling into one evening block. Mid-day dwells on
+the 42 multi-shift vehicle-days add to this but are the smaller effect — allowing them
+moves the midday share from 35.6% to 39.6% and the peak from 11.5 MW to 9.9 MW. Three
+consequences. The **overnight-wind
 framing does not survive immediate charging** under either duty cycle. The
 **wind-versus-solar question gets sharper**: food's 36% midday draw lines up with a
 solar pocket and warehouse's 4% does not, while Altamont Pass wind peaks late
