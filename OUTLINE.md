@@ -20,8 +20,13 @@ Presentation 3. Approach is the heaviest line.
 > be curtailed?
 
 **Q2 — What to build there.**
-> How can co-located solar and battery storage at a freight charging hub reduce peak
-> demand and interconnection needs, while maintaining grid reliability?
+> How can battery storage at a freight charging hub reduce peak demand and
+> interconnection needs, while maintaining grid reliability?
+
+*As pitched, Q2 named "co-located solar and battery storage". On-site solar was
+dropped on 2026-11-20 (§4, Stage 2): the hub peaks at 17:00 on winter evenings, so solar
+cannot shrink the connection, and in a solar pocket it displaces the curtailed energy
+the hub exists to absorb.*
 
 Q1 picks the site. Q2 sizes the equipment. Together they answer: *what do you build,
 and where?*
@@ -71,12 +76,12 @@ This is the mechanism made measurable, so it belongs with the mechanism rather t
 the benefit table. Under a *maintaining*-reliability scope we report the freed margin
 as evidence that siting works; we do not claim it as a benefit.
 
-### The hub has three parts
+### The hub's parts
 
 | Part | Flexible? | Role |
 |---|---|---|
 | **Charging load** | No — driven by truck arrivals | Taken as given |
-| **On-site solar** | No | Reduces grid draw |
+| ~~**On-site solar**~~ | No | ~~Reduces grid draw~~ — dropped 2026-11-20, see §4 Stage 2 |
 | **Battery** | **Yes** | Decouples grid draw from truck demand |
 
 The battery is what makes the hub's **grid draw** flexible even though **truck demand**
@@ -87,11 +92,10 @@ is not. We do not assume trucks will wait.
 A reviewer will catch this if we blur it:
 
 - **Curtailment absorbed** = battery charging **from the grid** during belly hours.
-- **Interconnection reduced** = on-site solar + battery buffering.
+- **Interconnection reduced** = battery buffering of the 17:00 peak.
 
-On-site solar does **not** absorb grid curtailment. It reduces grid draw. Adding solar
-to an already solar-saturated pocket does not help the surplus unless it is consumed
-on site.
+On-site solar does **not** absorb grid curtailment. It reduces grid draw, and only in
+the hours the pocket is already spilling. That is why it was dropped (§4, Stage 2).
 
 ### The anchor pockets changed on 2026-11-19
 
@@ -305,10 +309,36 @@ the two screens while scoring respectably on either alone.
 
 ### Stage 2 — Simulate each design *(answers Q2)*
 
-For each candidate node, size the three components and find the resulting grid
-connection.
+For each Q2 node, size the battery and find the resulting grid connection.
 
-**Sizing sweep:** solar MW × battery MW/MWh → required interconnection MW.
+**Q2 nodes (decided 2026-11-20, `econ_nodes_screen_complete.ipynb` summary):**
+
+| Role | Node → bus | Why |
+|---|---|---|
+| Primary | Avenal / Kettleman City (`AVENAL_6_GN001`) → `GATES` 230 | On I-5 at Kettleman City, where a freight hub would really go. 8-line pocket. Ties the leader with storage (44.3 vs 44.8 MWh/day at 10 MW / 40 MWh) |
+| High-curtailment case | Little Bear / Mendota (`LTBERA03_7_N001`) → `PANOCHE` 230 | Highest absorption at every battery size; stands in for all three `PANOCHE` nodes. ~25 km off I-5 |
+| Contrast case | Arvin (`S621AC_7_N001`) → `MIDWAY` 230 | Strong relief (+0.158, matches the Stage 1 notebook), weak prices (22.8 MWh/day) |
+
+Alternate: Newhall → `PARDEE` 230, if a mapping fails verification. Three nodes cost
+almost nothing — same model, each node's own prices — and they buy spread. A third
+strong node would repeat the first two: Newhall and Dairyland sit within 2 MWh/day of
+Little Bear.
+
+**Sizing sweep:** battery MW × MWh → required interconnection MW and curtailment
+absorbed, centred on the 5 MW / 10 MWh knee from the econ screen.
+
+**No on-site solar — dropped 2026-11-20.** All 100 of the hub's highest-load hours fall
+at 17:00, and the annual peak is a winter evening. Even 40 MW of clear-sky solar leaves
+the 9.9 MW peak untouched, so solar cannot shrink the connection. In a solar pocket it
+also displaces exactly the curtailed midday energy the hub is there to absorb. Solar
+would only make Q2's two outputs fight, for no gain on either.
+
+**The battery must be allowed to charge outside negative-price hours.** In the econ
+screen's greedy rule it charges only from negative-price power, and peak grid draw
+stayed at 9.9 MW for every battery size: on sample days with no negative intervals
+there is nothing to discharge at 17:00. A battery that can never shave the peak can
+never shrink the connection, so the Stage 2 model has to let it charge at any hour,
+under a grid cap.
 
 **Cases:**
 
@@ -316,31 +346,29 @@ connection.
 |---|---|
 | **Base** | No hub |
 | **A–D** | Hub at each candidate node, including the status-quo site |
-| **No solar/storage** | Same hubs, grid-only — isolates what solar + battery buy you |
-| **Sizing sweep** | Solar and battery sizes varied at the best node |
+| **No storage** | Same hubs, grid-only — isolates what the battery buys you |
+| **Sizing sweep** | Battery power and energy varied at each Q2 node |
 
-**Model:** a **single-node hourly PyPSA model** — charging load, on-site solar, a
-battery, and a grid link with a capacity limit. A hub is one node, so the sizing
+**Model:** a **single-node hourly PyPSA model** — charging load, a battery, and a grid
+link with a capacity limit. A hub is one node, so the sizing
 question needs nothing bigger, and an hourly single-node model is finer in time and
 faster to build than any network run.
 
 **Run the full 8,760 hours, not representative days.** At one node with a handful of
 components this is a trivial LP — representative days were in the plan when PyPSA was
-going to carry a network dispatch, and that reason is gone. Representative days also
-break chronology between days, which matters here specifically: pocket curtailment
-arrives in multi-day blocks, and a steady load beating a battery over a long block is
-the whole argument. Sampling days would hide the result we are trying to show.
+going to carry a network dispatch, and that reason is gone. And the connection is
+sized on the **annual peak**, a single winter-evening hour that any sample of days can
+miss. Representative days would size the connection on a peak that never happened.
 
 *PyPSA-USA was considered and dropped:* its snakemake workflow is a week of setup and
 its output resolution is wrong for us (see the rejected-networks table in §6).
 
 **Outputs per case:** required interconnection MW, peak grid draw, load factor,
-curtailment absorbed (MWh), solar self-consumption, flows and binding hours on target
-lines.
+curtailment absorbed (MWh), flows and binding hours on target lines.
 
 **Then re-run the Stage 1 headroom screen** across every corridor node at the reduced
 connection size. The first pass used full charging power; this pass uses the
-interconnection MW that solar + battery actually require. How many more nodes pass is a
+interconnection MW that the battery actually requires. How many more nodes pass is a
 Q2 result — it measures how much the hardware widens the siting set.
 
 ### Stage 3 — Check reliability *(the constraint)*
@@ -369,7 +397,7 @@ We do **not** claim an avoided system upgrade. That needs a planned upgrade the 
 defers, and none has been identified. The defensible claim is a smaller connection for
 the hub itself.
 
-**Sensitivities on the winning design:** solar and battery size, battery cost, solar
+**Sensitivities on the winning design:** battery size, battery cost, solar
 build-out in the pocket, freight electrification pace, discount rate.
 
 ---
@@ -543,8 +571,8 @@ modelling and Kelsey led geospatial siting.
 
 | | Kelsey | Alice |
 |---|---|---|
-| **Now** | Q2 hub sizing model (PyPSA, single node) | Re-run the econ screen on the 9.9 MW profile |
-| **Next** | Reliability gates, L12 study framing, poster | Verify the ten bus mappings; fix the two-year LMP sample |
+| **Now** | Q2 hub sizing model (PyPSA, single node, three nodes, storage only) | Verify the bus mappings for Avenal, Little Bear and Arvin first |
+| **Next** | Reliability gates, L12 study framing, poster | Fix the two-year LMP sample; verify the other seven mappings |
 | **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, **OASIS pull and economic-curtailment screen** |
 
 ### Kelsey — charging load profiles
@@ -600,7 +628,7 @@ Two things decide the shape:
 
 - **Duty cycle mix.** Drayage dwells and charges overnight; regional haul takes midday
   top-ups. The mix decides whether the hub's draw lines up with the pocket's surplus.
-- **Whether the anchor pocket is solar or wind — settled: wind** (§2). Hour-matching
+- **Whether the anchor pocket is solar or wind — ~~settled: wind~~ re-settled 2026-11-19: solar** (§2). Hour-matching
   turns out not to be where the value is, so the profile does not need to chase a
   particular hour.
 
@@ -619,9 +647,10 @@ at 5 MW / 10 MWh.
   Jun from 2026; July missing. The node *ranking* is fair (every node sees the same
   days) but the *levels* — % negative, MWh/day, anything × 365 — are biased high,
   because the 2026 months are spring in the record-curtailment year.
-- Its absorption numbers were run against the **old 11.5 MW load shape**. Re-run on
-  the 9.9 MW profile and set `HUB_MW = 9.9`.
-- Bus mappings all marked `VERIFY`.
+- ~~Absorption numbers run against the old 11.5 MW load shape.~~ **Re-run 2026-11-20
+  on the 9.9 MW profile.** Prices reproduced exactly; ranking unchanged. `HUB_MW` is
+  now read from the profile. The notebook's summary now records the three Q2 nodes.
+- Bus mappings all marked `VERIFY`. The three Q2 nodes come first.
 
 ### Working agreement
 
@@ -645,9 +674,10 @@ at 5 MW / 10 MWh.
    economic ranking. The anchor moved. This is the project's main finding, not a
    setback — the two screens measure different things and only their product sites a
    hub.
-4. **Which two or three nodes go into Q2?** Alice proposes Little Bear (`PANOCHE`) and
-   Avenal (`GATES`) as core, Arvin (`MIDWAY`) as the strong-network / weak-price
-   contrast. Needs the mappings verified first.
+4. ~~**Which two or three nodes go into Q2?**~~ **Answered 2026-11-20: three.** Avenal
+   (`GATES`) primary, Little Bear (`PANOCHE`) high-curtailment case, Arvin (`MIDWAY`)
+   contrast; Newhall (`PARDEE`) alternate. See §4, Stage 2. Still needs the three
+   mappings verified.
 5. **Adequacy or security?** Which reliability check the professor wants emphasized.
    We carry both as gates; they run on different systems (§4, Stage 3).
 6. **Report or poster only** for the final deliverable?
@@ -679,10 +709,11 @@ versus outside it.
 - ~~**11/18–11/19**~~ — Stage 1 screen documented; distributed slack verified
   slack-invariant; pockets moved to the name-stem rule; anchor moved to economic
   curtailment. **Done.**
-- **11/20–11/24** — Q2 sizing model: single-node hourly PyPSA, charging load + solar +
-  battery + capped grid link, 8,760 hours. Needs a solar profile (NSRDB/PVWatts for
-  the chosen node). Alice re-runs the econ screen on the 9.9 MW profile and verifies
-  the bus mappings.
+- **11/20** — econ screen re-run on the 9.9 MW profile; Q2 nodes picked; on-site solar
+  dropped. **Done.**
+- **11/20–11/24** — Q2 sizing model: single-node hourly PyPSA, charging load + battery +
+  capped grid link, 8,760 hours, at Avenal, Little Bear and Arvin. Alice verifies
+  those three bus mappings first.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
 - **11/27–12/03** — poster design; mock run-through.

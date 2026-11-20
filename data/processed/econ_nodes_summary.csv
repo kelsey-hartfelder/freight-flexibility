@@ -1,0 +1,11 @@
+node,rank,pocket,bus_name,mapping,econ_score,relief/MW,worst line/MW,redispatch ratio,hosting MW @85%,status-quo relief/MW,avoided MWh/day (no batt),share in neg (no batt),avoided MWh/day (5/20 batt),share in neg (5/20 batt),verdict
+AVENAL_6_GN001,1,Avenal / Kettleman,GATES 230,VERIFY (GATES),34.7,0.148,0.066,1.0,923.224,0.005,30.801,0.507,41.483,0.682,relieves
+DAIRYLND_1_N001,2,Dairyland / Adera,WILSON 230,VERIFY (WILSON),30.5,0.25,0.243,1.0,518.955,-0.0,32.811,0.54,41.394,0.681,relieves
+NEWHALL_1_N002,3,Newhall / Gillran / PMTFMPP,PARDEE 230,VERIFY (PARDEE),29.6,0.217,0.068,1.0,1482.413,0.002,34.563,0.568,42.246,0.695,relieves
+LTBERA03_7_N001,4,Little Bear / Mendota,PANOCHE 230,VERIFY (PANOCHE),29.0,0.167,0.08,1.0,514.39,-0.0,34.957,0.575,42.861,0.705,relieves
+PANOCHE_2_N055,5,"Westlands (Panoche, Cantua, Giffen, Dos Amigos)",PANOCHE 230,VERIFY (PANOCHE),14.1,0.167,0.08,1.0,514.39,-0.0,24.252,0.399,33.254,0.547,relieves
+Q526C2_7_N006,6,"Corcoran / Kings (Angiola, Boswell, Caruthers)",MC CALL 230,VERIFY (MC CALL),9.0,0.496,0.489,1.0,264.878,-0.004,29.615,0.487,38.537,0.634,relieves
+TEJON_6_N001,7,Tejon / Grapevine / Lebec,VINCENT 230,VERIFY (VINCENT),8.5,0.123,0.065,1.0,1768.462,0.019,21.971,0.361,30.511,0.502,relieves
+SUNHRVST_7_N001,8,Firebaugh / Sun Harvest,PANOCHE 230,VERIFY (PANOCHE),13.2,0.167,0.08,1.0,514.39,-0.0,23.938,0.394,33.272,0.547,relieves
+SNBRNRD_6_N001,9,San Bernardino,MIRALOMA 230,VERIFY (MIRALOMA),12.6,0.16,0.078,1.0,1135.464,-0.006,22.128,0.364,30.637,0.504,relieves
+S621AC_7_N001,10,S621AC (queue solar),MIDWAY 230,VERIFY (MIDWAY),20.6,0.158,0.135,1.0,985.927,0.01,22.838,0.376,31.162,0.512,relieves
