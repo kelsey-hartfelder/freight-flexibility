@@ -2,7 +2,7 @@
 
 *ENERGY 176/276 · Fall 2026 · K. Hartfelder + A. Zhao*
 
-*Last updated 2026-11-13. Repo: `github.com/kelsey-hartfelder/freight-flexibility`*
+*Last updated 2026-11-19. Repo: `github.com/kelsey-hartfelder/freight-flexibility`*
 
 **Deadlines.** Pitch slides and presentation — **delivered 10/28**. Poster session
 **Wed 12/4, 1:30–2:50 PM, Packard / Bytes Cafe**.
@@ -93,43 +93,57 @@ On-site solar does **not** absorb grid curtailment. It reduces grid draw. Adding
 to an already solar-saturated pocket does not help the surplus unless it is consumed
 on site.
 
-### What the battery is actually for
+### The anchor pockets changed on 2026-11-19
 
-**The Altamont pocket is wind, not solar.** The curtailed resources are Mulqueeney
-Ranch (~80 MW, Brookfield — its substation sits beside PG&E's **Tesla** substation),
-Vasco Winds (~78 MW, NextEra) and Golden Hills, inside an Altamont Pass fleet of
-roughly 576 MW. So the midday-solar-belly framing from the pitch does not describe
-this pocket and should not be used for it.
+**Alice's OASIS pull reopened the siting question, and the answer moved.** The pocket
+ranking we had been working from rests on the CAISO transmission-induced *outage*
+report, which measures capacity forced offline — an upper bound, not energy the market
+actually backed down. `analysis/screening/econ_nodes_screen_complete.ipynb` now ranks
+every CAISO pricing node on **economic** curtailment: how often its real-time price
+goes negative, across 24 sample days.
 
-**Wind barely has a daily cycle, and that changes the argument.** In the 2024 PyPSA-USA
-profiles for central and northern California, wind runs from a trough of CF 0.08 at
-07:00 to a peak of 0.16 at 19:00 — a **1.95× swing**, against solar going from 3,191 MW
-to zero. A 2025 *Wind Energy Science* study attributes Altamont's output to the sea
-breeze and terrain speedup, strongest in the afternoon, which matches.
+**No Altamont node appears in the top ten.** The ten are Avenal/Kettleman,
+Dairyland/Adera, Newhall, Little Bear/Mendota, Westlands (Panoche), Corcoran/Kings,
+Tejon/Grapevine, Firebaugh, San Bernardino and Arvin. Westside Kern survives only at
+rank 10, via Arvin → `MIDWAY` 230.
 
-So the hub's value here is **not** hour-matching. It is persistence. Alice's duration
-curves show pocket curtailment arriving in flat-topped, multi-day blocks — which is
-what a transmission-constrained *wind* pocket looks like. A battery fills on the first
-day of a block and then has nowhere to put the next day's surplus. A charging hub
-absorbs every day the block lasts.
+**So the anchor is economic curtailment, and the anchor pockets are solar.** Every one
+of the ten is negative in more than half of daytime intervals and almost never at
+night. That settles §9 question 1 the other way: *solar*, not wind.
 
-**That splits the two jobs cleanly:**
+Two things follow:
 
-| | What absorbs the curtailment | What shrinks the interconnection |
+- **The battery does both jobs again.** In a solar pocket it time-shifts charging into
+  the midday belly *and* shaves the hub's peak. The wind-persistence argument — that a
+  battery fills on day one of a multi-day block and a charging load beats it — applied
+  to Altamont and goes with Altamont. Recorded below so we do not re-derive it.
+- **The charging profile's midday share now matters again.** Food delivery draws 39.6%
+  of its energy between 10:00 and 15:00 (§8), which lines up with a solar pocket.
+  Warehouse delivery, at 4.4%, does not. That makes food the right primary case for a
+  reason it did not have before.
+
+*Rejected, recorded so we do not re-argue it:* the wind-pocket framing. Altamont Pass
+(Mulqueeney Ranch, Vasco Winds, Golden Hills, ~576 MW) swings only 1.95× across the
+day, so hour-matching there is not where the value is and the battery would be an
+interconnection-reduction device only. True of Altamont, and Altamont is no longer the
+anchor.
+
+### Two screens, and why neither works alone
+
+| | measures | says |
 |---|---|---|
-| Wind pocket | **the charging load itself**, continuously across a multi-day block | the battery, shaving the hub's own peak |
-| Solar pocket | the battery, time-shifting into the midday belly | the battery, same asset doing both |
+| Curtailment (Alice, OASIS) | where energy is actually stranded | *is there anything here to absorb?* |
+| Shift factors (`network_screen.ipynb`) | where a load unloads the corridor | *can a load here act on it?* |
 
-In a wind pocket the battery is mainly an **interconnection-reduction device**, not a
-curtailment-absorption device. Say which job it is doing; do not let one argument
-borrow the other's evidence.
+The status-quo site makes the point in one number. `METCALF` 230 relieves **its own**
+export corridor at **+0.096/MW** — better than Los Banos manages on Pacheco. It is
+still the wrong site, because it is a 625 MW load bus in San Jose with nothing
+stranded behind it.
 
-*Caveats: the diurnal shapes are zonal (all of central and northern California, not
-Altamont alone), 3-hourly, 2024, and the zonal wind CF of 0.12 is low for real wind —
-treat the shape as indicative and the level as unreliable. CAISO hourly generation for
-the Altamont area would firm this up.*
+> **Relief without curtailment is worthless. Curtailment without relief is
+> unreachable.** Neither screen picks a site; only the product does.
 
-### First network result (2026-11-15)
+### Network result (updated 2026-11-19)
 
 `analysis/network_screen.ipynb`, on WECC240. **No dispatch is assumed.** Shift factors
 are network geometry, and flow direction on a pocket's export lines follows from the
@@ -137,35 +151,44 @@ definition of an export-constrained pocket rather than from a chosen hour.
 
 Relief per MW of hub load on each pocket's own export corridor, positive = relieves:
 
-| Hub at | Altamont corridor | Westside Kern corridor | Pacheco corridor |
-|---|---|---|---|
-| **`TESLA` 230** (in Altamont) | **+0.048** | +0.010 | −0.001 |
-| **`MIDWAY` 230** (in Westside Kern) | −0.006 | **+0.158** | +0.005 |
-| **`LOSBANOS` 230** (in Pacheco) | −0.006 | +0.012 | **+0.100** |
-| `METCALF` 230 (status quo) | +0.014 | +0.010 | +0.000 |
+**A pocket is one substation** — every bus sharing a name stem, at any voltage. That
+is a rule a reader can check, it is the same rule the econ-nodes notebook uses to map
+pricing nodes onto buses, and it replaces the hand-drawn boundaries an earlier version
+used. Those were not reproducible and the boundary moved the answer: `METCALF` scored
++0.051 inside a hand-drawn Pacheco pocket and +0.001 outside it.
+
+| Hub at | TESLA corridor | MIDWAY corridor | LOSBANOS corridor | METCALF corridor |
+|---|---|---|---|---|
+| **`TESLA` 230** | **+0.053** | +0.010 | −0.009 | +0.009 |
+| **`MIDWAY` 230** | −0.007 | **+0.158** | +0.010 | −0.021 |
+| **`LOSBANOS` 230** | −0.006 | +0.012 | **+0.141** | −0.024 |
+| **`METCALF` 230** (status quo) | +0.016 | +0.010 | −0.012 | **+0.096** |
+| *rated export lines* | *14* | *6* | *6* | *8* |
 
 Computed against a generation-weighted distributed slack. The reference bus is
 irrelevant — the distributed matrix is identical to 1.5e-13 whether referenced from
 `TESLA` or from a bus in Area 3 — and the ranking holds at 3.0–3.3× across WECC-wide
 and CAISO-only weightings and across nameplate (`Pmax`) and dispatch (`Pg`) bases.
 
-**The siting rule holds on all three pockets.** For each pocket, the node inside it
-relieves its own corridor most; nodes elsewhere do little or slightly worsen it. The
-status-quo site at `METCALF` scores +0.000 on the Pacheco corridor and +0.010 on
-Westside Kern — a baseline that does nothing, which is what a baseline should do. That
-is L7's sign mirror, measured on a real reduced network.
+**The siting rule holds on every pocket, including the status-quo site.** Read down
+the diagonal: each node tops its own corridor and does little or slightly worsens the
+others. That is L7's sign mirror, measured on a real reduced network.
 
-**But the relief ranking is not the empirical ranking.** By relief per MW, Midway
-(+0.158) beats Los Banos (+0.100) beats Tesla (+0.048) — so Altamont, which ranks
-**first** on curtailment, freight and grid access, comes **last** on the network
-lever, and Midway beats it 3.26×. The reason is structural: Midway sits on Path 15 —
-six high-voltage lines — while Tesla sits in a Bay Area mesh of eighteen export
-branches that diffuses any injection. So empirical screening and network sensitivity
-disagree, and the disagreement is the finding: curtailment volume says where the
-stranded energy is, shift factors say where a load can act on it.
+**Read the line count before the relief number.** Relief rises as the export-line
+count falls, because a withdrawal has to show up somewhere and fewer lines concentrate
+it. Tesla's +0.053 across 14 lines and Midway's +0.158 across 6 are not a clean
+ranking. Treat relief as a **gate** — does a hub here help or hurt? — and rank
+candidates on curtailment absorbed instead. Alice's `MC CALL` node (+0.496 across two
+export lines) is the reductio.
 
-**Hosting capacity does not discriminate.** 986–4,104 MW at an assumed 85% corridor
-loading, against a 9.9 MW hub. Relief and hosting are the same lever pointed
+**With that said, Altamont ranks first on the outage screen and last on the network
+lever**, about 3× below Midway. Midway sits on Path 15, a tight corridor of six
+high-voltage lines; Tesla sits in a Bay Area mesh of fourteen export branches that
+diffuses any injection. The two screens disagree, and the disagreement is the
+finding.
+
+**Hosting capacity does not discriminate.** 392–4,104 MW at an assumed 85% corridor
+loading, against a 9.9 MW hub — 40× to 400× headroom. Relief and hosting are the same lever pointed
 opposite ways — high sensitivity means a node can help most or hurt most.
 
 **What we do not claim.** A "98% → 91% of emergency rating" headline. That needs a
@@ -245,10 +268,10 @@ siting instead of generation siting.
 
 | Layer | Source or method | What it tests |
 |---|---|---|
-| Curtailment exposure | CAISO OASIS | Where surplus strands |
+| **Economic curtailment** | **CAISO OASIS nodal LMPs — done, `screening/econ_nodes_screen_complete.ipynb`.** Share of real-time intervals at a negative price, 24 sample days | Where energy is actually backed down. **This is the anchor** |
 | Shift factor $-\psi_{l,n}$ on binding lines | ISF matrix, built from network data ([L7 §2](../Study/L7-ShiftFactorsPlanning.md)) | Whether load here unloads or overloads the line |
 | Thermal headroom under N-1 | LODF screen, built from the same matrix ([L7 §3–4](../Study/L7-ShiftFactorsPlanning.md)) | Whether the node can host the hub |
-| Pocket shortlist | CAISO outage report × Caltrans truck counts × CEC substations (Alice) | Which pockets are worth screening at all |
+| Pocket shortlist | CAISO outage report × Caltrans truck counts × CEC substations (Alice) | Which pockets are worth screening at all. **Superseded as the anchor by the OASIS row above** — it ranked Altamont first and the market does not |
 | Freight demand | FAF5 × Caltrans truck AADT | Whether trucks pass through |
 | Siteability | Parcel size, highway access, substation distance | Whether it can be built |
 
@@ -268,9 +291,17 @@ the hub only worsens it). L12 says the inherited case is where most large-load c
 disputes actually live. Appendix A's RAS list tells us which pocket constraints are
 pre-existing.
 
+**A pocket is one substation**: every bus sharing a name stem, at any voltage. A rule,
+not a judgement call, and the same rule on both sides of the screen.
+
+**Relief is a gate, not a ranking.** It scales with how few export lines a pocket has,
+so it answers "does a hub here help or hurt?" and not "which node helps most." Rank on
+curtailment absorbed. Always report the export-line count beside a relief number.
+
 **Include a status-quo site** chosen on freight demand alone, ignoring the grid. That
 is how siting is done today. Without a baseline that can lose, every candidate wins
-and there is no finding.
+and there is no finding. `METCALF` plays that role, and it loses on the *product* of
+the two screens while scoring respectably on either alone.
 
 ### Stage 2 — Simulate each design *(answers Q2)*
 
@@ -356,10 +387,11 @@ As delivered on the 10/28 deck:
 | **Interconnection capacity required** (MW) vs. hub charging power | A 20 MW hub may need only a ~6 MW grid connection — cheaper, faster interconnection |
 | **Peak grid draw and load factor** (MW, %) | Flatter, smaller connection puts less stress on the network |
 
-**Open gap:** the Approach slide ranks on **congestion relieved** and nothing measures
-it. Add it as a fifth metric — binding hours and redispatch on the target lines, not
-LMP spreads ([L10 §2](../Study/L10-EconomicTransmissionPlanning.md)) — or drop it from
-the ranking.
+~~**Open gap:** the Approach slide ranks on congestion relieved and nothing measures
+it.~~ **Closed 2026-11-19.** The share of real-time intervals at a negative price is
+that measure, and it is a dispatch phenomenon rather than a price spread, which is
+what [L10 §2](../Study/L10-EconomicTransmissionPlanning.md) asks for. Alice's Step 8
+turns it into MWh/day of curtailment avoided, with and without a battery.
 
 **Dropped, recorded so we do not re-argue them:**
 
@@ -390,11 +422,24 @@ PM co-benefits, if included, are post-processing estimates — not model outputs
 All three candidate pockets are distinct, correctly named buses, and **Path 15 is
 explicitly modelled** as Los Banos ↔ Gates ↔ Midway:
 
-| Pocket | Buses in WECC240 |
-|---|---|
-| **Altamont / Tesla** (rank 1) | `TESLA` 500 (3903), `TESLA` 230 (3923), `TRACY` 500 (8002), `TRACYPMP` 230 (8005), `NEWARK` 230 (3203) |
-| **Westside Kern–Kings** (rank 2) | `MIDWAY` 500 (3803), `MIDWAY` 230 (3805), `MIDWAY1`–`MIDWAY6` 500 kV (3892–3897) |
-| **Pacheco / Los Banos** (rank 3) | `LOSBANOS` 500 (3901), `LOSBANOS` 230 (3917), `GATES` 500 (3802), `GATES` 230 (3804), `PANOCHE` 230 (3404), `MOSSLAND` 500/230/20 (3902, 3918, 3932). **`METCALF` is excluded** — it is our status-quo candidate and scoring it as an insider would destroy the baseline (+0.051 inside vs +0.001 outside). `GATES1` 500 (3891) is also excluded, though the analogous `MIDWAY1`–`6` terminals sit inside the Kern pocket; pocket boundaries are a modelling choice and worth a sensitivity |
+**Pockets are defined by name stem** — one substation, every voltage. The three the
+outage screen picked are carried as the contrast case:
+
+| Pocket | Buses in WECC240 | Rated export lines |
+|---|---|---|
+| **`TESLA`** (Altamont, outage rank 1) | 3903, 3923, 3933 | 14 |
+| **`MIDWAY`** (Westside Kern, rank 2) | 3803, 3805, 3835, 3892–3897 | 6 |
+| **`LOSBANOS`** (Pacheco, rank 3) | 3901, 3917 | 6 |
+| **`METCALF`** (status quo) | 3301, 3303, 3333 | 8 |
+
+Path 15 is explicitly modelled as Los Banos ↔ Gates ↔ Midway.
+
+**The live shortlist is the ten economic-curtailment nodes**, mapped to buses in
+`screening/econ_nodes_screen_complete.ipynb`: Avenal→`GATES`, Dairyland→`WILSON`,
+Newhall→`PARDEE`, Little Bear→`PANOCHE`, Westlands→`PANOCHE`, Corcoran→`MC CALL`,
+Tejon→`VINCENT`, Firebaugh→`PANOCHE`, San Bernardino→`MIRALOMA`, Arvin→`MIDWAY`.
+**All ten mappings are marked `VERIFY`** against the CEC substation layer, and three
+collapse onto `PANOCHE` 230, so they are one result and not three.
 
 **Three things to fix before the ISF code runs on it:**
 
@@ -450,7 +495,7 @@ vector and tabular.*
 | Constraint timeline | CAISO Transmission Plan **Appendix A** — RAS schemes and near-term rating upgrades |
 | Truck volumes by site | Caltrans truck AADT (five-axle counts) |
 | Substations and lines | CEC transmission layer (~2019 vintage) |
-| Economic curtailment, congestion | CAISO OASIS nodal LMP congestion components — **still needed** |
+| Economic curtailment, congestion | CAISO OASIS real-time 15-min nodal LMPs via `gridstatus` — **done**, `data/CAISO LMP - *.ipynb` → `data/economic_curtailment_nodes.xlsx`. 24 sample days; the sample mixes 2025 and 2026 and is missing July, so levels are biased high and rankings are the usable part |
 | Forced outage rates | NERC GADS class averages; RTS-GMLC unit data |
 | Technology cost | NREL ATB — `ATB2024_LCOE_2022-2040.csv` already in hand |
 | Freight flows | FHWA FAF5 |
@@ -498,9 +543,9 @@ modelling and Kelsey led geospatial siting.
 
 | | Kelsey | Alice |
 |---|---|---|
-| **Now** | Charging load profiles | Geospatial siting |
-| **Next** | WECC240 shift-factor screen, reliability gates, L12 study framing | Hub sizing model, curtailment validation |
-| **Done** | 6-bus mechanism figure, curtailment trend chart, repo | Pocket ranking, freight overlay, Appendix A cross-check, workbook |
+| **Now** | Q2 hub sizing model (PyPSA, single node) | Re-run the econ screen on the 9.9 MW profile |
+| **Next** | Reliability gates, L12 study framing, poster | Verify the ten bus mappings; fix the two-year LMP sample |
+| **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, **OASIS pull and economic-curtailment screen** |
 
 ### Kelsey — charging load profiles
 
@@ -561,9 +606,22 @@ Two things decide the shape:
 
 ### Alice — geospatial siting
 
-Continuing from the pocket ranking: validating the pockets against economic
-curtailment, choosing the depot site within each pocket, and maintaining the
-Appendix A constraint timeline.
+**Done — the OASIS pull and the economic-curtailment screen.** 12 Colab notebooks
+(`data/CAISO LMP - *.ipynb`) pulling CAISO real-time 15-minute LMPs for every pricing
+node, ranked on negative-price persistence →
+`data/economic_curtailment_nodes.xlsx` → `screening/econ_nodes_screen_complete.ipynb`,
+which runs all ten through the shift-factor machinery and a battery absorption model.
+All ten relieve their own corridor; the status-quo site does not. Storage shows a knee
+at 5 MW / 10 MWh.
+
+**Open on this work:**
+- The 24 sample days **mix two years** — Jan, Mar, Apr, Aug–Dec from 2025; Feb, May,
+  Jun from 2026; July missing. The node *ranking* is fair (every node sees the same
+  days) but the *levels* — % negative, MWh/day, anything × 365 — are biased high,
+  because the 2026 months are spring in the record-curtailment year.
+- Its absorption numbers were run against the **old 11.5 MW load shape**. Re-run on
+  the 9.9 MW profile and set `HUB_MW = 9.9`.
+- Bus mappings all marked `VERIFY`.
 
 ### Working agreement
 
@@ -575,16 +633,24 @@ Appendix A constraint timeline.
 
 ## 9. Open questions
 
-1. ~~**Is the anchor pocket wind or solar?**~~ **Settled 2026-11-15: wind.** See
-   §2, "What the battery is actually for."
-2. **Does the constraint show up in WECC240 in a belly hour?** The pocket buses exist;
-   whether Path 15 or the Tesla-area lines actually bind under high solar and low load
-   has not been tested. Blocking for Stage 1.
-3. **Do the pocket rankings survive economic curtailment?** The ranking rests on
-   outage GWh, which is an upper bound. Alice to validate against OASIS.
-4. **Adequacy or security?** Which reliability check the professor wants emphasized.
-   We carry both as gates; they now run on different systems (§4, Stage 3).
-5. **Report or poster only** for the final deliverable?
+1. ~~**Is the anchor pocket wind or solar?**~~ ~~Settled 2026-11-15: wind.~~
+   **Re-settled 2026-11-19: solar.** The wind answer described Altamont, and Altamont
+   is no longer the anchor — it does not appear in the economic-curtailment top ten.
+   All ten nodes that do are daytime-negative. See §2.
+2. ~~**Does the constraint show up in WECC240 in a belly hour?**~~ **Dropped.** The
+   screen assumes no operating hour at all: flow direction comes from the definition
+   of an export-constrained pocket, and the unknown loading level is a swept x-axis.
+3. ~~**Do the pocket rankings survive economic curtailment?**~~ **Answered
+   2026-11-19: no.** Altamont ranked first on outage GWh and is absent from the
+   economic ranking. The anchor moved. This is the project's main finding, not a
+   setback — the two screens measure different things and only their product sites a
+   hub.
+4. **Which two or three nodes go into Q2?** Alice proposes Little Bear (`PANOCHE`) and
+   Avenal (`GATES`) as core, Arvin (`MIDWAY`) as the strong-network / weak-price
+   contrast. Needs the mappings verified first.
+5. **Adequacy or security?** Which reliability check the professor wants emphasized.
+   We carry both as gates; they run on different systems (§4, Stage 3).
+6. **Report or poster only** for the final deliverable?
 
 ---
 
@@ -607,14 +673,19 @@ versus outside it.
 ### Timeline
 
 - ~~**10/27–10/28**~~ — pitch deck and presentation. **Done.**
-- ~~**Early Nov**~~ — pocket screening, freight overlay, Appendix A check, repo.
-  **Done.**
-- **11/13–11/18** — WECC240 reader and ISF port; fix zero-x branches and ratings;
-  build the belly-hour snapshot. Charging load profiles in parallel.
-- **11/18–11/23** — run and document the Stage 1 screen on WECC240; settle the
-  anchor pocket.
-- **11/23–11/28** — Stage 2 sizing sweeps; Stage 3 reliability gates.
-- **11/28–12/03** — poster design; mock run-through.
+- ~~**Early Nov**~~ — pocket screening, freight overlay, Appendix A check, repo. **Done.**
+- ~~**11/13–11/18**~~ — WECC240 reader and ISF port; 8,760-hour charging profile;
+  OASIS pull and economic-curtailment screen. **Done.**
+- ~~**11/18–11/19**~~ — Stage 1 screen documented; distributed slack verified
+  slack-invariant; pockets moved to the name-stem rule; anchor moved to economic
+  curtailment. **Done.**
+- **11/20–11/24** — Q2 sizing model: single-node hourly PyPSA, charging load + solar +
+  battery + capped grid link, 8,760 hours. Needs a solar profile (NSRDB/PVWatts for
+  the chosen node). Alice re-runs the econ screen on the 9.9 MW profile and verifies
+  the bus mappings.
+- **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
+  PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
+- **11/27–12/03** — poster design; mock run-through.
 - **12/4** — poster session, 1:30–2:50 PM.
 
-Three weeks left. The screen is the long pole; the poster needs a week.
+Fifteen days. Q2 is the long pole and the poster needs a week.
