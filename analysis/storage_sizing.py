@@ -190,6 +190,111 @@ def evaluate(L, lmp, cong, P, E, relief_per_mw, redispatch=1.0, grid_cap=None):
     }
 
 
+# ===================================================== study 3: LMP value ==
+def load_components(lmp_dir: Path, nodes) -> dict[str, pd.DataFrame]:
+    """Hourly mean LMP and its Energy / Congestion / Loss parts ($/MWh), 8,760 rows each."""
+    cols = ["Interval Start", "Location", "LMP", "Energy", "Congestion", "Loss"]
+    raw = pd.concat([pd.read_csv(f, usecols=cols) for f in sorted(Path(lmp_dir).glob("*.csv"))],
+                    ignore_index=True)
+    raw = raw[raw.Location.isin(nodes)].drop_duplicates(["Interval Start", "Location"])
+    t = pd.to_datetime(raw["Interval Start"], utc=True).dt.tz_convert("US/Pacific").dt.tz_localize(None)
+    raw = raw.assign(hour=t.dt.floor("h"))
+    full = pd.date_range("2025-01-01 00:00", "2025-12-31 23:00", freq="h")
+    return {c: raw.groupby(["hour", "Location"])[c].mean().unstack("Location").reindex(full).ffill().bfill()
+            for c in cols[2:]}
+
+
+def dispatch_min_cost(L, price, P, E, grid_cap=None):
+    """Battery dispatch that minimises the hub's energy bill at nodal LMP.
+
+    Charges in any hour; discharges only to the trucks (no export) and never in a
+    negative-price hour (charging and discharging at once would just burn energy
+    through losses to collect negative prices). Returns (charge, discharge).
+    """
+    T = len(L)
+    if P <= 0 or E <= 0:
+        return np.zeros(T), np.zeros(T)
+    cap = L.max() if grid_cap is None else grid_cap
+    I, D = _soc_rows(T)
+    A_eq = hstack([-ETA * I, I / ETA, D], format="csr")
+    A_ub = hstack([I, -I, csr_matrix((T, T))], format="csr")          # L + c - d <= cap
+    neg = price < 0
+    bounds = ([(0, P)] * T + [(0, 0.0 if n else min(P, l)) for n, l in zip(neg, L)] + [(0, E)] * T)
+    obj = np.r_[price, -price, np.zeros(T)]
+    r = linprog(obj, A_ub=A_ub, b_ub=cap - L, A_eq=A_eq, b_eq=np.zeros(T), bounds=bounds, method="highs")
+    if r.status != 0:
+        raise RuntimeError(f"min-cost LP failed (P={P}, E={E}): {r.message}")
+    return r.x[:T], r.x[T:2 * T]
+
+
+def negative_share_delivered(c, d, neg):
+    """Battery energy delivered that came from negative-price charging (proportional pools)."""
+    s_neg = s_pos = 0.0
+    out = 0.0
+    for ct, dt, nt in zip(c, d, neg):
+        if nt:
+            s_neg += ETA * ct
+        else:
+            s_pos += ETA * ct
+        tot = s_neg + s_pos
+        if dt > 0 and tot > 0:
+            take = dt / ETA
+            f = s_neg / tot
+            out += dt * f
+            s_neg -= take * f
+            s_pos -= take * (1 - f)
+            s_neg, s_pos = max(s_neg, 0.0), max(s_pos, 0.0)
+    return out
+
+
+def evaluate_value(L, comp, P, E, relief_per_mw, redispatch=1.0, grid_cap=None):
+    """Study 3 metrics for one node and battery size, under min-cost dispatch."""
+    lmp, cong = comp["LMP"], comp["Congestion"]
+    c, d = dispatch_min_cost(L, lmp, P, E, grid_cap)
+    g = L + c - d
+    neg, binding = lmp < 0, cong < 0
+    days = len(L) / 24
+    dg = g - L                                          # change in grid draw from the battery
+    absorbed = (L[neg].sum() - d[neg].sum() + negative_share_delivered(c, d, neg)) * redispatch
+    return {
+        "P_MW": P, "E_MWh": E, "hours": E / P if P else 0.0,
+        "bill_k$": (lmp * g).sum() / 1e3,
+        "saving_k$": -(lmp * dg).sum() / 1e3,
+        "saving_energy_k$": -(comp["Energy"] * dg).sum() / 1e3,
+        "saving_congestion_k$": -(cong * dg).sum() / 1e3,
+        "saving_loss_k$": -(comp["Loss"] * dg).sum() / 1e3,
+        "avg_price_paid": (lmp * g).sum() / g.sum(),
+        "absorbed_MWh_day": absorbed / days,
+        "drawn_neg_MWh_day": g[neg].sum() / days,
+        "relief_MWh_day": relief_per_mw * g[binding].sum() / days,
+        "peak_MW": g.max(),
+        "cycles_per_year": d.sum() / E if E else 0.0,
+    }
+
+
+def size_node_value(node, L, comp, relief_per_mw, redispatch=1.0, grid_cap=None,
+                    p_grid=P_GRID, h_grid=H_GRID, power_hours=POWER_SWEEP_HOURS):
+    """Two-pass knee sweep on bill savings ($). Returns (sweep rows, knee row)."""
+    rows = [{"node": node, "pass": "power",
+             **evaluate_value(L, comp, P, P * power_hours, relief_per_mw, redispatch, grid_cap)}
+            for P in p_grid]
+    pw = pd.DataFrame(rows)
+    P_star = knee(pw.P_MW, pw["saving_k$"])
+    en = [{"node": node, "pass": "energy",
+           **evaluate_value(L, comp, P_star, P_star * h, relief_per_mw, redispatch, grid_cap)}
+          for h in h_grid]
+    rows += en
+    en = pd.DataFrame(en)
+    E_star = knee(np.r_[0, en.E_MWh], np.r_[0.0, en["saving_k$"]])
+    best = evaluate_value(L, comp, P_star, E_star, relief_per_mw, redispatch, grid_cap)
+    base = pw.iloc[0]
+    best.update({"node": node,
+                 "absorbed_gain_MWh_day": best["absorbed_MWh_day"] - base.absorbed_MWh_day,
+                 "relief_gain_MWh_day": best["relief_MWh_day"] - base.relief_MWh_day,
+                 "saving_$_per_kWh_yr": best["saving_k$"] / E_star if E_star else 0.0})
+    return pd.DataFrame(rows), best
+
+
 def knee(x, y):
     """Kneedle knee of a concave increasing curve. Returns the x at the knee."""
     x, y = np.asarray(x, float), np.asarray(y, float)
