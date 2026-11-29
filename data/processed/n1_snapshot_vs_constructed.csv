@@ -1,0 +1,8 @@
+pocket,how built (constructed),"worst export-line N-1 %, snapshot: before → with hub","worst export-line N-1 %, CONSTRUCTED: before → with hub","change, CONSTRUCTED (pp)",caused: snapshot / CONSTRUCTED,N-1 hosting MW: snapshot / CONSTRUCTED
+Gates,solar added until the worst export line hits 100% N-1,70.6 → 70.4,100.0 → 99.9,-0.11385946668468705,0 / 0,"1,034 / 843"
+Panoche,solar added until the worst export line hits 100% N-1,69.5 → 69.4,100.0 → 99.8,-0.24218965018236815,0 / 0,"1,170 / 25"
+Wilson,solar added until the worst export line hits 100% N-1,34.8 → 35.1,100.0 → 99.5,-0.46821367043320095,0 / 0,405 / 69
+Midway,solar added until the worst export line hits 100% N-1,126.5 → 126.7,100.0 → 99.9,-0.07998643320038923,0 / 0,"952 / 1,151"
+Tesla,solar added until the worst export line hits 100% N-1,83.1 → 83.0,100.0 → 99.9,-0.13848169172570124,0 / 0,"2,844 / 1,389"
+Los Banos,already over its export limit at spring midday (Path 15 through-path in WECC240),126.5 → 126.4,145.7 → 145.5,-0.1547657753251599,0 / 0,541 / 714
+Metcalf,"status-quo load site: spring load, no solar",37.7 → 37.6,31.9 → 31.8,-0.11646570585857319,0 / 0,"1,591 / 383"

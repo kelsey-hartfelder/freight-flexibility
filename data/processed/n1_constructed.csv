@@ -1,0 +1,8 @@
+pocket,how built,"export N-1 %, before","branches overloaded N-1, before","export N-1 %, with load 9.9 MW","caused, with load 9.9 MW","inherited worsened > 0.1 pp, with load 9.9 MW","inherited relieved > 0.1 pp, with load 9.9 MW","export N-1 %, with remedy 5.9 MW","caused, with remedy 5.9 MW","inherited worsened > 0.1 pp, with remedy 5.9 MW","inherited relieved > 0.1 pp, with remedy 5.9 MW",N-1 hosting MW,limiting line
+Gates,solar added until the worst export line hits 100% N-1,100.00000000000017,45,99.88614053331548,0,0,3,99.93214435823857,0,0,2,843.2979650323779,VACA-DIX–VACA-DIX 500
+Panoche,solar added until the worst export line hits 100% N-1,100.00000000000023,48,99.75781034981786,0,0,3,99.85566475393193,0,0,3,24.859223674271814,IMPERIAL–DEVERS 230
+Wilson,solar added until the worst export line hits 100% N-1,100.00000000000071,41,99.53178632956751,0,6,3,99.72096357014655,0,0,3,68.67554313312095,TRACY–TRACYPMP 500
+Midway,solar added until the worst export line hits 100% N-1,100.00000000000004,44,99.92001356679965,0,1,2,99.95233131758769,0,0,2,1151.4399329459732,LOSBANOS–TRACY 500
+Tesla,solar added until the worst export line hits 100% N-1,100.00000000000007,40,99.86151830827437,0,6,2,99.91747050695142,0,0,0,1389.1423457151445,OLINDA–COTWDWAP 500
+Los Banos,already over its export limit at spring midday (Path 15 through-path in WECC240),145.7015354526062,41,145.54676967728105,0,0,1,145.60930130367498,0,0,0,714.0260094950786,LOSBANOS–LOSBANOS 500
+Metcalf,"status-quo load site: spring load, no solar",31.88132243201315,41,31.764856726154576,0,0,1,31.811913577006518,0,0,0,382.5833965286067,VACA-DIX–VACA-DIX 500
