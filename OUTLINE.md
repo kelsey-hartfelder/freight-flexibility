@@ -526,6 +526,30 @@ PV $1,465/kW_ac; battery $230/kWh + $476/kW, split from ATB's own 2 h / 4 h cost
 **Next:** PVWatts solar profiles; revenue line (fleet charging price, LCFS, retail EV tariff); 2024 prices and
 forecast-based dispatch for robustness; ~~FAF5 freight demand to size each hub~~ (done 11/29, Scaling §); reduced-connection Stage 1 headroom re-run.
 
+**Duty-cycle sensitivity (done 2026-11-29, Kelsey, `analysis/stage2_profile_sensitivity.ipynb` →
+`data/processed/profile_sensitivity.csv`).** Stage 2's sizing re-run with the other two NREL archetypes —
+warehouse delivery (18.5 MW peak, 4.4% of energy 10:00–15:00) and beverage delivery (15.1 MW, 12.4%;
+`charging_profile_8760_beverage.csv`) — at the eight passing nodes plus Metcalf. Food reproduces Stage 2
+exactly. Averages over the six passing econ nodes:
+
+| Profile | Absorbed, no battery | Absorbed, 6 MW / 18 MWh | Share of hub energy from curtailed power | Knee |
+|---|---|---|---|---|
+| Food | 24.5 MWh/day | 33.7 | 40% → 55% | 6 / 18 |
+| Warehouse | 10.0 | 19.0 | 26% → 49% | 7–8 / 21–24 |
+| Beverage | 7.2 | 17.1 | 20% → 48% | 7 / 21–28 |
+
+- **Without storage the duty cycle decides a lot:** evening fleets absorb 59–71% less than food delivery,
+  whose midday charging was doing much of the work.
+- **The battery removes most of that dependence:** with it, every profile draws 48–55% of its energy from
+  curtailed power, and the battery adds the same 9–10 MWh/day for each. The remaining MWh gap is hub size
+  (14 and 13 GWh/yr vs 22). Evening fleets need a somewhat bigger battery.
+- **The siting conclusion holds for every profile:** econ nodes 15–20 MWh/day with the battery, outage
+  pockets 5–7, Metcalf 4–4.5. Without a battery, evening fleets favour Kern-south, whose negative prices run
+  later into the afternoon.
+- *Poster line:* "Site choice holds for every duty cycle tested. Without storage, evening-charging fleets
+  absorb 60–70% less curtailment; with a 6 MW / 18 MWh battery, every fleet draws about half its energy from
+  curtailed power."
+
 **Caveats:** perfect foresight makes every number an upper bound; hourly prices; wholesale
 value at nodal LMP, not a retail bill; one year (2025); the battery cycles 250–350 times a
 year.
@@ -666,7 +690,9 @@ defers, and none has been identified. The defensible claim is a smaller connecti
 the hub itself.
 
 **Sensitivities on the winning design:** battery size, battery cost, solar
-build-out in the pocket, freight electrification pace, discount rate.
+build-out in the pocket, freight electrification pace, discount rate. *Done:* duty cycle (warehouse and
+beverage delivery, §4 Stage 2), forced-outage rate for adequacy (4–8%), freight-gate threshold and mapping
+strictness (`site_selection.ipynb`).
 
 ### Scaling — beyond one hub *(separate from the single-hub results above)*
 
@@ -957,7 +983,7 @@ Alice led modelling and Kelsey led geospatial siting.
 |---|---|---|
 | **Now** | Poster: the story, which results go on it, figures, layout | Current Wilson anchor node (to test Dairyland's mapping); PVWatts solar profiles |
 | **Next** | L12 study framing; mock run-through | Revenue line (fleet charging price, LCFS, retail EV tariff) |
-| **Done** | **Network screen (Q1):** WECC240 reader, shift factors, LODFs validated by brute force, distributed slack proven slack-invariant, name-stem pockets, Pacheco corridor, parallel-circuit fix, first N-1 sweep, the negative result that retired the constructed snapshot, siting-relief and hosting-capacity figures (392–4,104 MW). **Charging profile:** 8,760-hour food-delivery and warehouse profiles, including the dwell-gate fix that set the 9.9 MW peak every later result uses. **Framing decisions:** anchor moved to economic curtailment; the status-quo argument (`METCALF` +0.096); on-site solar dropped on the 17:00-peak evidence (later confirmed by the co-optimisation). **11/29:** FAF5 freight gate (drops Little Bear, Newhall, Sun Harvest, Dairyland) and Westlands as the Q2 Panoche case; poster figure set (`poster_figures.py`), colour-checked for accessibility; **adequacy gate** (`stage3_adequacy.ipynb`, passes). **Also:** repo, OUTLINE upkeep through 11/20, 6-bus mechanism figure, curtailment trend, econ screen re-run at 9.9 MW | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check**, **CAISO binding-constraint check and relief on the confirmed lines, N-1 in a constructed export hour, scaling against transmission-induced and economic curtailment, wind-value Ranking B, siting vs status quo, FAF5 freight flows** |
+| **Done** | **Network screen (Q1):** WECC240 reader, shift factors, LODFs validated by brute force, distributed slack proven slack-invariant, name-stem pockets, Pacheco corridor, parallel-circuit fix, first N-1 sweep, the negative result that retired the constructed snapshot, siting-relief and hosting-capacity figures (392–4,104 MW). **Charging profile:** 8,760-hour food-delivery and warehouse profiles, including the dwell-gate fix that set the 9.9 MW peak every later result uses. **Framing decisions:** anchor moved to economic curtailment; the status-quo argument (`METCALF` +0.096); on-site solar dropped on the 17:00-peak evidence (later confirmed by the co-optimisation). **11/29:** FAF5 freight gate (drops Little Bear, Newhall, Sun Harvest, Dairyland) and Westlands as the Q2 Panoche case; poster figure set (`poster_figures.py`), colour-checked for accessibility; **adequacy gate** (`stage3_adequacy.ipynb`, passes); **duty-cycle sensitivity** (warehouse and beverage profiles, `stage2_profile_sensitivity.ipynb`). **Also:** repo, OUTLINE upkeep through 11/20, 6-bus mechanism figure, curtailment trend, econ screen re-run at 9.9 MW | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check**, **CAISO binding-constraint check and relief on the confirmed lines, N-1 in a constructed export hour, scaling against transmission-induced and economic curtailment, wind-value Ranking B, siting vs status quo, FAF5 freight flows** |
 
 ### Kelsey — charging load profiles
 
@@ -972,27 +998,28 @@ window from the off-shift dwell, and the depot profile from aggregating across
 vehicles, tiled across the year with weekday / weekend variation. Magnitude is
 sanity-checked against NACFE *Run on Less — Electric DEPOT*.
 
-**Duty cycle: food delivery, with warehouse delivery as the sensitivity.** Of the
+**Duty cycle: food delivery, with warehouse and beverage delivery as sensitivities.** Of the
 three archetypes in the NREL data, food delivery is the one that looks like corridor
 freight — 130 miles/day against 76 and 82, runs to 437 miles, departures from 03:35,
 so a round-the-clock regional operation rather than a nine-to-five depot. It is also
-the conservative pick: it has the lowest peak and the best load factor of the three,
-so it makes the *weakest* case for our own thesis. Warehouse delivery is the other
-plausible read of a Tracy hub (regional runs out of a distribution centre) and is
-carried as the sensitivity.
+the conservative pick for the connection: it has the lowest peak and the best load factor of the
+three. For curtailment it is the *favourable* case, because it charges at midday — the duty-cycle
+sensitivity (§4, Stage 2) measures how much that matters. Warehouse delivery is the other plausible read
+of a Tracy hub (regional runs out of a distribution centre); beverage delivery, the third NREL archetype,
+was added as a second sensitivity on 2026-11-29 (`charging_profile_8760_beverage.csv`).
 
 **First result, and it contradicts the pitch.** At 350 kW a truck replaces a day's
 driving in well under an hour, so dwell length barely constrains anything — the
 profile is the distribution of *when trucks are parked*, not an overnight charge.
 250 trucks/day:
 
-| | Food (primary) | Warehouse (sensitivity) |
-|---|---|---|
-| Peak | **9.9 MW** at 17:00 | 18.5 MW at 17:00 |
-| Load factor | **25.8%** | 8.7% |
-| Energy per weekday | 70.8 MWh (1.8× NACFE's largest depot) | 44.8 MWh |
-| Energy 10:00–15:00 | **39.6%** | 4.4% |
-| Energy 22:00–06:00 | 1.9% | 0.1% |
+| | Food (primary) | Warehouse (sensitivity) | Beverage (sensitivity) |
+|---|---|---|---|
+| Peak | **9.9 MW** at 17:00 | 18.5 MW at 17:00 | 15.1 MW at 18:00 |
+| Load factor | **25.8%** | 8.7% | 9.9% |
+| Energy per weekday | 70.8 MWh (1.8× NACFE's largest depot) | 44.8 MWh | 41.5 MWh |
+| Energy 10:00–15:00 | **39.6%** | 4.4% | 12.4% |
+| Energy 22:00–06:00 | 1.9% | 0.1% | 1.6% |
 
 Food spreads its load mainly because **its trucks finish early**: 78 of 236
 vehicle-days end their last shift before 14:00 and another 57 by 16:00, so charging
@@ -1004,8 +1031,8 @@ framing does not survive immediate charging** under either duty cycle. The
 **wind-versus-solar question gets sharper**: food's 36% midday draw lines up with a
 solar pocket and warehouse's 4% does not, while Altamont Pass wind peaks late
 afternoon and suits both. And the **Q2 case survives either way** — even at food's
-better load factor the peak-to-average gap is large, and that gap is what solar and a
-battery close. The hub is peak-constrained, not energy-constrained, so reaching
+better load factor the peak-to-average gap is large, and that gap is what a battery
+closes. The hub is peak-constrained, not energy-constrained, so reaching
 20–40 MW needs more trucks or faster chargers, not more energy.
 
 Two things decide the shape:
@@ -1086,11 +1113,11 @@ at 5 MW / 10 MWh.
 4. ~~**Which two or three nodes go into Q2?**~~ **Answered; revised 2026-11-29.** Avenal
    (`GATES`) primary, Westlands (`PANOCHE`) Panoche case, Adobe Solar (`MIDWAY`)
    contrast. Little Bear dropped: it fails the FAF5 freight gate. See §4, Stage 2.
-7. **Solar + storage mix?** On-site solar was dropped 2026-11-20 but the final deliverable
-   asks for it. Next model co-optimises solar, battery and connection per node (§4, Stage 2).
-5. **Adequacy or security?** Which reliability check the professor wants emphasized.
+5. ~~**Solar + storage mix?**~~ **Answered 2026-11-29: no on-site solar.** The co-optimisation with
+   costs never builds solar inside a curtailment pocket (§4, Stage 2), confirming the 2026-11-20 decision.
+6. **Adequacy or security?** Which reliability check the professor wants emphasized.
    We carry both as gates; they run on different systems (§4, Stage 3).
-6. **Report or poster only** for the final deliverable?
+7. **Report or poster only** for the final deliverable?
 
 ---
 
@@ -1127,7 +1154,7 @@ versus outside it.
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
 - ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints; N-1 in a constructed midday export hour. **Done.**
 - ~~**11/29**~~ — FAF5 freight flows at each node; demand-based hub size. **Done.**
-- ~~**11/29**~~ — FAF5 freight gate; poster figures; adequacy gate (passes). **Done** (Kelsey).
+- ~~**11/29**~~ — FAF5 freight gate; poster figures; adequacy gate (passes); duty-cycle sensitivity. **Done** (Kelsey).
 - **11/30–12/03** — poster: final results table and headline, layout; mock run-through. PVWatts solar (Alice).
 - **12/4** — poster session, 1:30–2:50 PM.
 

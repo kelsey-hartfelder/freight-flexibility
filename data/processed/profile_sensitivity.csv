@@ -1,0 +1,28 @@
+profile,node,pocket,set,hub GWh/yr,hub peak MW,"absorbed, no battery","share neg, no battery","absorbed, 6/18 battery","share neg, 6/18 battery",knee MW,knee MWh,"absorbed, knee","share neg, knee"
+food,S621AC_7_N001,Adobe Solar / Wheeler Ridge,econ,22.358,9.897,23.17,0.378,31.195,0.509,6.0,18.0,31.195,0.509
+food,AVENAL_6_GN001,Avenal,econ,22.358,9.897,27.814,0.454,39.133,0.639,6.0,18.0,39.133,0.639
+food,Q526C2_7_N006,Huron / Schindler,econ,22.358,9.897,27.602,0.451,38.047,0.621,6.0,18.0,38.047,0.621
+food,LOSBANOS_5_B1,Los Banos / Pacheco,congestion,22.358,9.897,6.496,0.106,9.394,0.153,6.0,18.0,9.394,0.153
+food,PANOCHE_2_N055,Westlands,econ,22.358,9.897,23.904,0.39,33.308,0.544,6.0,18.0,33.308,0.544
+food,SNBRNRD_6_N001,San Bernard (Kern),econ,22.358,9.897,22.587,0.369,30.668,0.501,6.0,18.0,30.668,0.501
+food,TEJON_6_N001,Tejon / Grapevine,econ,22.358,9.897,21.948,0.358,30.1,0.491,6.0,18.0,30.1,0.491
+food,MIDWAY_1_N002,Westside Kern,congestion,22.358,9.897,9.776,0.16,13.673,0.223,6.0,18.0,13.673,0.223
+food,METCALF_1_N018,San Jose,status quo,22.358,9.897,5.197,0.085,7.504,0.123,6.0,18.0,7.504,0.123
+warehouse,S621AC_7_N001,Adobe Solar / Wheeler Ridge,econ,14.13,18.473,12.024,0.311,19.382,0.501,7.0,21.0,20.301,0.524
+warehouse,AVENAL_6_GN001,Avenal,econ,14.13,18.473,7.549,0.195,19.091,0.493,8.0,24.0,22.134,0.572
+warehouse,Q526C2_7_N006,Huron / Schindler,econ,14.13,18.473,9.235,0.239,19.831,0.512,8.0,24.0,22.518,0.582
+warehouse,LOSBANOS_5_B1,Los Banos / Pacheco,congestion,14.13,18.473,1.918,0.05,5.225,0.135,8.0,24.0,6.168,0.159
+warehouse,PANOCHE_2_N055,Westlands,econ,14.13,18.473,8.165,0.211,17.895,0.462,8.0,24.0,20.44,0.528
+warehouse,SNBRNRD_6_N001,San Bernard (Kern),econ,14.13,18.473,11.7,0.302,19.188,0.496,7.0,21.0,20.12,0.52
+warehouse,TEJON_6_N001,Tejon / Grapevine,econ,14.13,18.473,11.085,0.286,18.716,0.483,7.0,21.0,19.682,0.508
+warehouse,MIDWAY_1_N002,Westside Kern,congestion,14.13,18.473,3.033,0.078,7.124,0.184,8.0,24.0,8.22,0.212
+warehouse,METCALF_1_N018,San Jose,status quo,14.13,18.473,1.816,0.047,4.458,0.115,8.0,24.0,5.207,0.135
+beverage,S621AC_7_N001,Adobe Solar / Wheeler Ridge,econ,13.09,15.051,9.768,0.272,17.819,0.497,7.0,21.0,18.806,0.524
+beverage,AVENAL_6_GN001,Avenal,econ,13.09,15.051,4.63,0.129,17.087,0.476,7.0,28.0,21.724,0.606
+beverage,Q526C2_7_N006,Huron / Schindler,econ,13.09,15.051,5.305,0.148,17.101,0.477,7.0,28.0,21.01,0.586
+beverage,LOSBANOS_5_B1,Los Banos / Pacheco,congestion,13.09,15.051,1.2,0.033,4.725,0.132,8.0,24.0,5.698,0.159
+beverage,PANOCHE_2_N055,Westlands,econ,13.09,15.051,4.642,0.129,15.516,0.433,7.0,21.0,17.051,0.475
+beverage,SNBRNRD_6_N001,San Bernard (Kern),econ,13.09,15.051,9.46,0.264,17.682,0.493,7.0,21.0,18.694,0.521
+beverage,TEJON_6_N001,Tejon / Grapevine,econ,13.09,15.051,9.154,0.255,17.43,0.486,7.0,21.0,18.471,0.515
+beverage,MIDWAY_1_N002,Westside Kern,congestion,13.09,15.051,1.763,0.049,6.217,0.173,7.0,28.0,7.777,0.217
+beverage,METCALF_1_N018,San Jose,status quo,13.09,15.051,1.104,0.031,3.964,0.111,7.0,21.0,4.38,0.122
