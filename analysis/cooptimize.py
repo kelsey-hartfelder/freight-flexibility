@@ -109,8 +109,16 @@ def _soc_shift(T):
     return I - csr_matrix((np.ones(T), (np.arange(T), (np.arange(T) - 1) % T)), shape=(T, T))
 
 
-def solve(L, lmp, cf, costs: Costs, G_cap=None, allow_solar=True, allow_battery=True):
-    """Return dict of sizes, dispatch arrays and cost terms."""
+def solve(L, lmp, cf, costs: Costs, G_cap=None, allow_solar=True, allow_battery=True,
+          credit=None, credit_cap=None):
+    """Return dict of sizes, dispatch arrays and cost terms.
+
+    credit / credit_cap (optional, arrays of length T): a value in $/MWh for grid energy the hub draws
+    while the pocket's renewables are being curtailed, up to credit_cap MW in each hour (the curtailment
+    there). Used to value absorbed transmission-induced wind curtailment, which LMPs don't always show.
+    In hours with credit_cap > 0 the battery may charge but not discharge, so it can't cycle energy
+    through losses to collect the credit.
+    """
     T = len(L)
     a = costs.annual()
     I = eye(T, format="csr"); Z = csr_matrix((T, T)); D = _soc_shift(T)
@@ -137,6 +145,8 @@ def solve(L, lmp, cf, costs: Costs, G_cap=None, allow_solar=True, allow_battery=
     # what a connection cap forces: the part of the truck load above the cap.
     neg_allow = np.zeros(T) if G_cap is None else np.clip(L - G_cap, 0, None)
     d_ub = np.where(neg, neg_allow, L) if allow_battery else np.zeros(T)
+    if credit is not None:
+        d_ub = np.where(np.asarray(credit_cap) > 0, np.minimum(d_ub, neg_allow), d_ub)
     bounds = ([(0, None)] * T + [(0, None)] * T + [(0, None)] * T + [(0, None)] * T
               + [(0, u) for u in d_ub] + [(0, None)] * T
               + [(0, None if allow_solar else 0.0),
@@ -144,16 +154,27 @@ def solve(L, lmp, cf, costs: Costs, G_cap=None, allow_solar=True, allow_battery=
                  (0, None if allow_battery else 0.0),
                  (0, G_cap)])
     obj = np.r_[lmp, np.zeros(5 * T), a["S"], a["P"], a["E"], a["G"]]
+    if credit is not None:                                   # extra variables: absorbed curtailment, MW
+        A_eq = hstack([A_eq, csr_matrix((2 * T, T))], format="csr")
+        A_ub = vstack([hstack([A_ub, csr_matrix((5 * T, T))]),
+                       hstack([-I, Z, Z, Z, Z, Z, zc, zc, zc, zc, I])], format="csr")   # absorbed <= g
+        b_ub = np.r_[b_ub, np.zeros(T)]
+        bounds += [(0, float(c)) for c in credit_cap]
+        obj = np.r_[obj, -np.asarray(credit, float)]
     r = linprog(obj, A_ub=A_ub, b_ub=b_ub, A_eq=A_eq, b_eq=b_eq, bounds=bounds, method="highs")
     if r.status != 0:
         return {"status": r.message}
     x = r.x
     g, u, cs, cg, d, soc = (x[k * T:(k + 1) * T] for k in range(6))
-    S, P, E, G = x[nT:]
-    return {"status": "ok", "S": S, "P": P, "E": E, "G": G, "g": g, "u": u, "cs": cs, "cg": cg, "d": d,
-            "energy_cost": float(lmp @ g),
-            "capital_cost": float(a["S"] * S + a["P"] * P + a["E"] * E + a["G"] * G),
-            "total_cost": float(r.fun)}
+    S, P, E, G = x[nT:nT + 4]
+    out = {"status": "ok", "S": S, "P": P, "E": E, "G": G, "g": g, "u": u, "cs": cs, "cg": cg, "d": d,
+           "energy_cost": float(lmp @ g),
+           "capital_cost": float(a["S"] * S + a["P"] * P + a["E"] * E + a["G"] * G),
+           "total_cost": float(r.fun)}
+    if credit is not None:
+        ab = x[nT + 4:]
+        out.update({"absorbed_credit": ab, "credit_value": float(np.asarray(credit) @ ab)})
+    return out
 
 
 def metrics(res, L, lmp, cong, relief_per_mw, redispatch=1.0):
