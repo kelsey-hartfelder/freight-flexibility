@@ -1,0 +1,19 @@
+pocket,stem,resource,type,Pmax_MW,GWh_capacity_hours,days,located_by,km_to_node
+Gates,AVENAL,Avenal Park Solar Project,solar,20.0,9.3,39,project node (AVENAL_6_GN001),0.0
+Gates,GATES,West Gates Solar Station,solar,10.0,2.22,10,CEC substation name (Gates),18.79
+Los Banos,GONZAG,Gonzaga Wind Farm,wind,51.85,366.02,122,outage workbook pocket table,7.99
+Los Banos,INTTRB,Dino Point Wind,wind,17.33,87.79,211,outage workbook pocket table,7.99
+Los Banos,WRGTSR,Wright Solar BESS,solar,200.0,14.28,7,outage workbook pocket table,7.99
+Midway,ADOBEE,Adobe Solar,solar,20.0,0.69,4,project node (Adobe Solar),0.0
+Midway,LAMONT,Regulus Solar,solar,60.0,0.55,1,CAISO price map,22.79
+Midway,MAGUND,Bakersfield Solar 1,solar,5.25,0.07,4,CEC substation name (Magunden),28.65
+Midway,ELNIDO,East Cleveland Solar,solar,3.0,0.02,1,CAISO price map,12.29
+Panoche,OROLOM,Oro Loma Solar 1,solar,10.0,1.66,6,CEC substation name (Oro Loma),18.78
+Panoche,STROUD,Stroud Solar Station,solar,20.0,1.66,8,CAISO price map,17.54
+Panoche,LTBERA,Little Bear Solar 1,solar,40.0,0.71,4,project node (LTBERA03_7_N001),0.0
+Panoche,MERCED,Mission Solar,solar,1.5,0.66,10,CAISO price map,28.04
+Panoche,HURON,Huron Solar Station,solar,20.0,0.3,1,CAISO price map,21.41
+Panoche,GIFFEN,Aspiration Solar G,solar,10.0,0.25,5,CAISO price map,19.83
+Panoche,CANTUA,Cantua Solar Station,solar,20.0,0.11,1,CEC substation name (Cantua),19.25
+Tesla,USWPJR,Vasco Wind,wind,78.2,199.79,110,outage workbook pocket table,7.92
+Tesla,MULQNY,Mulqueeney Ranch Wind,wind,80.0,95.44,50,outage workbook pocket table,7.92
