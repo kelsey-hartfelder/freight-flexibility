@@ -319,7 +319,7 @@ Three gates, then a rank, then one site per pocket (pocket = WECC240 bus), so `P
 |---|---|
 | Gate: network | Relief > 0 per MW on the pocket's own corridor |
 | Gate: mapping | Bus mapping `verified` (price check), **`CAISO-confirmed`** (a binding constraint at the pocket drives the node's congestion price) or `weak`; `untested` fails |
-| Gate: freight | ≤ **10 miles (16.1 km)** to a route with ≥ 2,000 five-axle trucks/day *(was 10 km until 2026-11-29)* |
+| Gate: freight | The busiest road within 10 miles carries enough trucks that a 9.9 MW hub (250 trucks/day) needs **≤ 10% of them** (FHWA FAF5 combination-unit trips, `faf5_node_flows.csv`) *(2026-11-29; was ≤ 10 miles to a Caltrans route with ≥ 2,000 five-axle trucks/day)* |
 | Rank | Two rankings are kept side by side (below): **A**, before costs, on study 3 bill saving with prices floored at −$150; **B**, with costs, on net benefit at the co-optimised solar + storage + connection size |
 
 Each pick is also flagged on whether it beats the status-quo site (`METCALF`), and on whether it **adds to** the
@@ -327,38 +327,42 @@ Each pick is also flagged on whether it beats the status-quo site (`METCALF`), a
 
 *Mapping update (2026-11-29):* all ten economic-curtailment nodes are `CAISO-confirmed`: their congestion price
 falls $22–96/MWh when their pocket's top binding constraint binds, against $1–15 otherwise. **Dairyland
-(untested → confirmed by Le Grand–Adera Tap 115 kV) now passes**, so the Wilson pocket enters both lists. Altamont
+(untested → confirmed by Le Grand–Adera Tap 115 kV) now passes the mapping gate**, but it fails the FAF5 freight
+gate (needs 17% of SR-99's trucks), so the Wilson pocket is on neither list. Altamont
 stays untested; Westside Kern, Los Banos and Metcalf aren't supported by CAISO's constraints.
 
-#### Ranking A — storage at its knee size, before equipment costs (2026-11-28; gate widened to 10 miles 2026-11-29)
+#### Ranking A — storage at its knee size, before equipment costs (2026-11-28; FAF5 freight gate 2026-11-29)
 
 Ranked on study 3 bill saving at nodal LMP, prices floored at −$150, with the knee-size battery (about 6 MW / 18
 MWh) and no capital cost. This measures **what a battery is worth** at each node, not whether it is worth building.
 Reproduce with `RANKING=A` in `site_selection.ipynb` → `data/processed/site_shortlist_A.csv`.
 
-| Node | Pocket (bus) | Gates | Bill saving $k/yr | Absorbed MWh/day |
+| Node | Pocket (bus) | Gates (capture of passing trucks needed) | Bill saving $k/yr | Absorbed MWh/day |
 |---|---|---|---|---|
-| **Avenal** | **Gates** | **passes** (11.1 km) | **690** | **39.1** |
-| **Dairyland / Adera** | **Wilson** | **passes** (CAISO-confirmed) | **354** | **40.7** |
-| Newhall (PG&E) | Wilson | fails freight (24 km) | 348 | 41.7 |
-| **San Bernard (Kern)** | **Midway** | **passes** | **345** | **30.7** |
-| Little Bear / Mendota | Panoche | fails freight (20.1 km) | 338 | 42.9 |
-| Tejon / Grapevine | Midway | passes | 312 | 30.1 |
-| Adobe Solar / Wheeler Ridge | Midway | passes | 310 | 31.2 |
-| **Westlands** | **Panoche** | **passes** | **295** | **33.3** |
-| Huron / Schindler (Q526C2) | Panoche | passes (14.9 km) | 287 | 38.0 |
-| Sun Harvest / Dos Palos | Panoche | passes (14.3 km) | 280 | 30.9 |
+| **Avenal** | **Gates** | **passes** (8% of I-5) | **690** | **39.1** |
+| Dairyland / Adera | Wilson | fails freight (17% of SR-99) | 354 | 40.7 |
+| Newhall (PG&E) | Wilson | fails freight (245% of SR-33) | 348 | 41.7 |
+| **San Bernard (Kern)** | **Midway** | **passes** (6% of I-5) | **345** | **30.7** |
+| Little Bear / Mendota | Panoche | fails freight (245% of SR-33) | 338 | 42.9 |
+| Tejon / Grapevine | Midway | passes (6%) | 312 | 30.1 |
+| Adobe Solar / Wheeler Ridge | Midway | passes (6%) | 310 | 31.2 |
+| **Westlands** | **Panoche** | **passes** (8%) | **295** | **33.3** |
+| Huron / Schindler (Q526C2) | Panoche | passes (8%) | 287 | 38.0 |
+| Sun Harvest / Dos Palos | Panoche | fails freight (174% of SR-33) | 280 | 30.9 |
 | *San Jose (Metcalf), status quo* | *Metcalf* | *baseline* | *202* | *7.5* |
-| **Los Banos** | **Los Banos** | **passes** | **151** | **9.4** |
-| Altamont (Vasco) | Tesla | fails mapping (untested) | 143 | 6.1 |
-| Westside Kern | Midway | passes | 113 | 13.7 |
+| **Los Banos** | **Los Banos** | **passes** (8.5%) | **151** | **9.4** |
+| Altamont (Vasco) | Tesla | fails mapping (untested) and freight (12% of I-580) | 143 | 6.1 |
+| Westside Kern | Midway | passes (7%) | 113 | 13.7 |
 
-**List A (one per pocket):** 1. **Avenal → `GATES`** ($690k/yr); 2. **Dairyland → `WILSON`** ($354k); 3. San Bernard →
-`MIDWAY` ($345k); 4. Westlands → `PANOCHE` ($295k); 5. Los Banos → `LOSBANOS` ($151k, **flagged: adds to CAISO's
-binding constraints**). Los Banos beats Metcalf on curtailment absorbed but not on
-dollars. The Kern-south pick is close (San Bernard $345k, Tejon $312k, Adobe Solar $310k). *At the old 10 km gate,
-Avenal missed by 1.1 km, within the uncertainty of its location. The 10-mile gate admits it, plus Q526C2 and Sun
-Harvest; Little Bear (20 km) and Newhall (24 km) still fail.*
+**List A (one per pocket):** 1. **Avenal → `GATES`** ($690k/yr); 2. San Bernard → `MIDWAY` ($345k); 3. Westlands →
+`PANOCHE` ($295k); 4. Los Banos → `LOSBANOS` ($151k, **flagged: adds to CAISO's binding constraints**, −$440k/yr on
+them). Los Banos beats Metcalf on curtailment absorbed but not on dollars. The Kern-south pick is close (San Bernard
+$345k, Tejon $312k, Adobe Solar $310k).
+
+*Freight gate changed 2026-11-29* from distance to a Caltrans route to FAF5 truck flows: whether enough trucks pass
+for a 9.9 MW hub, not just whether a busy road is near. It removes Little Bear, Newhall and Sun Harvest (SR-33,
+100–145 trucks/day; Sun Harvest had passed on a Caltrans count for SR-152 that FAF5 shows turning onto I-5 at Los
+Banos) and Dairyland (17%). The three SR-33 nodes stay in every results table, marked as failing the gate.
 
 #### Ranking B — co-optimised solar + storage + connection, with costs (2026-11-29)
 
@@ -370,9 +374,8 @@ The notebook default → `data/processed/site_shortlist.csv`.
 |---|---|---|---|---|---|---|
 | 1 | Midway (Kern-south) | Adobe Solar / Wheeler Ridge | 0 | 1.3 / 2.3 | 9.9 | 18 |
 | 2 | Gates | **Avenal** | 0 | 0.8 / 3.8 | 9.9 | 11 |
-| 3 | Wilson | **Dairyland / Adera** | 0 | 0 / 0 | 9.9 | 0 |
-| 4 | Panoche | **Huron / Schindler (Q526C2)** | 0 | 0 / 0 | 9.9 | 0 |
-| 5 | Los Banos | Los Banos *(flag: adds to CAISO's binding constraints)* | 0 | 0 / 0 | 9.9 | 0 |
+| 3 | Panoche | **Huron / Schindler (Q526C2)** | 0 | 0 / 0 | 9.9 | 0 |
+| 4 | Los Banos | Los Banos *(flag: adds to CAISO's binding constraints)* | 0 | 0 / 0 | 9.9 | 0 |
 
 *Ties at $0 are broken by curtailment absorbed, so Panoche's pick is Q526C2 (27.6 MWh/day, 14.9 km from I-5) over
 Westlands (23.9 MWh/day, 3.8 km). Breaking ties on freight distance instead would pick Westlands.*
@@ -481,19 +484,20 @@ Harvest), **Dairyland–Newhall–Little Bear**, and **Kern-south**, plus Avenal
 buses fit the first well and the other two loosely, so relief numbers there are the
 weakest in the study.
 
-**Q2 nodes — proposed 2026-11-28, to confirm:**
+**Q2 nodes — revised 2026-11-29 (Little Bear fails the FAF5 freight gate):**
 
 | Role | Node → bus | Why |
 |---|---|---|
 | Primary | **Avenal** (`AVENAL_6_GN001`) → `GATES` 230 | Largest dollar value and largest storage gain; 8-line pocket. **11 km from I-5**, not on it (the node is by Avenal State Prison, not at Kettleman City) |
-| High-curtailment case | **Little Bear / Mendota** (`LTBERA03_7_N001`) → `PANOCHE` 230 | Highest MWh absorbed at every size. 20 km off I-5: best grid site, not best freight site |
+| Panoche case | **Westlands** (`PANOCHE_2_N055`) → `PANOCHE` 230 | Verified mapping, 3.8 km from I-5, needs 8% of passing trucks. Ranking A's Panoche pick. Absorbs 33.3 MWh/day with the knee battery; Q526C2, Ranking B's pick on a $0 tie-break, absorbs more (38.0) but is 15 km off I-5 |
 | Contrast case | **Adobe Solar** (`S621AC_7_N001`, formerly "Arvin") → `MIDWAY` 230 | Weak prices, but the best freight site of the ten: 2.4 km from SR-99 at Wheeler Ridge |
 
-Alternate: **Westlands** → `PANOCHE` 230. Its mapping is verified and it is 3.8 km from I-5.
-(Newhall, the old alternate, moved to `WILSON` and is 24 km off-corridor.)
+*Dropped:* **Little Bear**, the old high-curtailment case. It absorbs the most of any node (42.9 MWh/day) but sees
+about 100 trucks/day on SR-33, so a 9.9 MW hub there has no trucks to serve. The best grid site and the best
+freight sites are different places — a poster point.
 
 *With costs (Ranking B):* Avenal's economic battery is 0.8 MW / 3.8 MWh at 2025 costs + ITC (3.3 / 10.9 at 2035
-costs), Little Bear's is none, and Adobe Solar's is 1.3 / 2.3. The Q2 roles still hold. The knee sizes above are
+costs), Westlands' is none, and Adobe Solar's is 1.3 / 2.3. The Q2 roles still hold. The knee sizes above are
 what each node's battery is *worth*, not what is worth *building*.
 
 **On-site solar — dropped 2026-11-20; under review.** All 100 of the hub's highest-load
@@ -1011,7 +1015,8 @@ at 5 MW / 10 MWh.
   MWh. The transmission pockets come last.
 - **Bus-mapping price check** — econ notebook Step 7b: three verified, two remapped, the rest weak or untested.
 - **Site-selection rule** — `site_selection.ipynb`: three gates, then a rank, one site per pocket. Ranking A
-  (before costs): San Bernard, Westlands, Los Banos. Ranking B (with costs): Adobe Solar, Westlands, Los Banos.
+  (before costs): Avenal, San Bernard, Westlands, Los Banos. Ranking B (with costs): Adobe Solar, Avenal, Q526C2,
+  Los Banos (FAF5 freight gate, 2026-11-29).
 - **Solar + storage + connection co-optimisation** — `stage3_cooptimisation.ipynb`, `cooptimize.py`, on NREL ATB
   2025 costs: no solar in any curtailment pocket; storage pays only at Adobe Solar and Avenal, with the ITC.
 - **Line-flow congestion metric and N-1 check** — `stage3_network.ipynb`, `network.py`: 11–17.5 MWh/day of relief
@@ -1045,10 +1050,9 @@ at 5 MW / 10 MWh.
    economic ranking. The anchor moved. This is the project's main finding, not a
    setback — the two screens measure different things and only their product sites a
    hub.
-4. ~~**Which two or three nodes go into Q2?**~~ **Answered 2026-11-20: three.** Avenal
-   (`GATES`) primary, Little Bear (`PANOCHE`) high-curtailment case, Adobe Solar (formerly
-   "Arvin", `MIDWAY`) contrast. **Revised 2026-11-28:** alternate is now Westlands (`PANOCHE`,
-   verified), since Newhall moved to `WILSON`. See §4, Stage 2.
+4. ~~**Which two or three nodes go into Q2?**~~ **Answered; revised 2026-11-29.** Avenal
+   (`GATES`) primary, Westlands (`PANOCHE`) Panoche case, Adobe Solar (`MIDWAY`)
+   contrast. Little Bear dropped: it fails the FAF5 freight gate. See §4, Stage 2.
 7. **Solar + storage mix?** On-site solar was dropped 2026-11-20 but the final deliverable
    asks for it. Next model co-optimises solar, battery and connection per node (§4, Stage 2).
 5. **Adequacy or security?** Which reliability check the professor wants emphasized.

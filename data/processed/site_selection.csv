@@ -1,15 +1,15 @@
-node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,value on CAISO-binding lines $k/yr,adds to CAISO-binding lines,selected,runner-up in pocket
-S621AC_7_N001,econ,Adobe Solar / Wheeler Ridge,Midway,MIDWAY 230,CAISO-confirmed,SR-99,2.4,10203,0.158,True,True,True,True,True,,18.0,24.9,0.0,1.3,2.3,9.9,,48.8,False,True,False
-AVENAL_6_GN001,econ,Avenal,Gates,GATES 230,CAISO-confirmed,I-5,11.1,9402,0.148,True,True,True,True,True,,11.3,30.4,0.0,0.8,3.8,9.9,,189.2,False,True,False
-Q526C2_7_N006,econ,Huron / Schindler,Panoche,PANOCHE 230,verified,I-5,14.9,8665,0.167,True,True,True,True,True,,0.0,27.6,0.0,0.0,0.0,9.9,,149.9,False,True,False
-DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,WILSON 230,CAISO-confirmed,SR-152,3.1,2746,0.25,True,True,True,True,True,,-0.0,32.4,0.0,0.0,0.0,9.9,,80.4,False,True,False
-LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,0.141,True,True,True,True,True,,-0.0,6.5,0.0,0.0,0.0,9.9,,-440.5,True,True,False
-PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,0.167,True,True,True,True,True,,-0.0,23.9,0.0,0.0,0.0,9.9,,149.9,False,False,True
-SUNHRVST_7_N001,econ,Sun Harvest / Dos Palos,Panoche,PANOCHE 230,verified,SR-152,14.3,2746,0.167,True,True,True,True,True,,0.0,22.2,0.0,0.0,0.0,9.9,,149.9,False,False,True
-SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,CAISO-confirmed,SR-99,8.7,10203,0.158,True,True,True,True,True,,0.0,22.6,0.0,0.0,0.0,9.9,,48.8,False,False,True
-TEJON_6_N001,econ,Tejon / Grapevine,Midway,MIDWAY 230,CAISO-confirmed,SR-99,0.5,5331,0.158,True,True,True,True,True,,-0.0,21.9,0.0,0.0,0.0,9.9,,48.8,False,False,True
-MIDWAY_1_N002,congestion,Westside Kern,Midway,MIDWAY 230,verified,I-5,3.8,9483,0.158,True,True,True,True,True,,-0.0,9.8,0.0,0.0,0.0,9.9,,48.8,False,False,True
-LTBERA03_7_N001,econ,Little Bear / Mendota,Panoche,PANOCHE 230,CAISO-confirmed,I-5,20.1,8665,0.167,True,True,False,True,False,,-0.0,35.2,0.0,0.0,0.0,9.9,20.1 km to I-5,149.9,False,False,False
-NEWHALL_1_N002,econ,Newhall (PG&E),Wilson,WILSON 230,CAISO-confirmed,SR-152,24.0,2746,0.25,True,True,False,True,False,,-0.0,33.4,0.0,0.0,0.0,9.9,24 km to SR-152,80.4,False,False,False
-VASCO_6_N001,congestion,Altamont,Tesla,TESLA 230,untested,I-580,0.1,10333,0.053,True,False,True,True,False,,0.0,4.2,0.0,0.0,0.0,9.9,mapping untested,-16.6,True,False,False
-METCALF_1_N018,status quo,San Jose,Metcalf,METCALF 230,verified,US-101,0.4,5445,0.096,True,True,True,False,False,,0.0,5.2,0.0,0.0,0.0,9.9,baseline (status quo),-17.5,True,False,False
+node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,FAF5 road,FAF5 trucks/day,capture needed,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,value on CAISO-binding lines $k/yr,adds to CAISO-binding lines,selected,runner-up in pocket
+S621AC_7_N001,econ,Adobe Solar / Wheeler Ridge,Midway,MIDWAY 230,CAISO-confirmed,SR-99,2.4,10203,I 5,4068,0.061,0.158,True,True,True,True,True,,18.0,24.9,0.0,1.3,2.3,9.9,,48.8,False,True,False
+AVENAL_6_GN001,econ,Avenal,Gates,GATES 230,CAISO-confirmed,I-5,11.1,9402,I 5,3239,0.077,0.148,True,True,True,True,True,,11.3,30.4,0.0,0.8,3.8,9.9,,189.2,False,True,False
+Q526C2_7_N006,econ,Huron / Schindler,Panoche,PANOCHE 230,verified,I-5,14.9,8665,I 5,3039,0.082,0.167,True,True,True,True,True,,0.0,27.6,0.0,0.0,0.0,9.9,,149.9,False,True,False
+LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,I 5,2946,0.085,0.141,True,True,True,True,True,,-0.0,6.5,0.0,0.0,0.0,9.9,,-440.5,True,True,False
+PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,I 5,3032,0.082,0.167,True,True,True,True,True,,-0.0,23.9,0.0,0.0,0.0,9.9,,149.9,False,False,True
+SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,CAISO-confirmed,SR-99,8.7,10203,I 5,4068,0.061,0.158,True,True,True,True,True,,0.0,22.6,0.0,0.0,0.0,9.9,,48.8,False,False,True
+TEJON_6_N001,econ,Tejon / Grapevine,Midway,MIDWAY 230,CAISO-confirmed,SR-99,0.5,5331,I 5,4068,0.061,0.158,True,True,True,True,True,,-0.0,21.9,0.0,0.0,0.0,9.9,,48.8,False,False,True
+MIDWAY_1_N002,congestion,Westside Kern,Midway,MIDWAY 230,verified,I-5,3.8,9483,I 5,3415,0.073,0.158,True,True,True,True,True,,-0.0,9.8,0.0,0.0,0.0,9.9,,48.8,False,False,True
+LTBERA03_7_N001,econ,Little Bear / Mendota,Panoche,PANOCHE 230,CAISO-confirmed,I-5,20.1,8665,SR 33,102,2.451,0.167,True,True,False,True,False,,-0.0,35.2,0.0,0.0,0.0,9.9,needs 245% of 102 trucks/day on SR 33,149.9,False,False,False
+NEWHALL_1_N002,econ,Newhall (PG&E),Wilson,WILSON 230,CAISO-confirmed,SR-152,24.0,2746,SR 33,102,2.451,0.25,True,True,False,True,False,,-0.0,33.4,0.0,0.0,0.0,9.9,needs 245% of 102 trucks/day on SR 33,80.4,False,False,False
+SUNHRVST_7_N001,econ,Sun Harvest / Dos Palos,Panoche,PANOCHE 230,verified,SR-152,14.3,2746,SR 33,144,1.736,0.167,True,True,False,True,False,,0.0,22.2,0.0,0.0,0.0,9.9,needs 174% of 144 trucks/day on SR 33,149.9,False,False,False
+DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,WILSON 230,CAISO-confirmed,SR-152,3.1,2746,SR 99,1444,0.173,0.25,True,True,False,True,False,,-0.0,32.4,0.0,0.0,0.0,9.9,"needs 17% of 1,444 trucks/day on SR 99",80.4,False,False,False
+VASCO_6_N001,congestion,Altamont,Tesla,TESLA 230,untested,I-580,0.1,10333,I 580,2101,0.119,0.053,True,False,False,True,False,,0.0,4.2,0.0,0.0,0.0,9.9,"mapping untested; needs 12% of 2,101 trucks/day on I 580",-16.6,True,False,False
+METCALF_1_N018,status quo,San Jose,Metcalf,METCALF 230,verified,US-101,0.4,5445,US 101,798,0.313,0.096,True,True,False,False,False,,0.0,5.2,0.0,0.0,0.0,9.9,baseline (status quo),-17.5,True,False,False
