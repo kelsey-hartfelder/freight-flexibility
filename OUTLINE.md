@@ -520,7 +520,7 @@ PV $1,465/kW_ac; battery $230/kWh + $476/kW, split from ATB's own 2 h / 4 h cost
   everywhere.
 
 **Next:** PVWatts solar profiles; revenue line (fleet charging price, LCFS, retail EV tariff); 2024 prices and
-forecast-based dispatch for robustness; FAF5 freight demand to size each hub; reduced-connection Stage 1 headroom re-run.
+forecast-based dispatch for robustness; ~~FAF5 freight demand to size each hub~~ (done 11/29, Scaling §); reduced-connection Stage 1 headroom re-run.
 
 **Caveats:** perfect foresight makes every number an upper bound; hourly prices; wholesale
 value at nodal LMP, not a retail bill; one year (2025); the battery cycles 250–350 times a
@@ -681,6 +681,35 @@ shape.
 The ratio doesn't depend on the capacity undercount (only 13% of fleet MW is located). Economic curtailment is midday
 and daily, which matches the truck profile, so one hub takes a far larger share of it than of the multi-day
 transmission-induced blocks.
+
+### Freight demand — FAF5 truck flows (2026-11-29)
+
+**`freight_faf5.ipynb`, `freight.py` → `data/processed/faf5_node_flows.csv`.** FHWA FAF5 2022 highway assignment
+(daily combination-unit truck trips, both directions) joined by link ID to the NTAD FAF5 network. For each node, the busiest
+link within 10 miles. The 9.9 MW profile is 250 trucks/day, so the share of passing CU trucks a 9.9 MW hub needs is
+250 / CU trips. Holding the profile shape, hub MW = 9.9 × (capture × CU trips) / 250.
+
+| Node group | Busiest road (≤10 mi) | CU trucks/day | Share needed for 9.9 MW | MW at 2.5% capture (1–5%) |
+|---|---|---|---|---|
+| Kern: Adobe Solar, San Bernard, Tejon | I-5 (Grapevine) | 4,068 | 6% | 4.0 (1.6–8.1) |
+| Westside Kern (Midway) | I-5 | 3,415 | 7% | 3.4 |
+| Avenal, Huron, Westlands | I-5 | 3,030–3,240 | 8% | 3.0–3.2 |
+| Los Banos | I-5 | 2,946 | 8.5% | 2.9 |
+| Altamont (Vasco) | I-580 | 2,101 | 12% | 2.1 |
+| Dairyland | SR-99 | 1,444 | 17% | 1.4 |
+| Little Bear, Newhall, Sun Harvest | SR-33 | 100–145 | >100% | ≈0.1 |
+| San Jose (status quo) | US-101 | 798 | 31% | 0.8 |
+
+- **The I-5 and Kern nodes have the freight for a 9.9 MW hub at 6–8% capture; the SR-33 nodes do not have it at any
+  capture.** Little Bear and Newhall already fail the 10-mile freight gate. Sun Harvest passes it on SR-152's Caltrans
+  count, but FAF5 puts only ~145 CU trucks/day on SR-152 there, because most of that freight turns onto I-5 at Los Banos. Little Bear and Sun Harvest are 20–22 km from I-5
+  (`cu_trips_max_25km`), so a hub there works only if trucks detour about 20 km.
+- **San Jose's freight is mostly urban delivery, which FAF5 doesn't count.** FAF5 counts only freight between FAF zones,
+  so it sits at 15–36% of Caltrans' 5-axle AADT on the same road. That low reading does not mean the status-quo site lacks
+  demand.
+- **Hub size is an assumption about capture, not a measurement.** At 2.5% capture the I-5 nodes support 3–4 MW, below the
+  modelled 9.9 MW. At that size every single-hub energy result scales down in proportion. The siting comparison is
+  like-for-like, so it is unchanged.
 
 ---
 
@@ -891,7 +920,7 @@ modelling and Kelsey led geospatial siting.
 | | Kelsey *(to confirm)* | Alice |
 |---|---|---|
 | **Now** | L12 study framing, poster | Current Wilson anchor node (to test Dairyland's mapping); adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar profiles |
-| **Next** | Poster | FAF5 freight flows (demand-based hub size); revenue line (fleet charging price, LCFS, retail EV tariff) |
+| **Next** | Poster | ~~FAF5 freight flows~~ **done 11/29**; revenue line (fleet charging price, LCFS, retail EV tariff) |
 | **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check** |
 
 ### Kelsey — charging load profiles
@@ -990,8 +1019,10 @@ at 5 MW / 10 MWh.
   on the key export line (N-1) at the econ nodes; no caused N-1 violation at any node; hosting capacity
   405–2,844 MW per bus.
 
-**Open:** a current Wilson anchor node; the adequacy gate; PVWatts solar (now a clear-sky placeholder); FAF5
-freight flows; the revenue line.
+- **FAF5 freight flows** — `freight_faf5.ipynb`, `freight.py`: I-5 and Kern nodes need 6–8% of passing CU trucks for
+  9.9 MW; the SR-33 nodes (Little Bear, Newhall, Sun Harvest) have ~100–145 CU trucks/day within 10 miles.
+
+**Open:** a current Wilson anchor node; the adequacy gate; PVWatts solar (now a clear-sky placeholder); the revenue line.
 
 ### Working agreement
 
@@ -1059,6 +1090,7 @@ versus outside it.
   connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
 - ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints; N-1 in a constructed midday export hour. **Done.**
+- ~~**11/29**~~ — FAF5 freight flows at each node; demand-based hub size. **Done.**
 - **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
