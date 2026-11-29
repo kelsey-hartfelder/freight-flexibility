@@ -319,13 +319,13 @@ Three gates, then a rank, then one site per pocket (pocket = WECC240 bus), so `P
 |---|---|
 | Gate: network | Relief > 0 per MW on the pocket's own corridor |
 | Gate: mapping | Bus mapping `verified` or `weak` in the congestion-price check; `untested` fails |
-| Gate: freight | ≤ 10 km to a route with ≥ 2,000 five-axle trucks/day |
+| Gate: freight | ≤ **10 miles (16.1 km)** to a route with ≥ 2,000 five-axle trucks/day *(was 10 km until 2026-11-29)* |
 | Rank | Two rankings are kept side by side (below): **A**, before costs, on study 3 bill saving with prices floored at −$150; **B**, with costs, on net benefit at the co-optimised solar + storage + connection size |
 
 Each pick is also flagged on whether it beats the status-quo site (`METCALF`). That is a
 flag, not a gate.
 
-#### Ranking A — storage at its knee size, before equipment costs (2026-11-28)
+#### Ranking A — storage at its knee size, before equipment costs (2026-11-28; gate widened to 10 miles 2026-11-29)
 
 Ranked on study 3 bill saving at nodal LMP, prices floored at −$150, with the knee-size battery (about 6 MW / 18
 MWh) and no capital cost. This measures **what a battery is worth** at each node, not whether it is worth building.
@@ -333,7 +333,7 @@ Reproduce with `RANKING=A` in `site_selection.ipynb` → `data/processed/site_sh
 
 | Node | Pocket (bus) | Gates | Bill saving $k/yr | Absorbed MWh/day |
 |---|---|---|---|---|
-| Avenal | Gates | fails freight (11.1 km) | 690 | 39.1 |
+| **Avenal** | **Gates** | **passes** (11.1 km) | **690** | **39.1** |
 | Dairyland / Adera | Wilson | fails mapping (untested) | 354 | 40.7 |
 | Newhall (PG&E) | Wilson | fails freight (24 km) | 348 | 41.7 |
 | **San Bernard (Kern)** | **Midway** | **passes** | **345** | **30.7** |
@@ -341,17 +341,18 @@ Reproduce with `RANKING=A` in `site_selection.ipynb` → `data/processed/site_sh
 | Tejon / Grapevine | Midway | passes | 312 | 30.1 |
 | Adobe Solar / Wheeler Ridge | Midway | passes | 310 | 31.2 |
 | **Westlands** | **Panoche** | **passes** | **295** | **33.3** |
-| Huron / Schindler (Q526C2) | Panoche | fails freight (14.9 km) | 287 | 38.0 |
-| Sun Harvest / Dos Palos | Panoche | fails freight (14.3 km) | 280 | 30.9 |
+| Huron / Schindler (Q526C2) | Panoche | passes (14.9 km) | 287 | 38.0 |
+| Sun Harvest / Dos Palos | Panoche | passes (14.3 km) | 280 | 30.9 |
 | *San Jose (Metcalf), status quo* | *Metcalf* | *baseline* | *202* | *7.5* |
 | **Los Banos** | **Los Banos** | **passes** | **151** | **9.4** |
 | Altamont (Vasco) | Tesla | fails mapping (untested) | 143 | 6.1 |
 | Westside Kern | Midway | passes | 113 | 13.7 |
 
-**List A (one per pocket):** 1. San Bernard → `MIDWAY` ($345k/yr); 2. Westlands → `PANOCHE` ($295k);
-3. Los Banos → `LOSBANOS` ($151k). Los Banos beats Metcalf on curtailment absorbed but not on dollars. The Kern-south
-pick is close (San Bernard $345k, Tejon $312k, Adobe Solar $310k), and **Avenal, the highest-value node, misses the
-freight gate by 1.1 km.**
+**List A (one per pocket):** 1. **Avenal → `GATES`** ($690k/yr); 2. San Bernard → `MIDWAY` ($345k); 3. Westlands →
+`PANOCHE` ($295k); 4. Los Banos → `LOSBANOS` ($151k). Los Banos beats Metcalf on curtailment absorbed but not on
+dollars. The Kern-south pick is close (San Bernard $345k, Tejon $312k, Adobe Solar $310k). *At the old 10 km gate,
+Avenal missed by 1.1 km, within the uncertainty of its location. The 10-mile gate admits it, plus Q526C2 and Sun
+Harvest; Little Bear (20 km) and Newhall (24 km) still fail.*
 
 #### Ranking B — co-optimised solar + storage + connection, with costs (2026-11-29)
 
@@ -362,16 +363,20 @@ The notebook default → `data/processed/site_shortlist.csv`.
 | Pick | Pocket | Node | Solar MW | Battery MW / MWh | Connection MW | Net benefit $k/yr |
 |---|---|---|---|---|---|---|
 | 1 | Midway (Kern-south) | Adobe Solar / Wheeler Ridge | 0 | 1.3 / 2.3 | 9.9 | 18 |
-| 2 | Panoche | Westlands | 0 | 0 / 0 | 9.9 | 0 |
-| 3 | Los Banos | Los Banos | 0 | 0 / 0 | 9.9 | 0 |
+| 2 | Gates | **Avenal** | 0 | 0.8 / 3.8 | 9.9 | 11 |
+| 3 | Panoche | **Huron / Schindler (Q526C2)** | 0 | 0 / 0 | 9.9 | 0 |
+| 4 | Los Banos | Los Banos | 0 | 0 / 0 | 9.9 | 0 |
+
+*Ties at $0 are broken by curtailment absorbed, so Panoche's pick is Q526C2 (27.6 MWh/day, 14.9 km from I-5) over
+Westlands (23.9 MWh/day, 3.8 km). Breaking ties on freight distance instead would pick Westlands.*
 
 **What considering costs changes:**
 
-- **The pockets on the list stay the same** (Midway, Panoche, Los Banos), because the gates don't depend on costs.
-  Within Midway the pick moves from San Bernard to **Adobe Solar**, the only Kern-south node where a battery
-  pays for itself.
+- **The pockets on the list stay the same** (Gates, Midway, Panoche, Los Banos), because the gates don't depend on
+  costs. Within Midway the pick moves from San Bernard to **Adobe Solar**, the only Kern-south node where a battery
+  pays for itself, and within Panoche from Westlands to Q526C2 on the tie-break.
 - **Hardware shrinks or disappears.** Ranking A assumes a 6 MW / 18 MWh battery everywhere. With costs, only Adobe
-  Solar (1.3 / 2.3) and Avenal (0.8 / 3.8, off-list) build any storage. Westlands and Los Banos build none. With no
+  Solar (1.3 / 2.3) and Avenal (0.8 / 3.8) build any storage. The Panoche and Los Banos picks build none. With no
   tax credit, **no node builds storage**.
 - **No solar anywhere on the list.** Solar is never chosen inside a curtailment pocket, because it would displace
   negative-price grid energy.
