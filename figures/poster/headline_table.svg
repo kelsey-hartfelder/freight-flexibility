@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T15:16:29.423302</dc:date>
+    <dc:date>2026-11-29T15:33:07.473853</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -26,38 +26,38 @@ L 972 581.76
 L 972 0 
 L 0 0 
 z
-" style="fill: #f6f4f2"/>
+" style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="line2d_1">
     <path d="M 458.5896 107.226353 
 L 613.9152 107.226353 
-" clip-path="url(#pd822c2da47)" style="fill: none; stroke: #313639; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p1d2750752d)" style="fill: none; stroke: #313639; stroke-width: 0.6; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 29.16 144.489412 
 L 942.84 144.489412 
-" clip-path="url(#pd822c2da47)" style="fill: none; stroke: #313639; stroke-linecap: square"/>
+" clip-path="url(#p1d2750752d)" style="fill: none; stroke: #313639; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 29.16 249.624471 
 L 942.84 249.624471 
-" clip-path="url(#pd822c2da47)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1d2750752d)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
     <path d="M 29.16 342.782118 
 L 942.84 342.782118 
-" clip-path="url(#pd822c2da47)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1d2750752d)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
     <path d="M 29.16 413.315765 
 L 942.84 413.315765 
-" clip-path="url(#pd822c2da47)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1d2750752d)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="line2d_6">
     <path d="M 29.16 461.225412 
 L 942.84 461.225412 
-" clip-path="url(#pd822c2da47)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
+" clip-path="url(#p1d2750752d)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.8; stroke-linecap: square"/>
    </g>
    <g id="text_1">
     <!-- Curtailment absorbed, MWh/day -->
@@ -7124,7 +7124,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pd822c2da47">
+  <clipPath id="p1d2750752d">
    <rect x="29.16" y="87.264" width="913.68" height="407.232"/>
   </clipPath>
  </defs>

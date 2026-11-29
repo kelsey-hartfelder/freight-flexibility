@@ -39,11 +39,12 @@ CASE = ROOT / "data/raw/wecc240[4].m"
 # style.MUTED (INK at 60%) is 3.5:1 on the surface, below WCAG AA's 4.5:1 for small
 # text, and too close to SAND for the three highlighted series to stay apart under
 # colour-vision deficiency. These replace it on the poster only:
-TEXT_MUTED = "#585c5e"   # INK at 80%: 6.2:1 on SURF; secondary text and tick labels
+TEXT_MUTED = "#585c5e"   # INK at 80%: 6.8:1 on the white poster background; secondary text, ticks
 CONTEXT = "#c5c4c4"      # INK at 25%: recessive lines for the non-highlighted nodes
 BLUE = "#3b5f8a"         # third highlight; OKLab ΔE >= 16 from INK, SAND and CONTEXT under
-                         # normal, protan, deutan and tritan vision; 6.0:1 on SURF
+                         # normal, protan, deutan and tritan vision; 6.6:1 on white
 # Every highlighted line is also direct-labelled, so identity never rests on colour alone.
+PAPER = "#ffffff"        # poster background: white, for printing
 
 # ---- the node set -------------------------------------------------------------
 Q2 = {                                   # Stage 2 nodes, OUTLINE §4 (revised 2026-11-29)
@@ -376,8 +377,11 @@ def fig_headline_table():
 
 if __name__ == "__main__":
     style.apply()
+    # White paper for print (saves ink). style.save() fills with style.SURF, so point it at white too.
+    style.SURF = PAPER
     mpl.rcParams.update({"xtick.color": TEXT_MUTED, "ytick.color": TEXT_MUTED,
-                         "xtick.labelcolor": TEXT_MUTED, "ytick.labelcolor": TEXT_MUTED})
+                         "xtick.labelcolor": TEXT_MUTED, "ytick.labelcolor": TEXT_MUTED,
+                         "figure.facecolor": PAPER, "savefig.facecolor": PAPER, "axes.facecolor": PAPER})
     for make in (fig_screen, fig_relief, fig_storage, fig_tradeoff, fig_value, fig_headline_table):
         fig, name = make()
         for p in style.save(fig, FIGS / name):

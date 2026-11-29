@@ -12,7 +12,7 @@ Each figure is saved three ways: `.svg` (drop into PowerPoint, stays sharp), `.p
 Made by `analysis/poster_figures.py` from the saved results; it re-solves nothing.
 Shows only nodes that pass all three site-selection gates (`site_selection.csv`), economic or outage-report,
 plus the status-quo site. The three Stage 2 sites — Avenal, Westlands, Adobe Solar —
-are highlighted. Change the gates, re-run `site_selection.ipynb`, re-run the script.
+are highlighted. Change the gates, re-run `site_selection.ipynb`, re-run the script. White background for printing; the full-record figures keep the warm `style.SURF` surface.
 
 | File | Shows |
 |---|---|
