@@ -106,10 +106,12 @@ actually backed down. `analysis/screening/econ_nodes_screen_complete.ipynb` now 
 every CAISO pricing node on **economic** curtailment: how often its real-time price
 goes negative, across 24 sample days.
 
-**No Altamont node appears in the top ten.** The ten are Avenal/Kettleman,
-Dairyland/Adera, Newhall, Little Bear/Mendota, Westlands (Panoche), Corcoran/Kings,
-Tejon/Grapevine, Firebaugh, San Bernardino and Arvin. Westside Kern survives only at
-rank 10, via Arvin → `MIDWAY` 230.
+**No Altamont node appears in the top ten.** The ten are Avenal,
+Dairyland/Adera, Newhall (PG&E, near Firebaugh), Little Bear/Mendota, Westlands (Panoche),
+Huron/Schindler (`Q526C2`), Tejon/Grapevine, Sun Harvest/Dos Palos, San Bernard (Kern) and
+Adobe Solar/Wheeler Ridge. *Names corrected 2026-11-24 from node coordinates; several
+earlier labels (Corcoran, San Bernardino, Arvin, Santa Clarita Newhall) were the wrong
+place.* Three sit in Kern County on `MIDWAY` 230.
 
 **So the anchor is economic curtailment, and the anchor pockets are solar.** Every one
 of the ten is negative in more than half of daytime intervals and almost never at
@@ -182,8 +184,9 @@ others. That is L7's sign mirror, measured on a real reduced network.
 count falls, because a withdrawal has to show up somewhere and fewer lines concentrate
 it. Tesla's +0.053 across 14 lines and Midway's +0.158 across 6 are not a clean
 ranking. Treat relief as a **gate** — does a hub here help or hurt? — and rank
-candidates on curtailment absorbed instead. Alice's `MC CALL` node (+0.496 across two
-export lines) is the reductio.
+candidates on curtailment absorbed instead. The `MC CALL` bus (+0.496 across two
+export lines) is the reductio. No screened node turned out to sit behind it: Q526C2,
+first mapped there, tracks `PANOCHE` prices (2026-11-28).
 
 **With that said, Altamont ranks first on the outage screen and last on the network
 lever**, about 3× below Midway. Midway sits on Path 15, a tight corridor of six
@@ -272,11 +275,11 @@ siting instead of generation siting.
 
 | Layer | Source or method | What it tests |
 |---|---|---|
-| **Economic curtailment** | **CAISO OASIS nodal LMPs — done, `screening/econ_nodes_screen_complete.ipynb`.** Share of real-time intervals at a negative price, 24 sample days | Where energy is actually backed down. **This is the anchor** |
+| **Economic curtailment** | **CAISO OASIS nodal LMPs — done, `screening/econ_nodes_screen_complete.ipynb`.** Share of real-time intervals at a negative price; ranked on 24 sample days, re-run on all of 2025 (2026-11-24) | Where energy is actually backed down. **This is the anchor** |
 | Shift factor $-\psi_{l,n}$ on binding lines | ISF matrix, built from network data ([L7 §2](../Study/L7-ShiftFactorsPlanning.md)) | Whether load here unloads or overloads the line |
 | Thermal headroom under N-1 | LODF screen, built from the same matrix ([L7 §3–4](../Study/L7-ShiftFactorsPlanning.md)) | Whether the node can host the hub |
 | Pocket shortlist | CAISO outage report × Caltrans truck counts × CEC substations (Alice) | Which pockets are worth screening at all. **Superseded as the anchor by the OASIS row above** — it ranked Altamont first and the market does not |
-| Freight demand | FAF5 × Caltrans truck AADT | Whether trucks pass through |
+| Freight demand | Caltrans truck AADT — **done, `screening/nodes_master.ipynb`**: km from each node to the nearest route with ≥ 2,000 five-axle trucks/day | Whether trucks pass through |
 | Siteability | Parcel size, highway access, substation distance | Whether it can be built |
 
 **Where the matrices come from.** Nobody publishes ISF or LODF matrices — CAISO's are
@@ -305,71 +308,110 @@ curtailment absorbed. Always report the export-line count beside a relief number
 **Include a status-quo site** chosen on freight demand alone, ignoring the grid. That
 is how siting is done today. Without a baseline that can lose, every candidate wins
 and there is no finding. `METCALF` plays that role, and it loses on the *product* of
-the two screens while scoring respectably on either alone.
+the two screens while scoring respectably on either alone. In Stage 2 it absorbs
+7.5 MWh/day against 30–43 at the econ nodes (§4, Stage 2).
 
 ### Stage 2 — Simulate each design *(answers Q2)*
 
-For each Q2 node, size the battery and find the resulting grid connection.
+For each node, size the battery and find the resulting grid connection.
 
-**Q2 nodes (decided 2026-11-20, `econ_nodes_screen_complete.ipynb` summary):**
+**Done 2026-11-25 to 11-28, on all of 2025 (8,760 hours), at all 14 nodes**: the ten
+economic-curtailment nodes, the three transmission-curtailment pockets and the status-quo
+site. Code: `analysis/storage_sizing.py`. Notebooks: `stage2_storage_sizing.ipynb`
+(study 2, sized on curtailment MWh), `stage2_storage_value.ipynb` (study 3, sized on LMP
+dollars) and `stage2_congestion_pockets.ipynb` (the transmission pockets and status quo, all
+14 side by side). Results: `data/processed/storage_*.csv`.
+
+**Model:** an hourly single-node LP per node and battery size, with perfect foresight,
+solved with SciPy/HiGHS. It is the single-node model planned here, without PyPSA, which
+added nothing for one bus. Fixed truck load; the battery serves only the trucks (no export);
+grid draw ≤ 9.9 MW unless capped lower; 92% one-way efficiency; cyclic state of charge.
+
+| Study | Dispatch objective | Size picked by |
+|---|---|---|
+| 1 (econ screen, Stage 1) | Greedy rule: charge only from negative-price power | 4 fixed sizes |
+| 2 | Maximise truck energy from negative-price power | Knee of MWh absorbed: power first (8 h of energy), then duration |
+| 3 | Minimise the hub's bill at nodal LMP (split into energy, congestion and loss) | Knee of bill saving |
+
+**Results**
+
+- **One battery size fits every node: about 6 MW / 18 MWh (3 h).** It is 5 MW / 15 MWh at
+  Little Bear in study 2, and 6 MW / 12 MWh where price spikes reward short cycling in
+  study 3. The knee is set by the shared truck profile and the length of the midday
+  negative-price window, not by the node. That is 1.8 h of storage per MW of charging, in
+  line with real hubs (Prologis Denker: 18 MWh for 9 MW).
+- **What differs by node is the payoff.** The knee battery adds +7.7 to +11.3 MWh/day of
+  curtailment absorbed. With it: Little Bear 42.9, Newhall 41.7, Dairyland 40.7, Avenal
+  39.1 MWh/day. **Avenal gains the most** (+11.3), because its negative windows run longer
+  than the trucks can fill alone.
+- **In dollars, Avenal leads by a wide margin:** $690k/yr of bill saving, twice Little
+  Bear's $344k, with the same result when prices are floored at −$150. Its negative prices
+  are rarer but deeper (−$82/MWh when negative, vs −$34 at Little Bear): a tighter export
+  constraint. **61–87% of the saving at every econ node is the congestion component**, so
+  the battery's dollar value *is* congestion relief.
+- **Dollars and curtailment point the same way.** For the same battery, bill-minimising
+  dispatch absorbs exactly as much curtailment as curtailment-maximising dispatch, at every
+  node and size. Negative prices are the curtailment signal.
+- **The two Q2 outputs trade off, non-linearly.** Used only to shave peaks, the knee battery
+  cuts the connection from 9.9 to **5.9 MW** (6.5 at Little Bear). With the connection
+  capped and the battery still maximising curtailment: **9 MW keeps 87–91% of the
+  curtailment gain**, 8 MW keeps 45–63%, and 6 MW keeps none, because the whole battery
+  goes to the 17:00 peak.
+- **The transmission-curtailment pockets come last.** With the same battery: Altamont 6.1,
+  Los Banos 9.4 and Westside Kern 13.7 MWh/day, against 30–43 at the econ nodes; $113–151k/yr,
+  and mostly energy arbitrage (20–38% congestion). This confirms the 2026-11-19 decision to
+  anchor on economic curtailment.
+- **The status-quo site loses on curtailment** (Metcalf 7.5 MWh/day) but out-earns all
+  three transmission pockets in dollars ($202k/yr). Report both.
+- **Location within a bus matters.** Westside Kern (`MIDWAY_1_N002`) and the three Kern-south
+  nodes share the `MIDWAY` 230 bus and its relief, but absorb 13.7 vs 30–31 MWh/day.
+
+**Bus mappings, checked 2026-11-28** (econ notebook Step 7b). Each node's 2025 congestion
+component was correlated with an anchor node at each candidate bus, and with every other node:
+
+| Mapping | Status | Evidence |
+|---|---|---|
+| Westlands, Sun Harvest → `PANOCHE` | verified | r = 0.98, 0.89 with the Panoche anchor |
+| Q526C2 → `PANOCHE` | **remapped** from `GATES`, verified | r = 0.95 vs 0.47 at Gates |
+| Newhall → `WILSON` | **remapped** from `PANOCHE`, weak | moves with Dairyland (r = 0.98), Panoche only 0.54 |
+| Dairyland → `WILSON` | untested | the Wilson anchor has no 2025 prices (renamed since 2014) |
+| Little Bear → `PANOCHE` | weak | 0.69 with Panoche; closer to Newhall/Dairyland (0.90/0.81) |
+| Avenal → `GATES` | weak | its own pocket: best match Panoche 0.47, Gates 0.36 |
+| Tejon, San Bernard, Adobe Solar → `MIDWAY` | weak | one pocket (r = 0.95–0.99 with each other), but Midway only 0.23–0.59 |
+
+The node-to-node matrix shows three real pockets: **Westside** (Westlands, Q526C2, Sun
+Harvest), **Dairyland–Newhall–Little Bear**, and **Kern-south**, plus Avenal alone. WECC240's
+buses fit the first well and the other two loosely, so relief numbers there are the
+weakest in the study.
+
+**Q2 nodes — proposed 2026-11-28, to confirm:**
 
 | Role | Node → bus | Why |
 |---|---|---|
-| Primary | Avenal / Kettleman City (`AVENAL_6_GN001`) → `GATES` 230 | On I-5 at Kettleman City, where a freight hub would really go. 8-line pocket. Ties the leader with storage (44.3 vs 44.8 MWh/day at 10 MW / 40 MWh) |
-| High-curtailment case | Little Bear / Mendota (`LTBERA03_7_N001`) → `PANOCHE` 230 | Highest absorption at every battery size; stands in for all three `PANOCHE` nodes. ~25 km off I-5 |
-| Contrast case | Arvin (`S621AC_7_N001`) → `MIDWAY` 230 | Strong relief (+0.158, matches the Stage 1 notebook), weak prices (22.8 MWh/day) |
+| Primary | **Avenal** (`AVENAL_6_GN001`) → `GATES` 230 | Largest dollar value and largest storage gain; 8-line pocket. **11 km from I-5**, not on it (the node is by Avenal State Prison, not at Kettleman City) |
+| High-curtailment case | **Little Bear / Mendota** (`LTBERA03_7_N001`) → `PANOCHE` 230 | Highest MWh absorbed at every size. 20 km off I-5: best grid site, not best freight site |
+| Contrast case | **Adobe Solar** (`S621AC_7_N001`, formerly "Arvin") → `MIDWAY` 230 | Weak prices, but the best freight site of the ten: 2.4 km from SR-99 at Wheeler Ridge |
 
-Alternate: Newhall → `PARDEE` 230, if a mapping fails verification. Three nodes cost
-almost nothing — same model, each node's own prices — and they buy spread. A third
-strong node would repeat the first two: Newhall and Dairyland sit within 2 MWh/day of
-Little Bear.
+Alternate: **Westlands** → `PANOCHE` 230. Its mapping is verified and it is 3.8 km from I-5.
+(Newhall, the old alternate, moved to `WILSON` and is 24 km off-corridor.)
 
-**Sizing sweep:** battery MW × MWh → required interconnection MW and curtailment
-absorbed, centred on the 5 MW / 10 MWh knee from the econ screen.
+**On-site solar — dropped 2026-11-20; under review.** All 100 of the hub's highest-load
+hours fall at 17:00, so solar cannot shrink the connection, and in a solar pocket it
+displaces the curtailed midday energy the hub is there to absorb. The final deliverable now
+asks for a solar + storage mix, so the next model (below) makes solar MW a decision
+variable with real costs. The expected answer is little or no solar in the export-constrained
+pockets and possibly some where midday is not congested. That is a finding, not a gap.
 
-**No on-site solar — dropped 2026-11-20.** All 100 of the hub's highest-load hours fall
-at 17:00, and the annual peak is a winter evening. Even 40 MW of clear-sky solar leaves
-the 9.9 MW peak untouched, so solar cannot shrink the connection. In a solar pocket it
-also displaces exactly the curtailed midday energy the hub is there to absorb. Solar
-would only make Q2's two outputs fight, for no gain on either.
+**Next:** one co-optimisation per node choosing solar MW, battery MW / MWh and connection MW
+at least total cost (NREL ATB costs; PVWatts or NSRDB hourly solar at each node's
+coordinates in `nodes_master.csv`). This replaces the knee rule and produces the final
+build list. Then a revenue line (fleet charging price, LCFS credits, retail EV tariff),
+robustness on 2024 prices and forecast-based dispatch, and the reduced-connection Stage 1
+headroom re-run.
 
-**The battery must be allowed to charge outside negative-price hours.** In the econ
-screen's greedy rule it charges only from negative-price power, and peak grid draw
-stayed at 9.9 MW for every battery size: on sample days with no negative intervals
-there is nothing to discharge at 17:00. A battery that can never shave the peak can
-never shrink the connection, so the Stage 2 model has to let it charge at any hour,
-under a grid cap.
-
-**Cases:**
-
-| Case | Description |
-|---|---|
-| **Base** | No hub |
-| **A–D** | Hub at each candidate node, including the status-quo site |
-| **No storage** | Same hubs, grid-only — isolates what the battery buys you |
-| **Sizing sweep** | Battery power and energy varied at each Q2 node |
-
-**Model:** a **single-node hourly PyPSA model** — charging load, a battery, and a grid
-link with a capacity limit. A hub is one node, so the sizing
-question needs nothing bigger, and an hourly single-node model is finer in time and
-faster to build than any network run.
-
-**Run the full 8,760 hours, not representative days.** At one node with a handful of
-components this is a trivial LP — representative days were in the plan when PyPSA was
-going to carry a network dispatch, and that reason is gone. And the connection is
-sized on the **annual peak**, a single winter-evening hour that any sample of days can
-miss. Representative days would size the connection on a peak that never happened.
-
-*PyPSA-USA was considered and dropped:* its snakemake workflow is a week of setup and
-its output resolution is wrong for us (see the rejected-networks table in §6).
-
-**Outputs per case:** required interconnection MW, peak grid draw, load factor,
-curtailment absorbed (MWh), flows and binding hours on target lines.
-
-**Then re-run the Stage 1 headroom screen** across every corridor node at the reduced
-connection size. The first pass used full charging power; this pass uses the
-interconnection MW that the battery actually requires. How many more nodes pass is a
-Q2 result — it measures how much the hardware widens the siting set.
+**Caveats:** perfect foresight makes every number an upper bound; hourly prices; wholesale
+value at nodal LMP, not a retail bill; one year (2025); the battery cycles 250–350 times a
+year.
 
 ### Stage 3 — Check reliability *(the constraint)*
 
@@ -464,10 +506,11 @@ Path 15 is explicitly modelled as Los Banos ↔ Gates ↔ Midway.
 
 **The live shortlist is the ten economic-curtailment nodes**, mapped to buses in
 `screening/econ_nodes_screen_complete.ipynb`: Avenal→`GATES`, Dairyland→`WILSON`,
-Newhall→`PARDEE`, Little Bear→`PANOCHE`, Westlands→`PANOCHE`, Corcoran→`MC CALL`,
-Tejon→`VINCENT`, Firebaugh→`PANOCHE`, San Bernardino→`MIRALOMA`, Arvin→`MIDWAY`.
-**All ten mappings are marked `VERIFY`** against the CEC substation layer, and three
-collapse onto `PANOCHE` 230, so they are one result and not three.
+Newhall→`WILSON`, Little Bear→`PANOCHE`, Westlands→`PANOCHE`, Q526C2→`PANOCHE`,
+Tejon→`MIDWAY`, Sun Harvest→`PANOCHE`, San Bernard→`MIDWAY`, Adobe Solar→`MIDWAY`
+(corrected 2026-11-24 and 11-28). Each mapping is now marked `verified`, `weak` or `untested`
+from a congestion-price check (§4, Stage 2). Four collapse onto `PANOCHE` 230 and three onto
+`MIDWAY` 230, so they are pockets, not separate results.
 
 **Three things to fix before the ISF code runs on it:**
 
@@ -523,7 +566,7 @@ vector and tabular.*
 | Constraint timeline | CAISO Transmission Plan **Appendix A** — RAS schemes and near-term rating upgrades |
 | Truck volumes by site | Caltrans truck AADT (five-axle counts) |
 | Substations and lines | CEC transmission layer (~2019 vintage) |
-| Economic curtailment, congestion | CAISO OASIS real-time 15-min nodal LMPs via `gridstatus` — **done**, `data/CAISO LMP - *.ipynb` → `data/economic_curtailment_nodes.xlsx`. 24 sample days; the sample mixes 2025 and 2026 and is missing July, so levels are biased high and rankings are the usable part |
+| Economic curtailment, congestion | CAISO OASIS real-time 15-min nodal LMPs via `gridstatus` — **done**, `data/CAISO LMP - *.ipynb` → `data/economic_curtailment_nodes.xlsx`. Ranked on 24 sample days (mixing 2025 and 2026); **re-run on all of 2025** (`data/raw/caiso_oasis_lmp_2025/`, 2026-11-24). Levels moved by under 2 MWh/day, so the sample bias was small |
 | Forced outage rates | NERC GADS class averages; RTS-GMLC unit data |
 | Technology cost | NREL ATB — `ATB2024_LCOE_2022-2040.csv` already in hand |
 | Freight flows | FHWA FAF5 |
@@ -571,9 +614,9 @@ modelling and Kelsey led geospatial siting.
 
 | | Kelsey | Alice |
 |---|---|---|
-| **Now** | Q2 hub sizing model (PyPSA, single node, three nodes, storage only) | Verify the bus mappings for Avenal, Little Bear and Arvin first |
-| **Next** | Reliability gates, L12 study framing, poster | Fix the two-year LMP sample; verify the other seven mappings |
-| **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, **OASIS pull and economic-curtailment screen** |
+| **Now** | Reliability gates, L12 study framing, poster | Solar + storage + connection co-optimisation per node; current Wilson anchor node |
+| **Next** | Poster | Revenue line (charging price, LCFS, tariff); 2024-price robustness |
+| **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, **node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check** |
 
 ### Kelsey — charging load profiles
 
@@ -643,14 +686,17 @@ All ten relieve their own corridor; the status-quo site does not. Storage shows 
 at 5 MW / 10 MWh.
 
 **Open on this work:**
-- The 24 sample days **mix two years** — Jan, Mar, Apr, Aug–Dec from 2025; Feb, May,
-  Jun from 2026; July missing. The node *ranking* is fair (every node sees the same
-  days) but the *levels* — % negative, MWh/day, anything × 365 — are biased high,
-  because the 2026 months are spring in the record-curtailment year.
+- ~~The 24 sample days **mix two years**.~~ **Re-run on all of 2025, 2026-11-24.** Curtailment
+  levels moved by under 2 MWh/day at every node, so the bias was small; the ranking among
+  the top five tightened (Little Bear first, Avenal fifth).
 - ~~Absorption numbers run against the old 11.5 MW load shape.~~ **Re-run 2026-11-20
   on the 9.9 MW profile.** Prices reproduced exactly; ranking unchanged. `HUB_MW` is
   now read from the profile. The notebook's summary now records the three Q2 nodes.
-- Bus mappings all marked `VERIFY`. The three Q2 nodes come first.
+- ~~Bus mappings all marked `VERIFY`.~~ **Checked 2026-11-28** against congestion prices:
+  three verified, two remapped (Q526C2 → `PANOCHE`, Newhall → `WILSON`), the rest weak or
+  untested (§4, Stage 2). Still open: a current Wilson anchor node, and a better bus
+  for Kern-south.
+- Node locations, freight distances and trading hubs: `data/processed/nodes_master.csv`.
 
 ### Working agreement
 
@@ -675,9 +721,11 @@ at 5 MW / 10 MWh.
    setback — the two screens measure different things and only their product sites a
    hub.
 4. ~~**Which two or three nodes go into Q2?**~~ **Answered 2026-11-20: three.** Avenal
-   (`GATES`) primary, Little Bear (`PANOCHE`) high-curtailment case, Arvin (`MIDWAY`)
-   contrast; Newhall (`PARDEE`) alternate. See §4, Stage 2. Still needs the three
-   mappings verified.
+   (`GATES`) primary, Little Bear (`PANOCHE`) high-curtailment case, Adobe Solar (formerly
+   "Arvin", `MIDWAY`) contrast. **Revised 2026-11-28:** alternate is now Westlands (`PANOCHE`,
+   verified), since Newhall moved to `WILSON`. See §4, Stage 2.
+7. **Solar + storage mix?** On-site solar was dropped 2026-11-20 but the final deliverable
+   asks for it. Next model co-optimises solar, battery and connection per node (§4, Stage 2).
 5. **Adequacy or security?** Which reliability check the professor wants emphasized.
    We carry both as gates; they run on different systems (§4, Stage 3).
 6. **Report or poster only** for the final deliverable?
@@ -711,9 +759,10 @@ versus outside it.
   curtailment. **Done.**
 - **11/20** — econ screen re-run on the 9.9 MW profile; Q2 nodes picked; on-site solar
   dropped. **Done.**
-- **11/20–11/24** — Q2 sizing model: single-node hourly PyPSA, charging load + battery +
-  capped grid link, 8,760 hours, at Avenal, Little Bear and Arvin. Alice verifies
-  those three bus mappings first.
+- ~~**11/20–11/28**~~ — node locations and freight access (`nodes_master.csv`); four bus
+  mappings corrected; full-year 2025 prices; Q2 sizing at all 14 nodes (storage knee,
+  connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
+- **Next** — solar + storage + connection co-optimisation per node → final build list.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
 - **11/27–12/03** — poster design; mock run-through.

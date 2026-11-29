@@ -1,15 +1,15 @@
 node,set,pocket,pocket_group,lat,lon,location_source,wecc_bus,bus_mapping,km_to_bus_substation,hub,hub_source,major_freight_route,km_to_major_route,truck_5axle_aadt,freight_access,note
-AVENAL_6_GN001,econ,Avenal,Gates,35.9781,-120.1172,gridstatus lookup,GATES 230,VERIFY,18.0,ZP26,OASIS,I-5,11.1,9402,off corridor,Sand Drag / Sun City / Avenal Park solar
-Q526C2_7_N006,econ,Huron / Schindler,Gates,36.37598,-120.13707,gridstatus lookup,GATES 230,VERIFY,26.2,NP15,OASIS,I-5,14.9,8665,off corridor,was Corcoran / MC CALL; NP15 hub vs GATES - check PANOCHE
-LTBERA03_7_N001,econ,Little Bear / Mendota,Panoche,36.71284,-120.40554,gridstatus lookup,PANOCHE 230,VERIFY,17.1,NP15,OASIS,I-5,20.1,8665,off corridor,
-PANOCHE_2_N055,econ,Westlands,Panoche,36.65354,-120.58176,CEC substation (Panoche),PANOCHE 230,VERIFY,0.0,NP15,inferred,I-5,3.8,8665,near,location = Panoche substation (not looked up)
-NEWHALL_1_N002,econ,Newhall (PG&E),Panoche,36.8672,-120.33,CAISO price map (2014),PANOCHE 230,VERIFY,32.7,NP15,inferred,SR-152,24.0,2746,off corridor,"was PARDEE (SCE Santa Clarita, 312 km away)"
-SUNHRVST_7_N001,econ,Sun Harvest / Dos Palos,Panoche,37.05562,-120.6508,gridstatus lookup,PANOCHE 230,VERIFY,45.1,NP15,OASIS,SR-152,14.3,2746,off corridor,LOSBANOS 33 km / WILSON 34 km are closer than PANOCHE 45 km
-DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,37.0552,-120.32,CAISO price map (2014),WILSON 230,VERIFY,27.6,NP15,inferred,SR-152,3.1,2746,near,
-S621AC_7_N001,econ,Adobe Solar / Wheeler Ridge,Midway,35.10481,-118.95435,gridstatus lookup,MIDWAY 230,VERIFY,56.1,ZP26,OASIS,SR-99,2.4,10203,on corridor,was labelled Arvin
-SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,35.0924,-118.88,CAISO price map (2014),MIDWAY 230,VERIFY,62.5,ZP26,inferred,SR-99,8.7,10203,near,not San Bernardino; was MIRALOMA
-TEJON_6_N001,econ,Tejon / Grapevine,Midway,35.0195,-118.95,CAISO price map (2014),MIDWAY 230,VERIFY,62.5,ZP26,inferred,SR-99,0.5,5331,on corridor,"was VINCENT (SCE, 96 km away)"
-MIDWAY_1_N002,congestion,Westside Kern,Midway,35.4028,-119.46,CAISO price map (2014),MIDWAY 230,VERIFY,0.7,ZP26,inferred,I-5,3.8,9483,near,same bus as Kern-south; prices differ
-VASCO_6_N001,congestion,Altamont,Tesla,37.7113,-121.72,CAISO price map (2014),TESLA 230,VERIFY,13.7,NP15,inferred,I-580,0.1,10333,on corridor,Vasco Winds
-LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,37.06,-121.02,CAISO price map (2014),LOSBANOS 230,VERIFY,0.7,NP15,inferred,SR-33,0.3,2368,on corridor,
-METCALF_1_N018,status quo,San Jose,Metcalf,37.2244,-121.74,CAISO price map (2014),METCALF 230,VERIFY,0.7,NP15,inferred,US-101,0.4,5445,on corridor,chosen on freight demand alone
+AVENAL_6_GN001,econ,Avenal,Gates,35.9781,-120.1172,gridstatus lookup,GATES 230,weak,18.0,ZP26,OASIS,I-5,11.1,9402,off corridor,Sand Drag / Sun City / Avenal Park solar
+Q526C2_7_N006,econ,Huron / Schindler,Panoche,36.37598,-120.13707,gridstatus lookup,PANOCHE 230,verified,50.3,NP15,OASIS,I-5,14.9,8665,off corridor,"was Corcoran / MC CALL, then GATES"
+LTBERA03_7_N001,econ,Little Bear / Mendota,Panoche,36.71284,-120.40554,gridstatus lookup,PANOCHE 230,weak,17.1,NP15,OASIS,I-5,20.1,8665,off corridor,
+PANOCHE_2_N055,econ,Westlands,Panoche,36.65354,-120.58176,CEC substation (Panoche),PANOCHE 230,verified,0.0,NP15,inferred,I-5,3.8,8665,near,location = Panoche substation (not looked up)
+NEWHALL_1_N002,econ,Newhall (PG&E),Wilson,36.8672,-120.33,CAISO price map (2014),WILSON 230,weak,47.9,NP15,inferred,SR-152,24.0,2746,off corridor,"was PARDEE (wrong Newhall), then PANOCHE"
+SUNHRVST_7_N001,econ,Sun Harvest / Dos Palos,Panoche,37.05562,-120.6508,gridstatus lookup,PANOCHE 230,verified,45.1,NP15,OASIS,SR-152,14.3,2746,off corridor,LOSBANOS 33 km / WILSON 34 km are closer than PANOCHE 45 km
+DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,37.0552,-120.32,CAISO price map (2014),WILSON 230,untested,27.6,NP15,inferred,SR-152,3.1,2746,near,
+S621AC_7_N001,econ,Adobe Solar / Wheeler Ridge,Midway,35.10481,-118.95435,gridstatus lookup,MIDWAY 230,weak,56.1,ZP26,OASIS,SR-99,2.4,10203,on corridor,was labelled Arvin
+SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,35.0924,-118.88,CAISO price map (2014),MIDWAY 230,weak,62.5,ZP26,inferred,SR-99,8.7,10203,near,not San Bernardino; was MIRALOMA
+TEJON_6_N001,econ,Tejon / Grapevine,Midway,35.0195,-118.95,CAISO price map (2014),MIDWAY 230,weak,62.5,ZP26,inferred,SR-99,0.5,5331,on corridor,"was VINCENT (SCE, 96 km away)"
+MIDWAY_1_N002,congestion,Westside Kern,Midway,35.4028,-119.46,CAISO price map (2014),MIDWAY 230,verified,0.7,ZP26,inferred,I-5,3.8,9483,near,same bus as Kern-south; prices differ
+VASCO_6_N001,congestion,Altamont,Tesla,37.7113,-121.72,CAISO price map (2014),TESLA 230,untested,13.7,NP15,inferred,I-580,0.1,10333,on corridor,Vasco Winds
+LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,37.06,-121.02,CAISO price map (2014),LOSBANOS 230,verified,0.7,NP15,inferred,SR-33,0.3,2368,on corridor,
+METCALF_1_N018,status quo,San Jose,Metcalf,37.2244,-121.74,CAISO price map (2014),METCALF 230,verified,0.7,NP15,inferred,US-101,0.4,5445,on corridor,chosen on freight demand alone
