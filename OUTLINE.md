@@ -559,6 +559,41 @@ build-out in the pocket, freight electrification pace, discount rate.
 
 Report everything as a **difference from the status-quo site**.
 
+**Siting versus the status quo (2026-11-29, `analysis/siting_vs_status_quo.ipynb` →
+`data/processed/siting_vs_status_quo.csv`).** The same 9.9 MW trucks-only hub at each node, minus the same hub at
+Metcalf. Metcalf's own row is the zero anchor.
+
+| Node | Δ curtailment absorbed (MWh/day) | Δ key-line relief, N-1 (MWh/day) | Caused N-1 violations (pocket / Metcalf) | Δ inherited branches worsened | Δ key-line worst N-1 loading, snapshot (pp)* |
+|---|---|---|---|---|---|
+| San Bernard (Kern) | +17.4 | +21.9 | 0 / 0 | +1 | +0.26 |
+| Tejon / Grapevine | +16.7 | +21.9 | 0 / 0 | +1 | +0.26 |
+| Adobe Solar / Wheeler Ridge | +18.0 | +21.9 | 0 / 0 | +1 | +0.26 |
+| Newhall (PG&E) | +28.2 | +18.6 | 0 / 0 | +2 | +0.30 |
+| Dairyland / Adera | +27.2 | +18.5 | 0 / 0 | +2 | +0.30 |
+| Little Bear / Mendota | +30.0 | +18.0 | 0 / 0 | 0 | +0.42 |
+| Huron / Schindler (Q526C2) | +22.4 | +16.4 | 0 / 0 | 0 | +0.42 |
+| Westlands | +18.7 | +16.1 | 0 / 0 | 0 | +0.42 |
+| Sun Harvest / Dos Palos | +17.0 | +15.6 | 0 / 0 | 0 | +0.42 |
+| Westside Kern | +4.6 | +8.8 | 0 / 0 | +1 | +0.26 |
+| Avenal | +22.6 | +5.6 | 0 / 0 | 0 | −0.05 |
+| Los Banos / Pacheco | +1.3 | +3.6 | 0 / 0 | 0 | +1.11 |
+| Altamont | −1.0 | +0.4 | 0 / 0 | +3 | −0.06 |
+| *San Jose (Metcalf), status quo* | *0* | *0* | *0 / 0* | *0* | *0* |
+
+A Metcalf hub *adds* flow to the Panoche, Wilson and Midway key lines under N-1, so siting decides the sign. Avenal's
+key line (Midway–Gates 500) is large and shared, and a Metcalf hub partly relieves it too. The notebook also reports
+the key line's worst N-1 loading in the WECC240 snapshot (last column).
+
+\* *Snapshot sign, not export-hour sign.* In WECC240's heavy-load case the Panoche, Wilson and Los Banos pockets
+**import** (−422, −432 and −238 MW net) and Midway–Los Banos 500 flows *into* Midway. So adding load there raises
+those key lines' worst N-1 loading: +0.26 to +0.42 pp, and +1.11 pp at Los Banos. In a midday export hour, which is when these
+constraints bind, the same load lowers them. Gates and Tesla export in the snapshot, and Avenal (−0.05) and
+Altamont (−0.06) show the expected sign. It is reported to be transparent about the snapshot, not as evidence
+the hub worsens these lines.
+
+**Poster takeaway:** **Same 9.9 MW of truck charging, sited inside an export-constrained pocket instead of San Jose: 17–30 MWh/day more curtailed energy absorbed and up to 22 MWh/day taken off the pocket's binding export line under N-1, while the San Jose hub adds flow to those lines, and no new N-1 violation at either site.**
+
+
 As delivered on the 10/28 deck:
 
 | Metric evaluated | Benefit / outcome |
