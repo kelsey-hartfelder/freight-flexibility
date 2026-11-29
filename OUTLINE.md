@@ -553,6 +553,37 @@ the hub itself.
 **Sensitivities on the winning design:** battery size, battery cost, solar
 build-out in the pocket, freight electrification pace, discount rate.
 
+### Scaling — beyond one hub *(separate from the single-hub results above)*
+
+**Done 2026-11-29** (`analysis/scaling.ipynb`, code `analysis/scaling.py` → `data/processed/scaling_*.csv`). Every
+result above is for one 9.9 MW hub. This section asks how much hub capacity it takes to absorb a meaningful share of
+each pocket's curtailment, and which limit binds first.
+
+**Denominator:** CAISO Curtailed and Non-Operational Generator daily reports, 2025-11-05 to 2026-11-04 (365 files,
+`data/raw/caiso_curtailment_daily/`). Only *transmission-induced* rows count, and only solar and wind. CAISO's
+capacity × hours is converted to energy actually lost hour by hour (clear-sky solar profile, flat 35% wind). Each
+resource is placed in the nearest project pocket within 30 km.
+
+| Pocket | Energy lost (GWh/yr) | One hub absorbs | MW for 10 / 25 / 50% | 50% with battery | 25% size vs N-1 hosting (branch / outage case) | Binds first |
+|---|---|---|---|---|---|---|
+| Los Banos (Pacheco wind) | 161 | 8% | 12 / 40 / 177 | 81 MW | 40 vs 541 / 109 MW | **freight demand**: 43% of SR-33's five-axle trucks |
+| Altamont / Tesla (wind) | 103 | 9% | 11 / 27 / 122 | 54 MW | 27 vs 2,844 / **4.3 MW** | **network**: new outage cases on the inherited Tesla transformer limit |
+| Gates (Avenal) | 2.7 | 46% | 1.5 / 4 / 11 | 6 MW | — | little recorded |
+| Panoche | 1.5 | 40% | 1.8 / 5.5 / 14 | 8 MW | — | little recorded |
+| Midway | 0.7 | 23% | 3.6 / 11 / 33 | 15 MW | — | little recorded |
+| Wilson, Metcalf | 0 | — | — | — | — | none recorded |
+
+- **The two curtailment types sit in different places.** Transmission-induced curtailment is in the wind pockets
+  (98% at Los Banos and Altamont). The negative-price pockets curtail economically, which this report doesn't
+  record, so their numbers here are a lower bound. That is the same disagreement as Stage 1's two screens.
+- **Absorbing a quarter of a wind pocket's transmission-induced curtailment takes 3–4 hubs (27–40 MW)**, 1–8% of
+  branch-level N-1 hosting capacity. No caused N-1 violation at those sizes. Trucks alone can't pass about 80%
+  (no overnight charging); a battery can.
+- **Above about 41 MW (Altamont) and 67 MW (Los Banos), single-hub results stop scaling:** hub load passes 15% of a
+  typical curtailment hour.
+- *Caveat:* transmission-induced limits are operator-set during outages. Co-located load helps only where the limit
+  is on the pocket's net export and operations recognise the load.
+
 ---
 
 ## 5. Benefit (4 pts)
@@ -929,6 +960,7 @@ versus outside it.
   mappings corrected; full-year 2025 prices; Q2 sizing at all 14 nodes (storage knee,
   connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
+- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced curtailment. **Done.**
 - **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
