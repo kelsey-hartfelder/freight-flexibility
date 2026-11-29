@@ -318,12 +318,17 @@ Three gates, then a rank, then one site per pocket (pocket = WECC240 bus), so `P
 | Step | Test |
 |---|---|
 | Gate: network | Relief > 0 per MW on the pocket's own corridor |
-| Gate: mapping | Bus mapping `verified` or `weak` in the congestion-price check; `untested` fails |
+| Gate: mapping | Bus mapping `verified` (price check), **`CAISO-confirmed`** (a binding constraint at the pocket drives the node's congestion price) or `weak`; `untested` fails |
 | Gate: freight | ≤ **10 miles (16.1 km)** to a route with ≥ 2,000 five-axle trucks/day *(was 10 km until 2026-11-29)* |
 | Rank | Two rankings are kept side by side (below): **A**, before costs, on study 3 bill saving with prices floored at −$150; **B**, with costs, on net benefit at the co-optimised solar + storage + connection size |
 
-Each pick is also flagged on whether it beats the status-quo site (`METCALF`). That is a
-flag, not a gate.
+Each pick is also flagged on whether it beats the status-quo site (`METCALF`), and on whether it **adds to** the
+230/500 kV constraints CAISO confirmed bind (`stage3_congestion_confirmed.ipynb`). Both are flags, not gates.
+
+*Mapping update (2026-11-29):* all ten economic-curtailment nodes are `CAISO-confirmed`: their congestion price
+falls $22–96/MWh when their pocket's top binding constraint binds, against $1–15 otherwise. **Dairyland
+(untested → confirmed by Le Grand–Adera Tap 115 kV) now passes**, so the Wilson pocket enters both lists. Altamont
+stays untested; Westside Kern, Los Banos and Metcalf aren't supported by CAISO's constraints.
 
 #### Ranking A — storage at its knee size, before equipment costs (2026-11-28; gate widened to 10 miles 2026-11-29)
 
@@ -334,7 +339,7 @@ Reproduce with `RANKING=A` in `site_selection.ipynb` → `data/processed/site_sh
 | Node | Pocket (bus) | Gates | Bill saving $k/yr | Absorbed MWh/day |
 |---|---|---|---|---|
 | **Avenal** | **Gates** | **passes** (11.1 km) | **690** | **39.1** |
-| Dairyland / Adera | Wilson | fails mapping (untested) | 354 | 40.7 |
+| **Dairyland / Adera** | **Wilson** | **passes** (CAISO-confirmed) | **354** | **40.7** |
 | Newhall (PG&E) | Wilson | fails freight (24 km) | 348 | 41.7 |
 | **San Bernard (Kern)** | **Midway** | **passes** | **345** | **30.7** |
 | Little Bear / Mendota | Panoche | fails freight (20.1 km) | 338 | 42.9 |
@@ -348,8 +353,9 @@ Reproduce with `RANKING=A` in `site_selection.ipynb` → `data/processed/site_sh
 | Altamont (Vasco) | Tesla | fails mapping (untested) | 143 | 6.1 |
 | Westside Kern | Midway | passes | 113 | 13.7 |
 
-**List A (one per pocket):** 1. **Avenal → `GATES`** ($690k/yr); 2. San Bernard → `MIDWAY` ($345k); 3. Westlands →
-`PANOCHE` ($295k); 4. Los Banos → `LOSBANOS` ($151k). Los Banos beats Metcalf on curtailment absorbed but not on
+**List A (one per pocket):** 1. **Avenal → `GATES`** ($690k/yr); 2. **Dairyland → `WILSON`** ($354k); 3. San Bernard →
+`MIDWAY` ($345k); 4. Westlands → `PANOCHE` ($295k); 5. Los Banos → `LOSBANOS` ($151k, **flagged: adds to CAISO's
+binding constraints**). Los Banos beats Metcalf on curtailment absorbed but not on
 dollars. The Kern-south pick is close (San Bernard $345k, Tejon $312k, Adobe Solar $310k). *At the old 10 km gate,
 Avenal missed by 1.1 km, within the uncertainty of its location. The 10-mile gate admits it, plus Q526C2 and Sun
 Harvest; Little Bear (20 km) and Newhall (24 km) still fail.*
@@ -364,8 +370,9 @@ The notebook default → `data/processed/site_shortlist.csv`.
 |---|---|---|---|---|---|---|
 | 1 | Midway (Kern-south) | Adobe Solar / Wheeler Ridge | 0 | 1.3 / 2.3 | 9.9 | 18 |
 | 2 | Gates | **Avenal** | 0 | 0.8 / 3.8 | 9.9 | 11 |
-| 3 | Panoche | **Huron / Schindler (Q526C2)** | 0 | 0 / 0 | 9.9 | 0 |
-| 4 | Los Banos | Los Banos | 0 | 0 / 0 | 9.9 | 0 |
+| 3 | Wilson | **Dairyland / Adera** | 0 | 0 / 0 | 9.9 | 0 |
+| 4 | Panoche | **Huron / Schindler (Q526C2)** | 0 | 0 / 0 | 9.9 | 0 |
+| 5 | Los Banos | Los Banos *(flag: adds to CAISO's binding constraints)* | 0 | 0 / 0 | 9.9 | 0 |
 
 *Ties at $0 are broken by curtailment absorbed, so Panoche's pick is Q526C2 (27.6 MWh/day, 14.9 km from I-5) over
 Westlands (23.9 MWh/day, 3.8 km). Breaking ties on freight distance instead would pick Westlands.*
@@ -586,6 +593,16 @@ local lines, a hub on the constrained side relieves nearly one-for-one, and thos
 MW hub is material. (2) The N-1 gate must be repeated on the local 70–115 kV system (needs PG&E's model). (3) Siting
 must name the constrained-side substation (Arvin 70 kV, Adera 115 kV, Kettleman 70 kV), not just the pocket. Day-ahead
 binding hours are compared with real-time congestion, so the overlaps are conservative.
+
+**Congestion relief re-run on the lines CAISO confirmed bind (2026-11-29, `analysis/stage3_congestion_confirmed.ipynb`
+→ `congestion_confirmed_*.csv`).** Three binding constraints are in WECC240: Los Banos–Panoche 230 (1,760 h, $125),
+Panoche–Gates 230 (1,160 h, $101) and Gates1–Midway 500 (528 h, $19). The relief is computed under CAISO's own
+contingency, in CAISO's binding hours, valued at CAISO's shadow prices. All three bind **northward** (Midway → Gates →
+Panoche → Los Banos), so a hub relieves the lines downstream of it and loads the ones upstream. Net value for a 9.9 MW
+hub: **Avenal +$189k/yr, Panoche +$150k, Wilson +$80k, Kern-south +$49k, Metcalf −$18k, Los Banos −$440k.** Los
+Banos sits at the receiving end of the most valuable constraint, reversing the model's earlier relief result. The
+largest values are local and not in WECC240 (Arvin 70 kV clears at $278/MWh: up to about $3M/yr for a hub on its
+constrained side, an upper bound).
 
 Each surviving design must pass, not score:
 

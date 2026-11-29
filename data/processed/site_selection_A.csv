@@ -1,15 +1,15 @@
-node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,selected,runner-up in pocket
-AVENAL_6_GN001,econ,Avenal,Gates,GATES 230,weak,I-5,11.1,9402,0.148,True,True,True,True,True,weak mapping,690.5,39.1,,,,,,True,False
-SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,weak,SR-99,8.7,10203,0.158,True,True,True,True,True,weak mapping,345.2,30.7,,,,,,True,False
-PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,0.167,True,True,True,True,True,,294.7,33.3,,,,,,True,False
-LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,0.141,True,True,True,True,True,,151.3,9.4,,,,,,True,False
-TEJON_6_N001,econ,Tejon / Grapevine,Midway,MIDWAY 230,weak,SR-99,0.5,5331,0.158,True,True,True,True,True,weak mapping,312.4,30.1,,,,,,False,True
-S621AC_7_N001,econ,Adobe Solar / Wheeler Ridge,Midway,MIDWAY 230,weak,SR-99,2.4,10203,0.158,True,True,True,True,True,weak mapping,310.1,31.2,,,,,,False,True
-Q526C2_7_N006,econ,Huron / Schindler,Panoche,PANOCHE 230,verified,I-5,14.9,8665,0.167,True,True,True,True,True,,287.2,38.0,,,,,,False,True
-SUNHRVST_7_N001,econ,Sun Harvest / Dos Palos,Panoche,PANOCHE 230,verified,SR-152,14.3,2746,0.167,True,True,True,True,True,,279.7,30.9,,,,,,False,True
-MIDWAY_1_N002,congestion,Westside Kern,Midway,MIDWAY 230,verified,I-5,3.8,9483,0.158,True,True,True,True,True,,113.3,13.7,,,,,,False,True
-DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,WILSON 230,untested,SR-152,3.1,2746,0.25,True,False,True,True,False,,354.4,40.7,,,,,mapping untested,False,False
-NEWHALL_1_N002,econ,Newhall (PG&E),Wilson,WILSON 230,weak,SR-152,24.0,2746,0.25,True,True,False,True,False,,348.2,41.7,,,,,24 km to SR-152,False,False
-LTBERA03_7_N001,econ,Little Bear / Mendota,Panoche,PANOCHE 230,weak,I-5,20.1,8665,0.167,True,True,False,True,False,,338.4,42.9,,,,,20.1 km to I-5,False,False
-METCALF_1_N018,status quo,San Jose,Metcalf,METCALF 230,verified,US-101,0.4,5445,0.096,True,True,True,False,False,,201.5,7.5,,,,,baseline (status quo),False,False
-VASCO_6_N001,congestion,Altamont,Tesla,TESLA 230,untested,I-580,0.1,10333,0.053,True,False,True,True,False,,142.7,6.1,,,,,mapping untested,False,False
+node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,value on CAISO-binding lines $k/yr,adds to CAISO-binding lines,selected,runner-up in pocket
+AVENAL_6_GN001,econ,Avenal,Gates,GATES 230,CAISO-confirmed,I-5,11.1,9402,0.148,True,True,True,True,True,,690.5,39.1,,,,,,189.2,False,True,False
+DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,WILSON 230,CAISO-confirmed,SR-152,3.1,2746,0.25,True,True,True,True,True,,354.4,40.7,,,,,,80.4,False,True,False
+SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,CAISO-confirmed,SR-99,8.7,10203,0.158,True,True,True,True,True,,345.2,30.7,,,,,,48.8,False,True,False
+PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,0.167,True,True,True,True,True,,294.7,33.3,,,,,,149.9,False,True,False
+LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,0.141,True,True,True,True,True,,151.3,9.4,,,,,,-440.5,True,True,False
+TEJON_6_N001,econ,Tejon / Grapevine,Midway,MIDWAY 230,CAISO-confirmed,SR-99,0.5,5331,0.158,True,True,True,True,True,,312.4,30.1,,,,,,48.8,False,False,True
+S621AC_7_N001,econ,Adobe Solar / Wheeler Ridge,Midway,MIDWAY 230,CAISO-confirmed,SR-99,2.4,10203,0.158,True,True,True,True,True,,310.1,31.2,,,,,,48.8,False,False,True
+Q526C2_7_N006,econ,Huron / Schindler,Panoche,PANOCHE 230,verified,I-5,14.9,8665,0.167,True,True,True,True,True,,287.2,38.0,,,,,,149.9,False,False,True
+SUNHRVST_7_N001,econ,Sun Harvest / Dos Palos,Panoche,PANOCHE 230,verified,SR-152,14.3,2746,0.167,True,True,True,True,True,,279.7,30.9,,,,,,149.9,False,False,True
+MIDWAY_1_N002,congestion,Westside Kern,Midway,MIDWAY 230,verified,I-5,3.8,9483,0.158,True,True,True,True,True,,113.3,13.7,,,,,,48.8,False,False,True
+NEWHALL_1_N002,econ,Newhall (PG&E),Wilson,WILSON 230,CAISO-confirmed,SR-152,24.0,2746,0.25,True,True,False,True,False,,348.2,41.7,,,,,24 km to SR-152,80.4,False,False,False
+LTBERA03_7_N001,econ,Little Bear / Mendota,Panoche,PANOCHE 230,CAISO-confirmed,I-5,20.1,8665,0.167,True,True,False,True,False,,338.4,42.9,,,,,20.1 km to I-5,149.9,False,False,False
+METCALF_1_N018,status quo,San Jose,Metcalf,METCALF 230,verified,US-101,0.4,5445,0.096,True,True,True,False,False,,201.5,7.5,,,,,baseline (status quo),-17.5,True,False,False
+VASCO_6_N001,congestion,Altamont,Tesla,TESLA 230,untested,I-580,0.1,10333,0.053,True,False,True,True,False,,142.7,6.1,,,,,mapping untested,-16.6,True,False,False

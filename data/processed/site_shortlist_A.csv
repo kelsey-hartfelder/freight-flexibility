@@ -1,5 +1,6 @@
-node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,pick rank,"beats baseline, rank metric","beats baseline, MWh absorbed"
-AVENAL_6_GN001,econ,Avenal,Gates,GATES 230,weak,I-5,11.1,9402,0.148,True,True,True,True,True,weak mapping,690.5,39.1,,,,,,1,True,True
-SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,weak,SR-99,8.7,10203,0.158,True,True,True,True,True,weak mapping,345.2,30.7,,,,,,2,True,True
-PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,0.167,True,True,True,True,True,,294.7,33.3,,,,,,3,True,True
-LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,0.141,True,True,True,True,True,,151.3,9.4,,,,,,4,False,True
+node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,value on CAISO-binding lines $k/yr,adds to CAISO-binding lines,pick rank,"beats baseline, rank metric","beats baseline, MWh absorbed"
+AVENAL_6_GN001,econ,Avenal,Gates,GATES 230,CAISO-confirmed,I-5,11.1,9402,0.148,True,True,True,True,True,,690.5,39.1,,,,,,189.2,False,1,True,True
+DAIRYLND_1_N001,econ,Dairyland / Adera,Wilson,WILSON 230,CAISO-confirmed,SR-152,3.1,2746,0.25,True,True,True,True,True,,354.4,40.7,,,,,,80.4,False,2,True,True
+SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,CAISO-confirmed,SR-99,8.7,10203,0.158,True,True,True,True,True,,345.2,30.7,,,,,,48.8,False,3,True,True
+PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,0.167,True,True,True,True,True,,294.7,33.3,,,,,,149.9,False,4,True,True
+LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,0.141,True,True,True,True,True,,151.3,9.4,,,,,,-440.5,True,5,False,True
