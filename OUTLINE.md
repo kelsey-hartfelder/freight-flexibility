@@ -382,6 +382,20 @@ The notebook default → `data/processed/site_shortlist.csv`.
 - **The siting result survives costs; the hardware result doesn't, yet.** A hub inside a pocket absorbs 22–35
   MWh/day with no battery. Storage adds a few MWh/day and pays only with the ITC or 2030s costs.
 
+
+**Ranking B for the wind pockets, with absorbed curtailed wind valued** (`stage3_wind_value.ipynb` →
+`cooptimisation_wind_value.csv`). LMPs undervalue Los Banos and Altamont: transmission-induced curtailment often isn't
+priced (negative LMP in about 5% and 3% of hours). So each MWh drawn during the pocket's wind curtailment earns
+V = $10 (REC), $30 (2025 PTC, 3.0 ¢/kWh) or $45/MWh.
+
+- **Storage and solar still aren't built**, at any V or cost case. 99% of curtailed hours fall in blocks ≥ 24 h (the
+  longest 237 days at Los Banos), so a battery cycles only about 6–9 times a year. That is the wind-persistence
+  argument rejected in §2, now confirmed with data.
+- **The trucks alone capture the value:** 13.4 GWh/yr absorbed at Los Banos and 9.6 at Altamont, worth **$403k and
+  $289k/yr at the PTC value** ($134–605k across V). This is a *siting* value, set beside, not inside, the Ranking B
+  net benefits (Adobe Solar $18k/yr). It assumes a contract with the wind owner and that operators let the plant
+  raise output.
+
 ### Stage 2 — Simulate each design *(answers Q2)*
 
 For each node, size the battery and find the resulting grid connection.
@@ -583,6 +597,26 @@ resource is placed in the nearest project pocket within 30 km.
   typical curtailment hour.
 - *Caveat:* transmission-induced limits are operator-set during outages. Co-located load helps only where the limit
   is on the pocket's net export and operations recognise the load.
+
+**Part B — economic (negative-price) curtailment** (same notebook → `scaling_economic_summary.csv`). CAISO stopped
+publishing curtailment by location on 2025-06-01, so it is allocated: 2025 wind + solar curtailment (3.77 TWh) × **92%
+local** (CAISO year-end 2024 curtailment report: local economic 3.15 of 3.42 TWh) × the pocket's share of fleet solar +
+wind MW × its negative-hour share relative to the 14-node median, spread over its negative-price hours with a solar
+shape.
+
+| Pocket | Located solar + wind MW | Economic curtailment (GWh/yr, lower bound) | One hub absorbs | MW for 10 / 25 / 50% | **Hub MW per 100 MW solar + wind, 25%** |
+|---|---|---|---|---|---|
+| Midway | 167 | 17.0 | 44% | 2.1 / 5.5 / 11 | 3.3 |
+| Panoche | 148 | 15.8 | 52% | 1.8 / 4.5 / 9.3 | 3.0 |
+| Los Banos | 424 | 11.9 | 20% | 5.0 / 12.6 / 26 | 3.0 |
+| Gates | 91 | 11.3 | 67% | 1.1 / 2.8 / 5.7 | 3.1 |
+| Altamont / Tesla | 175 | 3.1 | 48% | 2.0 / 5.0 / 10 | 2.9 |
+| Wilson | not located | — | — | — | — |
+
+**About 3 MW of hubs per 100 MW of pocket solar + wind absorbs a quarter of its economic curtailment**, at every pocket.
+The ratio doesn't depend on the capacity undercount (only 13% of fleet MW is located). Economic curtailment is midday
+and daily, which matches the truck profile, so one hub takes a far larger share of it than of the multi-day
+transmission-induced blocks.
 
 ---
 
@@ -960,7 +994,7 @@ versus outside it.
   mappings corrected; full-year 2025 prices; Q2 sizing at all 14 nodes (storage knee,
   connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
-- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced curtailment. **Done.**
+- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B. **Done.**
 - **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
