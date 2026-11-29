@@ -311,6 +311,77 @@ and there is no finding. `METCALF` plays that role, and it loses on the *product
 the two screens while scoring respectably on either alone. In Stage 2 it absorbs
 7.5 MWh/day against 30–43 at the econ nodes (§4, Stage 2).
 
+**Selection rule (2026-11-28, `analysis/site_selection.ipynb` → `data/processed/site_shortlist.csv`).**
+Three gates, then a rank, then one site per pocket (pocket = WECC240 bus), so `PANOCHE` or
+`MIDWAY` cannot fill the list:
+
+| Step | Test |
+|---|---|
+| Gate: network | Relief > 0 per MW on the pocket's own corridor |
+| Gate: mapping | Bus mapping `verified` or `weak` in the congestion-price check; `untested` fails |
+| Gate: freight | ≤ 10 km to a route with ≥ 2,000 five-axle trucks/day |
+| Rank | Two rankings are kept side by side (below): **A**, before costs, on study 3 bill saving with prices floored at −$150; **B**, with costs, on net benefit at the co-optimised solar + storage + connection size |
+
+Each pick is also flagged on whether it beats the status-quo site (`METCALF`). That is a
+flag, not a gate.
+
+#### Ranking A — storage at its knee size, before equipment costs (2026-11-28)
+
+Ranked on study 3 bill saving at nodal LMP, prices floored at −$150, with the knee-size battery (about 6 MW / 18
+MWh) and no capital cost. This measures **what a battery is worth** at each node, not whether it is worth building.
+Reproduce with `RANKING=A` in `site_selection.ipynb` → `data/processed/site_shortlist_A.csv`.
+
+| Node | Pocket (bus) | Gates | Bill saving $k/yr | Absorbed MWh/day |
+|---|---|---|---|---|
+| Avenal | Gates | fails freight (11.1 km) | 690 | 39.1 |
+| Dairyland / Adera | Wilson | fails mapping (untested) | 354 | 40.7 |
+| Newhall (PG&E) | Wilson | fails freight (24 km) | 348 | 41.7 |
+| **San Bernard (Kern)** | **Midway** | **passes** | **345** | **30.7** |
+| Little Bear / Mendota | Panoche | fails freight (20.1 km) | 338 | 42.9 |
+| Tejon / Grapevine | Midway | passes | 312 | 30.1 |
+| Adobe Solar / Wheeler Ridge | Midway | passes | 310 | 31.2 |
+| **Westlands** | **Panoche** | **passes** | **295** | **33.3** |
+| Huron / Schindler (Q526C2) | Panoche | fails freight (14.9 km) | 287 | 38.0 |
+| Sun Harvest / Dos Palos | Panoche | fails freight (14.3 km) | 280 | 30.9 |
+| *San Jose (Metcalf), status quo* | *Metcalf* | *baseline* | *202* | *7.5* |
+| **Los Banos** | **Los Banos** | **passes** | **151** | **9.4** |
+| Altamont (Vasco) | Tesla | fails mapping (untested) | 143 | 6.1 |
+| Westside Kern | Midway | passes | 113 | 13.7 |
+
+**List A (one per pocket):** 1. San Bernard → `MIDWAY` ($345k/yr); 2. Westlands → `PANOCHE` ($295k);
+3. Los Banos → `LOSBANOS` ($151k). Los Banos beats Metcalf on curtailment absorbed but not on dollars. The Kern-south
+pick is close (San Bernard $345k, Tejon $312k, Adobe Solar $310k), and **Avenal, the highest-value node, misses the
+freight gate by 1.1 km.**
+
+#### Ranking B — co-optimised solar + storage + connection, with costs (2026-11-29)
+
+Ranked on net benefit (reference hub cost − optimal cost) from step 3 (`stage3_cooptimisation.ipynb`). Decision
+case: NREL ATB 2025 Moderate costs in 2025 $, plus a 30% ITC. Gates are the same as for Ranking A.
+The notebook default → `data/processed/site_shortlist.csv`.
+
+| Pick | Pocket | Node | Solar MW | Battery MW / MWh | Connection MW | Net benefit $k/yr |
+|---|---|---|---|---|---|---|
+| 1 | Midway (Kern-south) | Adobe Solar / Wheeler Ridge | 0 | 1.3 / 2.3 | 9.9 | 18 |
+| 2 | Panoche | Westlands | 0 | 0 / 0 | 9.9 | 0 |
+| 3 | Los Banos | Los Banos | 0 | 0 / 0 | 9.9 | 0 |
+
+**What considering costs changes:**
+
+- **The pockets on the list stay the same** (Midway, Panoche, Los Banos), because the gates don't depend on costs.
+  Within Midway the pick moves from San Bernard to **Adobe Solar**, the only Kern-south node where a battery
+  pays for itself.
+- **Hardware shrinks or disappears.** Ranking A assumes a 6 MW / 18 MWh battery everywhere. With costs, only Adobe
+  Solar (1.3 / 2.3) and Avenal (0.8 / 3.8, off-list) build any storage. Westlands and Los Banos build none. With no
+  tax credit, **no node builds storage**.
+- **No solar anywhere on the list.** Solar is never chosen inside a curtailment pocket, because it would displace
+  negative-price grid energy.
+- **Dollar values collapse from hundreds of $k to tens.** Ranking A counts the battery's gross value. Ranking B nets
+  out its cost: Avenal goes from $690k/yr of value to $11k/yr of net benefit.
+- **At ATB 2035 costs (+ ITC)** storage starts to pay at a real size: Avenal 3.3 / 10.9 ($78k/yr) and Adobe
+  Solar 1.9 / 5.0 ($51k/yr).
+- **The siting result survives costs; the hardware result doesn't, yet.** A hub inside a pocket absorbs 22–35
+  MWh/day with no battery. Storage adds a few MWh/day and pays only with the ITC or 2030s costs.
+
 ### Stage 2 — Simulate each design *(answers Q2)*
 
 For each node, size the battery and find the resulting grid connection.
@@ -395,6 +466,10 @@ weakest in the study.
 Alternate: **Westlands** → `PANOCHE` 230. Its mapping is verified and it is 3.8 km from I-5.
 (Newhall, the old alternate, moved to `WILSON` and is 24 km off-corridor.)
 
+*With costs (Ranking B):* Avenal's economic battery is 0.8 MW / 3.8 MWh at 2025 costs + ITC (3.3 / 10.9 at 2035
+costs), Little Bear's is none, and Adobe Solar's is 1.3 / 2.3. The Q2 roles still hold. The knee sizes above are
+what each node's battery is *worth*, not what is worth *building*.
+
 **On-site solar — dropped 2026-11-20; under review.** All 100 of the hub's highest-load
 hours fall at 17:00, so solar cannot shrink the connection, and in a solar pocket it
 displaces the curtailed midday energy the hub is there to absorb. The final deliverable now
@@ -402,18 +477,54 @@ asks for a solar + storage mix, so the next model (below) makes solar MW a decis
 variable with real costs. The expected answer is little or no solar in the export-constrained
 pockets and possibly some where midday is not congested. That is a finding, not a gap.
 
-**Next:** one co-optimisation per node choosing solar MW, battery MW / MWh and connection MW
-at least total cost (NREL ATB costs; PVWatts or NSRDB hourly solar at each node's
-coordinates in `nodes_master.csv`). This replaces the knee rule and produces the final
-build list. Then a revenue line (fleet charging price, LCFS credits, retail EV tariff),
-robustness on 2024 prices and forecast-based dispatch, and the reduced-connection Stage 1
-headroom re-run.
+**Step 3 — solar + battery + connection co-optimisation (done 2026-11-29,
+`analysis/stage3_cooptimisation.ipynb`, code `analysis/cooptimize.py` → `data/processed/cooptimisation_*.csv`).** One annual LP per node chooses
+solar MW, battery MW / MWh and connection MW at least total cost. Inputs: NREL ATB 2025 Moderate (2023 $ → 2025 $):
+PV $1,465/kW_ac; battery $230/kWh + $476/kW, split from ATB's own 2 h / 4 h costs. Plus $400/kW interconnection
+(2020 $), 7% real. Solar is a placeholder clear-sky profile until PVWatts profiles are pulled.
+
+- **No solar in any curtailment pocket, in any case.** Strong-sun hours are negative-price there, so on-site solar
+  displaces free grid energy and lowers curtailment absorbed. Solar appears only outside the pockets (≤ 1 MW at Metcalf
+  and Altamont at 2035 costs; 1–3 MW under a forced connection cap).
+- **Storage barely pays at 2025 costs.** No tax credit: nothing builds. With a 30% ITC (the decision case): Adobe Solar
+  1.3 MW / 2.3 MWh ($18k/yr) and Avenal 0.8 MW / 3.8 MWh ($11k/yr). At ATB 2035 costs + ITC: Avenal 3.3 / 10.9
+  ($78k/yr), Adobe Solar 1.9 / 5.0 ($51k/yr). The economic battery is small and 3–4 h long, well short of the knee
+  studies' 6 MW / 18 MWh.
+- **The connection is never shrunk voluntarily.** A 9 MW cap still pays at Adobe Solar and Avenal; 8 MW is net-negative
+  everywhere.
+
+**Next:** PVWatts solar profiles; revenue line (fleet charging price, LCFS, retail EV tariff); 2024 prices and
+forecast-based dispatch for robustness; FAF5 freight demand to size each hub; reduced-connection Stage 1 headroom re-run.
 
 **Caveats:** perfect foresight makes every number an upper bound; hourly prices; wholesale
 value at nodal LMP, not a retail bill; one year (2025); the battery cycles 250–350 times a
 year.
 
 ### Stage 3 — Check reliability *(the constraint)*
+
+**N-1 done 2026-11-29** (`analysis/stage3_network.ipynb`, code `analysis/network.py` → `data/processed/n1_security.csv`,
+`n1_caused_violations.csv`). DC power flow on the WECC240 snapshot plus every single-branch outage (LODF), loading as %
+of rateC. Each node is run before load / with load (9.9 MW hub at peak) / with remedy (5.9 MW, the battery-shaved
+connection), with every violation labelled caused or inherited:
+
+| Result | |
+|---|---|
+| **Caused violations** | **None at any node**, at 9.9 MW or 5.9 MW. The N-1 gate passes everywhere |
+| Inherited (snapshot) | 43 branches overloaded in some N-1 case before any hub (10 in CA, e.g. Midway–Los Banos 500 at 127%, Tesla 500 kV transformer at 136%) |
+| Hub's effect on them | Worsens 6–9 by > 0.1 pp, at most +1.1 pp (Los Banos). The 5.9 MW remedy: ≤ 0.66 pp. Kern-south hubs reduce the worst branch (−0.45 pp) |
+| N-1 hosting capacity | **405–2,844 MW** per bus before a new overloaded branch (Wilson 405 … Tesla 2,844); 9.9 MW is 0.3–2.4% of it. Per outage *case*, northern nodes have 4–26 MW, because the Tesla transformer already sits at 99–100% in 47 cases (inherited) |
+
+The snapshot is a heavy-load case, not a midday export hour: Path 15 flows into Midway in it, so a Kern-south hub
+slightly *raises* Midway–Los Banos 500 here and would relieve it in a curtailment hour. Adequacy (ΔLOLE / ΔEUE, below)
+is still open.
+
+**Stronger congestion metric (same notebook, Part A → `congestion_line_flows.csv`).** The hub's hourly grid draw is
+pushed through the shift factors onto each export line and summed over binding hours (congestion component < 0). On
+the **key export line under its critical outage**, a trucks-only hub relieves **11–17.5 MWh/day** at the econ nodes
+(Wilson pocket highest; Avenal 11.0) vs 0.9–4.8 at the transmission pockets and 2.1 at Metcalf. That is 1.6–2× the old
+rating-weighted proxy, and it ranks Newhall and Dairyland first. Storage adds +2–4 MWh/day at the econ nodes (knee battery) or ≤ 0.8
+(Ranking B). At peak that is 0.1–0.4% of the key line's rating: real, correctly signed relief at the margin, not a
+cleared constraint.
 
 Each surviving design must pass, not score:
 
@@ -762,7 +873,8 @@ versus outside it.
 - ~~**11/20–11/28**~~ — node locations and freight access (`nodes_master.csv`); four bus
   mappings corrected; full-year 2025 prices; Q2 sizing at all 14 nodes (storage knee,
   connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
-- **Next** — solar + storage + connection co-optimisation per node → final build list.
+- ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
+- **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
 - **11/27–12/03** — poster design; mock run-through.
