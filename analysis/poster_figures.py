@@ -203,11 +203,19 @@ def fig_tradeoff():
 
 
 # ---- 4. what the battery is worth -------------------------------------------------
+def battery_value_618():
+    """Study 3 bill saving with the 6 MW / 18 MWh battery at every node, prices floored at -$150."""
+    a = pd.read_csv(OUT / "storage_value_sweep.csv")
+    b = pd.read_csv(OUT / "storage_sweep_congestion_pockets.csv")
+    b = b[b.study == 3]
+    v = pd.concat([a, b], ignore_index=True)
+    v = v[(v.P_MW == 6) & (v.E_MWh == 18) & (v["pass"] == "energy") & (v.case == "floor -150")]
+    return v.drop_duplicates("node").set_index("node")
+
+
 def fig_value():
-    v = pd.concat([pd.read_csv(OUT / "storage_value_knee.csv"),
-                   pd.read_csv(OUT / "storage_value_knee_congestion_pockets.csv")], ignore_index=True)
-    v = v[(v.case == "floor -150") & v.node.isin(SHOW)].set_index("node")
-    v = v.sort_values("saving_k$")
+    v = battery_value_618()
+    v = v[v.index.isin(SHOW)].sort_values("saving_k$")
 
     fig, ax = plt.subplots(figsize=(9.5, 0.5 * len(v) + 2.4))
     y = np.arange(len(v))
@@ -222,7 +230,7 @@ def fig_value():
     for t, n in zip(ax.get_yticklabels(), v.index):
         if n in Q2:
             t.set_fontweight("bold"); t.set_color(style.INK)
-    ax.set_xlabel("bill saving from the knee-size battery, \\$k/yr  (nodal LMP, floored at −\\$150)", fontsize=10)
+    ax.set_xlabel("bill saving from a 6 MW / 18 MWh battery, \\$k/yr  (nodal LMP, floored at −\\$150)", fontsize=10)
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="x", lw=0.6)
     ax.legend(frameon=False, fontsize=9, loc="lower right")
@@ -281,11 +289,96 @@ def fig_screen():
     return fig, "site_screen"
 
 
+# ---- 6. the headline table: every passing site and the status quo, every test -------
+GROUPS = [("Stage 2 sites", list(Q2)),
+          ("Other sites that pass", ["Q526C2_7_N006", "SNBRNRD_6_N001", "TEJON_6_N001"]),
+          ("Outage-report pockets that pass", ["LOSBANOS_5_B1", "MIDWAY_1_N002"]),
+          ("Status quo", [BASELINE])]
+
+
+def headline_table():
+    """One row per site; written to data/processed/poster_headline_table.csv."""
+    prof = pd.read_csv(OUT / "profile_sensitivity.csv")
+    food = prof[prof.profile == "food"].set_index("node")
+    n1 = pd.read_csv(OUT / "n1_security.csv").set_index("node")
+    val = battery_value_618()
+    rows = []
+    for group, nodes in GROUPS:
+        for n in nodes:
+            rows.append({
+                "group": group, "node": n, "site": SHORT[n].replace(" (status quo)", ""),
+                "pocket (WECC240 bus)": sel.at[n, "wecc_bus"],
+                "relief per MW": sel.at[n, "relief/MW"],
+                "share of passing trucks needed": sel.at[n, "capture needed"],
+                "absorbed, trucks only (MWh/day)": food.at[n, "absorbed, no battery"],
+                "absorbed, + 6/18 battery (MWh/day)": food.at[n, "absorbed, 6/18 battery"],
+                "battery value before cost ($k/yr)": val.at[n, "saving_k$"],
+                "trucks' relief value on CAISO-binding lines ($k/yr)": sel.at[n, "value on CAISO-binding lines $k/yr"],
+                "N-1 new overloads": int(n1.at[n, "caused, with load 9.9 MW"]),
+            })
+    t = pd.DataFrame(rows)
+    t.round(3).to_csv(OUT / "poster_headline_table.csv", index=False)
+    return t
+
+
+def fig_headline_table():
+    t = headline_table()
+    cols = [("Site", "site", "{}"), ("Pocket", "pocket (WECC240 bus)", "{}"),
+            ("Relief\nper MW", "relief per MW", "{:+.3f}"),
+            ("Trucks\nneeded\u00b9", "share of passing trucks needed", "{:.0%}"),
+            ("trucks\nonly", "absorbed, trucks only (MWh/day)", "{:.1f}"),
+            ("+ 6 MW / 18 MWh\nbattery", "absorbed, + 6/18 battery (MWh/day)", "{:.1f}"),
+            ("Battery value\nbefore cost\u00b2\n\\$k/yr", "battery value before cost ($k/yr)", "{:,.0f}"),
+            ("Relief value on\nCAISO-binding\nlines\u00b3, \\$k/yr", "trucks' relief value on CAISO-binding lines ($k/yr)", "{:+,.0f}"),
+            ("N-1 new\noverloads", "N-1 new overloads", "{:d}")]
+    x = [0.0, 0.13, 0.27, 0.36, 0.46, 0.57, 0.69, 0.81, 0.92]       # column left edges (axes fraction)
+    n_rows = len(t) + len(GROUPS)
+    fig, ax = plt.subplots(figsize=(13.5, 0.36 * n_rows + 3.4))
+    ax.set_axis_off(); ax.set_xlim(0, 1); ax.set_ylim(n_rows + 1.4, -0.9)
+    # spanning header over the two curtailment columns
+    ax.text((x[4] + x[5] + 0.14) / 2, -0.25, "Curtailment absorbed, MWh/day", ha="center", va="bottom",
+            fontsize=9.5, color=style.INK, fontweight="bold")
+    ax.plot([x[4] + 0.01, x[5] + 0.07], [-0.15, -0.15], color=style.INK, lw=0.6)
+    for xi, (head, _, _) in zip(x, cols):
+        ax.text(xi + (0 if xi < 0.3 else 0.07), 1.1, head, ha="left" if xi < 0.3 else "right",
+                va="bottom", fontsize=9.5, color=style.INK, fontweight="bold", linespacing=1.25)
+    ax.plot([0, 1], [1.25, 1.25], color=style.INK, lw=1.0)
+    y = 1.25
+    for group, nodes in GROUPS:
+        y += 0.95
+        ax.text(0, y, group, fontsize=9, color=TEXT_MUTED, fontstyle="italic", va="center")
+        for n in nodes:
+            y += 0.85
+            r = t[t.node == n].iloc[0]
+            bold = "bold" if n in Q2 else "normal"
+            for xi, (_, key, fmt) in zip(x, cols):
+                txt = fmt.format(r[key]).replace("-", "\u2212")
+                ax.text(xi + (0 if xi < 0.3 else 0.07), y, txt, ha="left" if xi < 0.3 else "right",
+                        va="center", fontsize=10, color=style.INK, fontweight=bold)
+        ax.plot([0, 1], [y + 0.45, y + 0.45], color=style.LINE, lw=0.8)
+    style.title(fig, 0.02, 0.955, "Inside a curtailment pocket, the same hub absorbs 4\u20135\u00d7 more")
+    subtitle(fig, 0.915, "One 9.9 MW food-delivery hub (250 trucks/day) at every site that passes the three "
+                         "site-selection gates, and at today's freight-led site.\nAll of 2025; hourly dispatch "
+                         "with perfect foresight, so curtailment and value are upper bounds.")
+    notes = "\n".join([
+        "\u00b9 Share of the combination-unit trucks on the busiest road within 10 miles (FHWA FAF5) that a "
+        "250-truck/day hub must capture.",
+        "\u00b2 The hub's bill saving at nodal prices (floored at \u2212\\$150/MWh), before paying for the battery. "
+        "With 2025 costs and the 30% tax credit, only Avenal (0.8 MW / 3.8 MWh) and Adobe Solar (1.3 MW / 2.3 MWh) "
+        "build one; without the credit, none does.",
+        "\u00b3 The trucks' effect alone, no battery, on the three 230/500 kV lines CAISO confirmed bind in 2025, at "
+        "CAISO's shadow prices; negative = adds to congestion. Local 70\u2013115 kV constraints are not in WECC240.",
+        "Adequacy: +0.0004 days/yr on a 0.1 days/yr loss-of-load standard (zonal, the same at every site)."])
+    fig.text(0.02, 0.03, notes, fontsize=8, color=TEXT_MUTED, va="bottom", linespacing=1.5)
+    fig.subplots_adjust(top=0.85, bottom=0.15, left=0.03, right=0.97)
+    return fig, "headline_table"
+
+
 if __name__ == "__main__":
     style.apply()
     mpl.rcParams.update({"xtick.color": TEXT_MUTED, "ytick.color": TEXT_MUTED,
                          "xtick.labelcolor": TEXT_MUTED, "ytick.labelcolor": TEXT_MUTED})
-    for make in (fig_screen, fig_relief, fig_storage, fig_tradeoff, fig_value):
+    for make in (fig_screen, fig_relief, fig_storage, fig_tradeoff, fig_value, fig_headline_table):
         fig, name = make()
         for p in style.save(fig, FIGS / name):
             print("wrote", p.relative_to(ROOT))

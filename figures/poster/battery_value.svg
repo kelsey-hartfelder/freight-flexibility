@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-29T13:20:17.284478</dc:date>
+    <dc:date>2026-11-29T15:16:29.096199</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 212.423786 431.312727
 L 212.423786 408.573727 
 L 184.68 408.573727 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 184.68 394.63692 
@@ -51,7 +51,7 @@ L 204.408106 394.63692
 L 204.408106 371.89792 
 L 184.68 371.89792 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 184.68 357.961114 
@@ -59,7 +59,7 @@ L 246.55472 357.961114
 L 246.55472 335.222113 
 L 184.68 335.222113 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_6">
     <path d="M 184.68 321.285307 
@@ -67,7 +67,7 @@ L 298.81299 321.285307
 L 298.81299 298.546307 
 L 184.68 298.546307 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_7">
     <path d="M 184.68 284.6095 
@@ -75,31 +75,31 @@ L 307.875126 284.6095
 L 307.875126 261.8705 
 L 184.68 261.8705 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_8">
     <path d="M 184.68 247.933693 
-L 341.051653 247.933693 
-L 341.051653 225.194693 
+L 328.919484 247.933693 
+L 328.919484 225.194693 
 L 184.68 225.194693 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_9">
     <path d="M 184.68 211.257887 
-L 328.919484 211.257887 
-L 328.919484 188.518886 
+L 350.985221 211.257887 
+L 350.985221 188.518886 
 L 184.68 188.518886 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_10">
     <path d="M 184.68 174.58208 
-L 350.985221 174.58208 
-L 350.985221 151.84308 
+L 365.242881 174.58208 
+L 365.242881 151.84308 
 L 184.68 151.84308 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_11">
     <path d="M 184.68 137.906273 
@@ -107,7 +107,7 @@ L 551.48003 137.906273
 L 551.48003 115.167273 
 L 184.68 115.167273 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #ae8665; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_12">
     <path d="M 212.423786 431.312727 
@@ -115,7 +115,7 @@ L 257.362968 431.312727
 L 257.362968 408.573727 
 L 212.423786 408.573727 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_13">
     <path d="M 204.408106 394.63692 
@@ -123,7 +123,7 @@ L 281.720427 394.63692
 L 281.720427 371.89792 
 L 204.408106 371.89792 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
     <path d="M 246.55472 357.961114 
@@ -131,7 +131,7 @@ L 313.978008 357.961114
 L 313.978008 335.222113 
 L 246.55472 335.222113 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 298.81299 321.285307 
@@ -139,7 +139,7 @@ L 368.948134 321.285307
 L 368.948134 298.546307 
 L 298.81299 298.546307 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 307.875126 284.6095 
@@ -147,31 +147,31 @@ L 373.708696 284.6095
 L 373.708696 261.8705 
 L 307.875126 261.8705 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
-    <path d="M 341.051653 247.933693 
-L 383.615193 247.933693 
-L 383.615193 225.194693 
-L 341.051653 225.194693 
+    <path d="M 328.919484 247.933693 
+L 385.083557 247.933693 
+L 385.083557 225.194693 
+L 328.919484 225.194693 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
-    <path d="M 328.919484 211.257887 
-L 385.083557 211.257887 
-L 385.083557 188.518886 
-L 328.919484 188.518886 
+    <path d="M 350.985221 211.257887 
+L 406.165783 211.257887 
+L 406.165783 188.518886 
+L 350.985221 188.518886 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_19">
-    <path d="M 350.985221 174.58208 
-L 406.165783 174.58208 
-L 406.165783 151.84308 
-L 350.985221 151.84308 
+    <path d="M 365.242881 174.58208 
+L 420.911317 174.58208 
+L 420.911317 151.84308 
+L 365.242881 151.84308 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="patch_20">
     <path d="M 551.48003 137.906273 
@@ -179,23 +179,23 @@ L 627.651429 137.906273
 L 627.651429 115.167273 
 L 551.48003 115.167273 
 z
-" clip-path="url(#p2b6ca67bf3)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: #e9e5e3; stroke: #313639; stroke-width: 0.5; stroke-linejoin: miter"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <path d="M 184.68 447.12 
 L 184.68 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_2">
       <defs>
-       <path id="m193d947efc" d="M 0 0 
+       <path id="m0277d304db" d="M 0 0 
 L 0 3.5 
 " style="stroke: #585c5e; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m193d947efc" x="184.68" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="184.68" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -248,11 +248,11 @@ z
      <g id="line2d_3">
       <path d="M 248.83358 447.12 
 L 248.83358 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m193d947efc" x="248.83358" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="248.83358" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -280,11 +280,11 @@ z
      <g id="line2d_5">
       <path d="M 312.98716 447.12 
 L 312.98716 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_6">
       <g>
-       <use xlink:href="#m193d947efc" x="312.98716" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="312.98716" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_3">
@@ -332,11 +332,11 @@ z
      <g id="line2d_7">
       <path d="M 377.140739 447.12 
 L 377.140739 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_8">
       <g>
-       <use xlink:href="#m193d947efc" x="377.140739" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="377.140739" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_4">
@@ -401,11 +401,11 @@ z
      <g id="line2d_9">
       <path d="M 441.294319 447.12 
 L 441.294319 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_10">
       <g>
-       <use xlink:href="#m193d947efc" x="441.294319" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="441.294319" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_5">
@@ -443,11 +443,11 @@ z
      <g id="line2d_11">
       <path d="M 505.447899 447.12 
 L 505.447899 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_12">
       <g>
-       <use xlink:href="#m193d947efc" x="505.447899" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="505.447899" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -498,11 +498,11 @@ z
      <g id="line2d_13">
       <path d="M 569.601479 447.12 
 L 569.601479 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_14">
       <g>
-       <use xlink:href="#m193d947efc" x="569.601479" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="569.601479" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
@@ -561,11 +561,11 @@ z
      <g id="line2d_15">
       <path d="M 633.755059 447.12 
 L 633.755059 99.36 
-" clip-path="url(#p2b6ca67bf3)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
+" clip-path="url(#p7fd5c2d587)" style="fill: none; stroke: #e9e5e3; stroke-width: 0.6; stroke-linecap: square"/>
      </g>
      <g id="line2d_16">
       <g>
-       <use xlink:href="#m193d947efc" x="633.755059" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
+       <use xlink:href="#m0277d304db" x="633.755059" y="447.12" style="fill: #585c5e; stroke: #585c5e; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_8">
@@ -590,8 +590,8 @@ z
      </g>
     </g>
     <g id="text_9">
-     <!-- bill saving from the knee-size battery, $k/yr  (nodal LMP, floored at −$150) -->
-     <g style="fill: #313639" transform="translate(253.372031 481.37) scale(0.1 -0.1)">
+     <!-- bill saving from a 6 MW / 18 MWh battery, $k/yr  (nodal LMP, floored at −$150) -->
+     <g style="fill: #313639" transform="translate(241.780625 481.37) scale(0.1 -0.1)">
       <defs>
        <path id="Avenir-Book-4c" d="M 3194 1498 
 Q 3194 1747 3114 1964 
@@ -964,30 +964,117 @@ L 461 0
 L 461 2330 
 z
 " transform="scale(0.015625)"/>
-       <path id="Avenir-Book-cc" d="M 2010 2611 
-L 1146 2611 
-L 1146 845 
-Q 1146 678 1178 572 
-Q 1210 467 1267 409 
-Q 1325 352 1405 329 
-Q 1485 307 1581 307 
-Q 1690 307 1805 339 
-Q 1920 371 2016 422 
-L 2035 32 
-Q 1798 -77 1466 -77 
-Q 1344 -77 1213 -45 
-Q 1082 -13 973 76 
-Q 864 166 793 320 
-Q 723 474 723 723 
-L 723 2611 
-L 90 2611 
-L 90 2995 
-L 723 2995 
-L 723 3840 
-L 1146 3840 
-L 1146 2995 
-L 2010 2995 
-L 2010 2611 
+       <path id="Avenir-Book-1f" d="M 2848 845 
+L 4378 4531 
+L 5082 4531 
+L 5082 0 
+L 4621 0 
+L 4621 3917 
+L 4608 3917 
+L 2970 0 
+L 2726 0 
+L 1088 3917 
+L 1075 3917 
+L 1075 0 
+L 614 0 
+L 614 4531 
+L 1318 4531 
+L 2848 845 
+z
+" transform="scale(0.015625)"/>
+       <path id="Avenir-Book-37" d="M 1600 653 
+L 1613 653 
+L 2752 4531 
+L 3302 4531 
+L 4442 653 
+L 4454 653 
+L 5530 4531 
+L 6042 4531 
+L 4704 0 
+L 4166 0 
+L 3027 3878 
+L 3014 3878 
+L 1875 0 
+L 1338 0 
+L 0 4531 
+L 512 4531 
+L 1600 653 
+z
+" transform="scale(0.015625)"/>
+       <path id="Avenir-Book-c9" d="M 403 -115 
+L 32 6 
+L 1971 4646 
+L 2336 4518 
+L 403 -115 
+z
+" transform="scale(0.015625)"/>
+       <path id="Avenir-Book-6e" d="M 2752 1274 
+Q 2752 1472 2681 1641 
+Q 2611 1811 2486 1936 
+Q 2362 2061 2179 2131 
+Q 1997 2202 1779 2202 
+Q 1555 2202 1376 2131 
+Q 1197 2061 1072 1936 
+Q 947 1811 876 1641 
+Q 806 1472 806 1274 
+Q 806 1075 876 905 
+Q 947 736 1072 611 
+Q 1197 486 1376 416 
+Q 1555 346 1779 346 
+Q 1997 346 2179 416 
+Q 2362 486 2486 611 
+Q 2611 736 2681 905 
+Q 2752 1075 2752 1274 
+z
+M 2586 3386 
+Q 2586 3558 2525 3705 
+Q 2464 3853 2355 3958 
+Q 2246 4064 2099 4125 
+Q 1952 4186 1779 4186 
+Q 1606 4186 1459 4125 
+Q 1312 4064 1203 3958 
+Q 1094 3853 1033 3705 
+Q 973 3558 973 3386 
+Q 973 3213 1033 3065 
+Q 1094 2918 1203 2812 
+Q 1312 2707 1459 2646 
+Q 1606 2586 1779 2586 
+Q 1952 2586 2099 2646 
+Q 2246 2707 2355 2812 
+Q 2464 2918 2525 3065 
+Q 2586 3213 2586 3386 
+z
+M 1190 2413 
+Q 1043 2464 918 2563 
+Q 794 2662 704 2796 
+Q 614 2931 563 3091 
+Q 512 3251 512 3424 
+Q 512 3693 614 3913 
+Q 717 4134 889 4288 
+Q 1062 4442 1292 4525 
+Q 1523 4608 1779 4608 
+Q 2035 4608 2265 4525 
+Q 2496 4442 2669 4288 
+Q 2842 4134 2944 3913 
+Q 3046 3693 3046 3424 
+Q 3046 3251 2995 3091 
+Q 2944 2931 2854 2796 
+Q 2765 2662 2640 2563 
+Q 2515 2464 2368 2413 
+L 2368 2400 
+Q 2752 2298 2982 1978 
+Q 3213 1658 3213 1210 
+Q 3213 915 3094 678 
+Q 2976 442 2781 272 
+Q 2586 102 2326 12 
+Q 2067 -77 1779 -77 
+Q 1491 -77 1232 12 
+Q 973 102 777 272 
+Q 582 442 464 678 
+Q 346 915 346 1210 
+Q 346 1658 576 1978 
+Q 806 2298 1190 2400 
+L 1190 2413 
 z
 " transform="scale(0.015625)"/>
        <path id="Avenir-Book-85" d="M 461 4838 
@@ -1012,6 +1099,32 @@ Q 883 1946 883 1536
 L 883 0 
 L 461 0 
 L 461 4838 
+z
+" transform="scale(0.015625)"/>
+       <path id="Avenir-Book-cc" d="M 2010 2611 
+L 1146 2611 
+L 1146 845 
+Q 1146 678 1178 572 
+Q 1210 467 1267 409 
+Q 1325 352 1405 329 
+Q 1485 307 1581 307 
+Q 1690 307 1805 339 
+Q 1920 371 2016 422 
+L 2035 32 
+Q 1798 -77 1466 -77 
+Q 1344 -77 1213 -45 
+Q 1082 -13 973 76 
+Q 864 166 793 320 
+Q 723 474 723 723 
+L 723 2611 
+L 90 2611 
+L 90 2995 
+L 723 2995 
+L 723 3840 
+L 1146 3840 
+L 1146 2995 
+L 2010 2995 
+L 2010 2611 
 z
 " transform="scale(0.015625)"/>
        <path id="Avenir-Book-69" d="M 2790 1728 
@@ -1047,40 +1160,6 @@ Q 3059 2426 3155 2154
 Q 3251 1882 3251 1574 
 L 3251 1382 
 L 755 1382 
-z
-" transform="scale(0.015625)"/>
-       <path id="Avenir-Book-8e" d="M 883 1645 
-L 2298 2995 
-L 2931 2995 
-L 1440 1626 
-L 3091 0 
-L 2438 0 
-L 883 1574 
-L 883 0 
-L 461 0 
-L 461 4838 
-L 883 4838 
-L 883 1645 
-z
-" transform="scale(0.015625)"/>
-       <path id="Avenir-Book-87" d="M 1888 1325 
-L 243 1325 
-L 243 1747 
-L 1888 1747 
-L 1888 1325 
-z
-" transform="scale(0.015625)"/>
-       <path id="Avenir-Book-e2" d="M 2515 2688 
-L 762 384 
-L 2579 384 
-L 2579 0 
-L 147 0 
-L 147 307 
-L 1901 2611 
-L 237 2611 
-L 237 2995 
-L 2515 2995 
-L 2515 2688 
 z
 " transform="scale(0.015625)"/>
        <path id="Avenir-Book-de" d="M 1574 518 
@@ -1169,11 +1248,18 @@ Q 1466 2650 1626 2592
 L 1626 4205 
 z
 " transform="scale(0.015625)"/>
-       <path id="Avenir-Book-c9" d="M 403 -115 
-L 32 6 
-L 1971 4646 
-L 2336 4518 
-L 403 -115 
+       <path id="Avenir-Book-8e" d="M 883 1645 
+L 2298 2995 
+L 2931 2995 
+L 1440 1626 
+L 3091 0 
+L 2438 0 
+L 883 1574 
+L 883 0 
+L 461 0 
+L 461 4838 
+L 883 4838 
+L 883 1645 
 z
 " transform="scale(0.015625)"/>
        <path id="Avenir-Book-ad" d="M 1613 4493 
@@ -1246,24 +1332,6 @@ L 1075 4531
 L 1075 422 
 z
 " transform="scale(0.015625)"/>
-       <path id="Avenir-Book-1f" d="M 2848 845 
-L 4378 4531 
-L 5082 4531 
-L 5082 0 
-L 4621 0 
-L 4621 3917 
-L 4608 3917 
-L 2970 0 
-L 2726 0 
-L 1088 3917 
-L 1075 3917 
-L 1075 0 
-L 614 0 
-L 614 4531 
-L 1318 4531 
-L 2848 845 
-z
-" transform="scale(0.015625)"/>
        <path id="Avenir-Book-2a" d="M 1075 2528 
 L 1818 2528 
 Q 2125 2528 2339 2592 
@@ -1331,65 +1399,67 @@ z
       <use xlink:href="#Avenir-Book-9c" transform="translate(533.078125 0)"/>
       <use xlink:href="#Avenir-Book-93" transform="translate(592.375 0)"/>
       <use xlink:href="#Avenir-Book-3" transform="translate(677.578125 0)"/>
-      <use xlink:href="#Avenir-Book-cc" transform="translate(705.375 0)"/>
-      <use xlink:href="#Avenir-Book-85" transform="translate(738.578125 0)"/>
-      <use xlink:href="#Avenir-Book-69" transform="translate(794.171875 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(849.765625 0)"/>
-      <use xlink:href="#Avenir-Book-8e" transform="translate(877.5625 0)"/>
-      <use xlink:href="#Avenir-Book-98" transform="translate(925.765625 0)"/>
-      <use xlink:href="#Avenir-Book-69" transform="translate(981.359375 0)"/>
-      <use xlink:href="#Avenir-Book-69" transform="translate(1036.953125 0)"/>
-      <use xlink:href="#Avenir-Book-87" transform="translate(1092.546875 0)"/>
-      <use xlink:href="#Avenir-Book-c3" transform="translate(1125.84375 0)"/>
-      <use xlink:href="#Avenir-Book-88" transform="translate(1168.4375 0)"/>
-      <use xlink:href="#Avenir-Book-e2" transform="translate(1192.4375 0)"/>
-      <use xlink:href="#Avenir-Book-69" transform="translate(1235.03125 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(1290.625 0)"/>
-      <use xlink:href="#Avenir-Book-4c" transform="translate(1318.421875 0)"/>
-      <use xlink:href="#Avenir-Book-3e" transform="translate(1379.515625 0)"/>
-      <use xlink:href="#Avenir-Book-cc" transform="translate(1431.421875 0)"/>
-      <use xlink:href="#Avenir-Book-cc" transform="translate(1464.625 0)"/>
-      <use xlink:href="#Avenir-Book-69" transform="translate(1497.828125 0)"/>
-      <use xlink:href="#Avenir-Book-c0" transform="translate(1553.421875 0)"/>
-      <use xlink:href="#Avenir-Book-de" transform="translate(1586.625 0)"/>
-      <use xlink:href="#Avenir-Book-5d" transform="translate(1625.625 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(1653.421875 0)"/>
-      <use xlink:href="#Avenir-Book-66" transform="translate(1681.21875 0)"/>
-      <use xlink:href="#Avenir-Book-8e" transform="translate(1736.8125 0)"/>
-      <use xlink:href="#Avenir-Book-c9" transform="translate(1785.015625 0)"/>
-      <use xlink:href="#Avenir-Book-de" transform="translate(1822.015625 0)"/>
-      <use xlink:href="#Avenir-Book-c0" transform="translate(1870.21875 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(1903.421875 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(1931.21875 0)"/>
-      <use xlink:href="#Avenir-Book-ad" transform="translate(1959.015625 0)"/>
-      <use xlink:href="#Avenir-Book-98" transform="translate(1985.015625 0)"/>
-      <use xlink:href="#Avenir-Book-9c" transform="translate(2040.609375 0)"/>
-      <use xlink:href="#Avenir-Book-60" transform="translate(2099.90625 0)"/>
-      <use xlink:href="#Avenir-Book-3e" transform="translate(2161 0)"/>
-      <use xlink:href="#Avenir-Book-8f" transform="translate(2212.90625 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(2236.90625 0)"/>
-      <use xlink:href="#Avenir-Book-1d" transform="translate(2264.703125 0)"/>
-      <use xlink:href="#Avenir-Book-1f" transform="translate(2314.703125 0)"/>
-      <use xlink:href="#Avenir-Book-2a" transform="translate(2403.703125 0)"/>
-      <use xlink:href="#Avenir-Book-5d" transform="translate(2445.8125 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(2473.609375 0)"/>
-      <use xlink:href="#Avenir-Book-76" transform="translate(2501.40625 0)"/>
-      <use xlink:href="#Avenir-Book-8f" transform="translate(2531 0)"/>
-      <use xlink:href="#Avenir-Book-9c" transform="translate(2555 0)"/>
-      <use xlink:href="#Avenir-Book-9c" transform="translate(2614.296875 0)"/>
-      <use xlink:href="#Avenir-Book-c0" transform="translate(2673.59375 0)"/>
-      <use xlink:href="#Avenir-Book-69" transform="translate(2705 0)"/>
-      <use xlink:href="#Avenir-Book-60" transform="translate(2760.59375 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(2821.6875 0)"/>
-      <use xlink:href="#Avenir-Book-3e" transform="translate(2849.484375 0)"/>
-      <use xlink:href="#Avenir-Book-cc" transform="translate(2901.390625 0)"/>
-      <use xlink:href="#Avenir-Book-3" transform="translate(2934.59375 0)"/>
-      <use xlink:href="#Avenir-Book-95" transform="translate(2962.390625 0)"/>
-      <use xlink:href="#Avenir-Book-66" transform="translate(3028.984375 0)"/>
-      <use xlink:href="#Avenir-Book-a3" transform="translate(3084.578125 0)"/>
-      <use xlink:href="#Avenir-Book-78" transform="translate(3140.171875 0)"/>
-      <use xlink:href="#Avenir-Book-e4" transform="translate(3195.765625 0)"/>
-      <use xlink:href="#Avenir-Book-ae" transform="translate(3251.359375 0)"/>
+      <use xlink:href="#Avenir-Book-3e" transform="translate(705.375 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(757.28125 0)"/>
+      <use xlink:href="#Avenir-Book-c8" transform="translate(785.078125 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(840.671875 0)"/>
+      <use xlink:href="#Avenir-Book-1f" transform="translate(868.46875 0)"/>
+      <use xlink:href="#Avenir-Book-37" transform="translate(957.46875 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(1051.875 0)"/>
+      <use xlink:href="#Avenir-Book-c9" transform="translate(1079.671875 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(1116.671875 0)"/>
+      <use xlink:href="#Avenir-Book-a3" transform="translate(1144.46875 0)"/>
+      <use xlink:href="#Avenir-Book-6e" transform="translate(1200.0625 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(1255.65625 0)"/>
+      <use xlink:href="#Avenir-Book-1f" transform="translate(1283.453125 0)"/>
+      <use xlink:href="#Avenir-Book-37" transform="translate(1372.453125 0)"/>
+      <use xlink:href="#Avenir-Book-85" transform="translate(1466.859375 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(1522.453125 0)"/>
+      <use xlink:href="#Avenir-Book-4c" transform="translate(1550.25 0)"/>
+      <use xlink:href="#Avenir-Book-3e" transform="translate(1611.34375 0)"/>
+      <use xlink:href="#Avenir-Book-cc" transform="translate(1663.25 0)"/>
+      <use xlink:href="#Avenir-Book-cc" transform="translate(1696.453125 0)"/>
+      <use xlink:href="#Avenir-Book-69" transform="translate(1729.65625 0)"/>
+      <use xlink:href="#Avenir-Book-c0" transform="translate(1785.25 0)"/>
+      <use xlink:href="#Avenir-Book-de" transform="translate(1818.453125 0)"/>
+      <use xlink:href="#Avenir-Book-5d" transform="translate(1857.453125 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(1885.25 0)"/>
+      <use xlink:href="#Avenir-Book-66" transform="translate(1913.046875 0)"/>
+      <use xlink:href="#Avenir-Book-8e" transform="translate(1968.640625 0)"/>
+      <use xlink:href="#Avenir-Book-c9" transform="translate(2016.84375 0)"/>
+      <use xlink:href="#Avenir-Book-de" transform="translate(2053.84375 0)"/>
+      <use xlink:href="#Avenir-Book-c0" transform="translate(2102.046875 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(2135.25 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(2163.046875 0)"/>
+      <use xlink:href="#Avenir-Book-ad" transform="translate(2190.84375 0)"/>
+      <use xlink:href="#Avenir-Book-98" transform="translate(2216.84375 0)"/>
+      <use xlink:href="#Avenir-Book-9c" transform="translate(2272.4375 0)"/>
+      <use xlink:href="#Avenir-Book-60" transform="translate(2331.734375 0)"/>
+      <use xlink:href="#Avenir-Book-3e" transform="translate(2392.828125 0)"/>
+      <use xlink:href="#Avenir-Book-8f" transform="translate(2444.734375 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(2468.734375 0)"/>
+      <use xlink:href="#Avenir-Book-1d" transform="translate(2496.53125 0)"/>
+      <use xlink:href="#Avenir-Book-1f" transform="translate(2546.53125 0)"/>
+      <use xlink:href="#Avenir-Book-2a" transform="translate(2635.53125 0)"/>
+      <use xlink:href="#Avenir-Book-5d" transform="translate(2677.640625 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(2705.4375 0)"/>
+      <use xlink:href="#Avenir-Book-76" transform="translate(2733.234375 0)"/>
+      <use xlink:href="#Avenir-Book-8f" transform="translate(2762.828125 0)"/>
+      <use xlink:href="#Avenir-Book-9c" transform="translate(2786.828125 0)"/>
+      <use xlink:href="#Avenir-Book-9c" transform="translate(2846.125 0)"/>
+      <use xlink:href="#Avenir-Book-c0" transform="translate(2905.421875 0)"/>
+      <use xlink:href="#Avenir-Book-69" transform="translate(2936.828125 0)"/>
+      <use xlink:href="#Avenir-Book-60" transform="translate(2992.421875 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(3053.515625 0)"/>
+      <use xlink:href="#Avenir-Book-3e" transform="translate(3081.3125 0)"/>
+      <use xlink:href="#Avenir-Book-cc" transform="translate(3133.21875 0)"/>
+      <use xlink:href="#Avenir-Book-3" transform="translate(3166.421875 0)"/>
+      <use xlink:href="#Avenir-Book-95" transform="translate(3194.21875 0)"/>
+      <use xlink:href="#Avenir-Book-66" transform="translate(3260.8125 0)"/>
+      <use xlink:href="#Avenir-Book-a3" transform="translate(3316.40625 0)"/>
+      <use xlink:href="#Avenir-Book-78" transform="translate(3372 0)"/>
+      <use xlink:href="#Avenir-Book-e4" transform="translate(3427.59375 0)"/>
+      <use xlink:href="#Avenir-Book-ae" transform="translate(3483.1875 0)"/>
      </g>
     </g>
    </g>
@@ -1400,25 +1470,6 @@ z
       <!-- Westside Kern  (outage pocket) -->
       <g style="fill: #585c5e" transform="translate(40.98625 424.943227) scale(0.1 -0.1)">
        <defs>
-        <path id="Avenir-Book-37" d="M 1600 653 
-L 1613 653 
-L 2752 4531 
-L 3302 4531 
-L 4442 653 
-L 4454 653 
-L 5530 4531 
-L 6042 4531 
-L 4704 0 
-L 4166 0 
-L 3027 3878 
-L 3014 3878 
-L 1875 0 
-L 1338 0 
-L 0 4531 
-L 512 4531 
-L 1600 653 
-z
-" transform="scale(0.015625)"/>
         <path id="Avenir-Book-1c" d="M 1075 2566 
 L 1082 2566 
 L 1139 2566 
@@ -2006,8 +2057,126 @@ z
     <g id="ytick_6">
      <g id="line2d_22"/>
      <g id="text_15">
+      <!-- Tejon -->
+      <g style="fill: #585c5e" transform="translate(157.100313 241.564193) scale(0.1 -0.1)">
+       <defs>
+        <path id="Avenir-Book-2f" d="M 2067 0 
+L 1606 0 
+L 1606 4109 
+L 90 4109 
+L 90 4531 
+L 3584 4531 
+L 3584 4109 
+L 2067 4109 
+L 2067 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Avenir-Book-8d" d="M 1075 4147 
+Q 1075 4013 979 3926 
+Q 883 3840 768 3840 
+Q 653 3840 557 3926 
+Q 461 4013 461 4147 
+Q 461 4282 557 4368 
+Q 653 4454 768 4454 
+Q 883 4454 979 4368 
+Q 1075 4282 1075 4147 
+z
+M -141 -1107 
+L -122 -1114 
+Q -70 -1126 -9 -1139 
+Q 51 -1152 102 -1152 
+Q 256 -1152 349 -1094 
+Q 442 -1037 486 -944 
+Q 531 -851 544 -742 
+Q 557 -634 557 -525 
+L 557 2995 
+L 979 2995 
+L 979 -595 
+Q 979 -659 972 -816 
+Q 966 -973 892 -1133 
+Q 819 -1293 643 -1414 
+Q 467 -1536 134 -1536 
+Q -45 -1536 -198 -1472 
+L -141 -1107 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Avenir-Book-2f"/>
+       <use xlink:href="#Avenir-Book-69" transform="translate(46.3125 0)"/>
+       <use xlink:href="#Avenir-Book-8d" transform="translate(101.90625 0)"/>
+       <use xlink:href="#Avenir-Book-9c" transform="translate(125.90625 0)"/>
+       <use xlink:href="#Avenir-Book-98" transform="translate(185.203125 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_23"/>
+     <g id="text_16">
+      <!-- San Bernard -->
+      <g style="fill: #585c5e" transform="translate(126.731562 204.888386) scale(0.1 -0.1)">
+       <defs>
+        <path id="Avenir-Book-2d" d="M 2758 3782 
+Q 2458 4224 1882 4224 
+Q 1702 4224 1529 4176 
+Q 1357 4128 1219 4029 
+Q 1082 3930 998 3773 
+Q 915 3616 915 3405 
+Q 915 3098 1088 2928 
+Q 1261 2758 1517 2649 
+Q 1773 2541 2077 2454 
+Q 2381 2368 2637 2224 
+Q 2893 2080 3065 1843 
+Q 3238 1606 3238 1197 
+Q 3238 890 3107 643 
+Q 2976 397 2761 230 
+Q 2547 64 2281 -25 
+Q 2016 -115 1747 -115 
+Q 1331 -115 956 41 
+Q 582 198 320 557 
+L 736 858 
+Q 883 608 1145 457 
+Q 1408 307 1766 307 
+Q 1939 307 2112 361 
+Q 2285 416 2422 521 
+Q 2560 627 2649 780 
+Q 2739 934 2739 1133 
+Q 2739 1370 2640 1526 
+Q 2541 1683 2377 1788 
+Q 2214 1894 2006 1964 
+Q 1798 2035 1577 2105 
+Q 1357 2176 1149 2265 
+Q 941 2355 777 2492 
+Q 614 2630 515 2838 
+Q 416 3046 416 3360 
+Q 416 3686 541 3929 
+Q 666 4173 874 4333 
+Q 1082 4493 1344 4569 
+Q 1606 4646 1882 4646 
+Q 2266 4646 2579 4524 
+Q 2893 4403 3162 4096 
+L 2758 3782 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Avenir-Book-2d"/>
+       <use xlink:href="#Avenir-Book-3e" transform="translate(55.59375 0)"/>
+       <use xlink:href="#Avenir-Book-98" transform="translate(107.5 0)"/>
+       <use xlink:href="#Avenir-Book-3" transform="translate(163.09375 0)"/>
+       <use xlink:href="#Avenir-Book-9" transform="translate(190.890625 0)"/>
+       <use xlink:href="#Avenir-Book-69" transform="translate(253.890625 0)"/>
+       <use xlink:href="#Avenir-Book-c0" transform="translate(309.484375 0)"/>
+       <use xlink:href="#Avenir-Book-98" transform="translate(344.484375 0)"/>
+       <use xlink:href="#Avenir-Book-3e" transform="translate(400.078125 0)"/>
+       <use xlink:href="#Avenir-Book-c0" transform="translate(451.984375 0)"/>
+       <use xlink:href="#Avenir-Book-60" transform="translate(483.390625 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_24"/>
+     <g id="text_17">
       <!-- Adobe Solar -->
-      <g style="fill: #313639" transform="translate(122.489375 241.564193) scale(0.1 -0.1)">
+      <g style="fill: #313639" transform="translate(122.489375 168.21258) scale(0.1 -0.1)">
        <defs>
         <path id="Avenir-Black-23" d="M 1952 4531 
 L 2778 4531 
@@ -2165,124 +2334,6 @@ z
       </g>
      </g>
     </g>
-    <g id="ytick_7">
-     <g id="line2d_23"/>
-     <g id="text_16">
-      <!-- Tejon -->
-      <g style="fill: #585c5e" transform="translate(157.100313 204.888386) scale(0.1 -0.1)">
-       <defs>
-        <path id="Avenir-Book-2f" d="M 2067 0 
-L 1606 0 
-L 1606 4109 
-L 90 4109 
-L 90 4531 
-L 3584 4531 
-L 3584 4109 
-L 2067 4109 
-L 2067 0 
-z
-" transform="scale(0.015625)"/>
-        <path id="Avenir-Book-8d" d="M 1075 4147 
-Q 1075 4013 979 3926 
-Q 883 3840 768 3840 
-Q 653 3840 557 3926 
-Q 461 4013 461 4147 
-Q 461 4282 557 4368 
-Q 653 4454 768 4454 
-Q 883 4454 979 4368 
-Q 1075 4282 1075 4147 
-z
-M -141 -1107 
-L -122 -1114 
-Q -70 -1126 -9 -1139 
-Q 51 -1152 102 -1152 
-Q 256 -1152 349 -1094 
-Q 442 -1037 486 -944 
-Q 531 -851 544 -742 
-Q 557 -634 557 -525 
-L 557 2995 
-L 979 2995 
-L 979 -595 
-Q 979 -659 972 -816 
-Q 966 -973 892 -1133 
-Q 819 -1293 643 -1414 
-Q 467 -1536 134 -1536 
-Q -45 -1536 -198 -1472 
-L -141 -1107 
-z
-" transform="scale(0.015625)"/>
-       </defs>
-       <use xlink:href="#Avenir-Book-2f"/>
-       <use xlink:href="#Avenir-Book-69" transform="translate(46.3125 0)"/>
-       <use xlink:href="#Avenir-Book-8d" transform="translate(101.90625 0)"/>
-       <use xlink:href="#Avenir-Book-9c" transform="translate(125.90625 0)"/>
-       <use xlink:href="#Avenir-Book-98" transform="translate(185.203125 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_24"/>
-     <g id="text_17">
-      <!-- San Bernard -->
-      <g style="fill: #585c5e" transform="translate(126.731562 168.21258) scale(0.1 -0.1)">
-       <defs>
-        <path id="Avenir-Book-2d" d="M 2758 3782 
-Q 2458 4224 1882 4224 
-Q 1702 4224 1529 4176 
-Q 1357 4128 1219 4029 
-Q 1082 3930 998 3773 
-Q 915 3616 915 3405 
-Q 915 3098 1088 2928 
-Q 1261 2758 1517 2649 
-Q 1773 2541 2077 2454 
-Q 2381 2368 2637 2224 
-Q 2893 2080 3065 1843 
-Q 3238 1606 3238 1197 
-Q 3238 890 3107 643 
-Q 2976 397 2761 230 
-Q 2547 64 2281 -25 
-Q 2016 -115 1747 -115 
-Q 1331 -115 956 41 
-Q 582 198 320 557 
-L 736 858 
-Q 883 608 1145 457 
-Q 1408 307 1766 307 
-Q 1939 307 2112 361 
-Q 2285 416 2422 521 
-Q 2560 627 2649 780 
-Q 2739 934 2739 1133 
-Q 2739 1370 2640 1526 
-Q 2541 1683 2377 1788 
-Q 2214 1894 2006 1964 
-Q 1798 2035 1577 2105 
-Q 1357 2176 1149 2265 
-Q 941 2355 777 2492 
-Q 614 2630 515 2838 
-Q 416 3046 416 3360 
-Q 416 3686 541 3929 
-Q 666 4173 874 4333 
-Q 1082 4493 1344 4569 
-Q 1606 4646 1882 4646 
-Q 2266 4646 2579 4524 
-Q 2893 4403 3162 4096 
-L 2758 3782 
-z
-" transform="scale(0.015625)"/>
-       </defs>
-       <use xlink:href="#Avenir-Book-2d"/>
-       <use xlink:href="#Avenir-Book-3e" transform="translate(55.59375 0)"/>
-       <use xlink:href="#Avenir-Book-98" transform="translate(107.5 0)"/>
-       <use xlink:href="#Avenir-Book-3" transform="translate(163.09375 0)"/>
-       <use xlink:href="#Avenir-Book-9" transform="translate(190.890625 0)"/>
-       <use xlink:href="#Avenir-Book-69" transform="translate(253.890625 0)"/>
-       <use xlink:href="#Avenir-Book-c0" transform="translate(309.484375 0)"/>
-       <use xlink:href="#Avenir-Book-98" transform="translate(344.484375 0)"/>
-       <use xlink:href="#Avenir-Book-3e" transform="translate(400.078125 0)"/>
-       <use xlink:href="#Avenir-Book-c0" transform="translate(451.984375 0)"/>
-       <use xlink:href="#Avenir-Book-60" transform="translate(483.390625 0)"/>
-      </g>
-     </g>
-    </g>
     <g id="ytick_9">
      <g id="line2d_25"/>
      <g id="text_18">
@@ -2349,77 +2400,6 @@ L 649.8 447.12
    <g id="text_22">
     <!-- $287k -->
     <g style="fill: #313639" transform="translate(374.080421 312.953307) scale(0.09 -0.09)">
-     <defs>
-      <path id="Avenir-Book-6e" d="M 2752 1274 
-Q 2752 1472 2681 1641 
-Q 2611 1811 2486 1936 
-Q 2362 2061 2179 2131 
-Q 1997 2202 1779 2202 
-Q 1555 2202 1376 2131 
-Q 1197 2061 1072 1936 
-Q 947 1811 876 1641 
-Q 806 1472 806 1274 
-Q 806 1075 876 905 
-Q 947 736 1072 611 
-Q 1197 486 1376 416 
-Q 1555 346 1779 346 
-Q 1997 346 2179 416 
-Q 2362 486 2486 611 
-Q 2611 736 2681 905 
-Q 2752 1075 2752 1274 
-z
-M 2586 3386 
-Q 2586 3558 2525 3705 
-Q 2464 3853 2355 3958 
-Q 2246 4064 2099 4125 
-Q 1952 4186 1779 4186 
-Q 1606 4186 1459 4125 
-Q 1312 4064 1203 3958 
-Q 1094 3853 1033 3705 
-Q 973 3558 973 3386 
-Q 973 3213 1033 3065 
-Q 1094 2918 1203 2812 
-Q 1312 2707 1459 2646 
-Q 1606 2586 1779 2586 
-Q 1952 2586 2099 2646 
-Q 2246 2707 2355 2812 
-Q 2464 2918 2525 3065 
-Q 2586 3213 2586 3386 
-z
-M 1190 2413 
-Q 1043 2464 918 2563 
-Q 794 2662 704 2796 
-Q 614 2931 563 3091 
-Q 512 3251 512 3424 
-Q 512 3693 614 3913 
-Q 717 4134 889 4288 
-Q 1062 4442 1292 4525 
-Q 1523 4608 1779 4608 
-Q 2035 4608 2265 4525 
-Q 2496 4442 2669 4288 
-Q 2842 4134 2944 3913 
-Q 3046 3693 3046 3424 
-Q 3046 3251 2995 3091 
-Q 2944 2931 2854 2796 
-Q 2765 2662 2640 2563 
-Q 2515 2464 2368 2413 
-L 2368 2400 
-Q 2752 2298 2982 1978 
-Q 3213 1658 3213 1210 
-Q 3213 915 3094 678 
-Q 2976 442 2781 272 
-Q 2586 102 2326 12 
-Q 2067 -77 1779 -77 
-Q 1491 -77 1232 12 
-Q 973 102 777 272 
-Q 582 442 464 678 
-Q 346 915 346 1210 
-Q 346 1658 576 1978 
-Q 806 2298 1190 2400 
-L 1190 2413 
-z
-" transform="scale(0.015625)"/>
-     </defs>
      <use xlink:href="#Avenir-Book-66"/>
      <use xlink:href="#Avenir-Book-d3" transform="translate(55.59375 0)"/>
      <use xlink:href="#Avenir-Book-6e" transform="translate(111.1875 0)"/>
@@ -2481,18 +2461,8 @@ z
     </g>
    </g>
    <g id="text_24">
-    <!-- $310k -->
-    <g style="fill: #313639" transform="translate(388.74748 239.601693) scale(0.09 -0.09)">
-     <use xlink:href="#Avenir-Book-66"/>
-     <use xlink:href="#Avenir-Book-ce" transform="translate(55.59375 0)"/>
-     <use xlink:href="#Avenir-Book-a3" transform="translate(111.1875 0)"/>
-     <use xlink:href="#Avenir-Book-e4" transform="translate(166.78125 0)"/>
-     <use xlink:href="#Avenir-Book-8e" transform="translate(222.375 0)"/>
-    </g>
-   </g>
-   <g id="text_25">
     <!-- $312k -->
-    <g style="fill: #313639" transform="translate(390.215844 202.925886) scale(0.09 -0.09)">
+    <g style="fill: #313639" transform="translate(390.215844 239.601693) scale(0.09 -0.09)">
      <use xlink:href="#Avenir-Book-66"/>
      <use xlink:href="#Avenir-Book-ce" transform="translate(55.59375 0)"/>
      <use xlink:href="#Avenir-Book-a3" transform="translate(111.1875 0)"/>
@@ -2500,13 +2470,23 @@ z
      <use xlink:href="#Avenir-Book-8e" transform="translate(222.375 0)"/>
     </g>
    </g>
-   <g id="text_26">
+   <g id="text_25">
     <!-- $345k -->
-    <g style="fill: #313639" transform="translate(411.298069 166.25008) scale(0.09 -0.09)">
+    <g style="fill: #313639" transform="translate(411.298069 202.925886) scale(0.09 -0.09)">
      <use xlink:href="#Avenir-Book-66"/>
      <use xlink:href="#Avenir-Book-ce" transform="translate(55.59375 0)"/>
      <use xlink:href="#Avenir-Book-7b" transform="translate(111.1875 0)"/>
      <use xlink:href="#Avenir-Book-78" transform="translate(166.78125 0)"/>
+     <use xlink:href="#Avenir-Book-8e" transform="translate(222.375 0)"/>
+    </g>
+   </g>
+   <g id="text_26">
+    <!-- $368k -->
+    <g style="fill: #313639" transform="translate(426.043603 166.25008) scale(0.09 -0.09)">
+     <use xlink:href="#Avenir-Book-66"/>
+     <use xlink:href="#Avenir-Book-ce" transform="translate(55.59375 0)"/>
+     <use xlink:href="#Avenir-Book-c8" transform="translate(111.1875 0)"/>
+     <use xlink:href="#Avenir-Book-6e" transform="translate(166.78125 0)"/>
      <use xlink:href="#Avenir-Book-8e" transform="translate(222.375 0)"/>
     </g>
    </g>
@@ -3348,6 +3328,13 @@ z
    <!-- Bill-minimising dispatch, all of 2025, perfect foresight. Wholesale value at nodal prices, not a utility tariff, -->
    <g style="fill: #585c5e" transform="translate(13.68 53.31925) scale(0.095 -0.095)">
     <defs>
+     <path id="Avenir-Book-87" d="M 1888 1325 
+L 243 1325 
+L 243 1747 
+L 1888 1747 
+L 1888 1325 
+z
+" transform="scale(0.015625)"/>
      <path id="Avenir-Book-b0" d="M 1235 307 
 Q 1235 173 1139 67 
 Q 1043 -38 890 -38 
@@ -3760,7 +3747,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p2b6ca67bf3">
+  <clipPath id="p7fd5c2d587">
    <rect x="184.68" y="99.36" width="465.12" height="347.76"/>
   </clipPath>
  </defs>

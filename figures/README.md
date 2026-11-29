@@ -20,7 +20,8 @@ are highlighted. Change the gates, re-run `site_selection.ipynb`, re-run the scr
 | `relief_study_pockets` | Shift-factor relief on the Gates, Panoche, Midway and Metcalf corridors: the hub helps only inside its own pocket |
 | `storage_absorbed` | Curtailment absorbed vs battery size; the 6 MW / 18 MWh knee |
 | `connection_tradeoff` | Curtailment absorbed as the grid connection is capped from 9.9 to 6 MW |
-| `battery_value` | Bill saving from the knee battery, split into congestion and energy |
+| `battery_value` | Bill saving from a 6 MW / 18 MWh battery, split into congestion and energy |
+| `headline_table` | Every passing site and Metcalf on every test: relief, trucks needed, curtailment absorbed, battery value before cost, relief value on CAISO-binding lines, N-1. Data: `data/processed/poster_headline_table.csv` |
 
 ## Full record
 
