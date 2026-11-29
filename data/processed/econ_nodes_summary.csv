@@ -1,11 +1,11 @@
 node,rank,pocket,bus_name,mapping,econ_score,relief/MW,worst line/MW,redispatch ratio,hosting MW @85%,status-quo relief/MW,avoided MWh/day (no batt),share in neg (no batt),avoided MWh/day (5/20 batt),share in neg (5/20 batt),verdict
-AVENAL_6_GN001,1,Avenal / Kettleman,GATES 230,VERIFY (GATES),34.7,0.148,0.066,1.0,923.224,0.005,29.19,0.477,39.728,0.649,relieves
-DAIRYLND_1_N001,2,Dairyland / Adera,WILSON 230,VERIFY (WILSON),30.5,0.25,0.243,1.0,518.955,-0.0,32.729,0.534,39.914,0.652,relieves
-NEWHALL_1_N002,3,Newhall / Gillran / PMTFMPP,PANOCHE 230,VERIFY (PANOCHE),29.6,0.167,0.08,1.0,514.39,-0.0,33.862,0.553,40.872,0.667,relieves
-LTBERA03_7_N001,4,Little Bear / Mendota,PANOCHE 230,VERIFY (PANOCHE),29.0,0.167,0.08,1.0,514.39,-0.0,35.454,0.579,42.66,0.696,relieves
-PANOCHE_2_N055,5,"Westlands (Panoche, Cantua, Giffen, Dos Amigos)",PANOCHE 230,VERIFY (PANOCHE),14.1,0.167,0.08,1.0,514.39,-0.0,25.208,0.412,34.118,0.557,relieves
-Q526C2_7_N006,6,"Corcoran / Kings (Angiola, Boswell, Caruthers)",GATES 230,VERIFY (GATES),9.0,0.148,0.066,1.0,923.224,0.005,29.29,0.478,38.782,0.633,relieves
-TEJON_6_N001,7,Tejon / Grapevine / Lebec,MIDWAY 230,VERIFY (MIDWAY),8.5,0.158,0.135,1.0,985.927,0.01,21.923,0.358,28.772,0.47,relieves
-SUNHRVST_7_N001,8,Firebaugh / Sun Harvest,PANOCHE 230,VERIFY (PANOCHE),13.2,0.167,0.08,1.0,514.39,-0.0,23.627,0.386,31.983,0.522,relieves
-SNBRNRD_6_N001,9,San Bernardino,MIDWAY 230,VERIFY (MIDWAY),12.6,0.158,0.135,1.0,985.927,0.01,22.273,0.364,29.087,0.475,relieves
-S621AC_7_N001,10,S621AC (queue solar),MIDWAY 230,VERIFY (MIDWAY),20.6,0.158,0.135,1.0,985.927,0.01,22.537,0.368,29.378,0.48,relieves
+AVENAL_6_GN001,1,Avenal,GATES 230,"weak (own pocket: best PANOCHE 0.47, GATES 0.36)",34.7,0.148,0.066,1.0,923.224,0.005,29.19,0.477,39.728,0.649,relieves
+DAIRYLND_1_N001,2,Dairyland / Adera,WILSON 230,"untested (WILSON anchor has no 2025 prices; moves with Newhall r=0.98, PANOCHE 0.44)",30.5,0.25,0.243,1.0,518.955,-0.0,32.729,0.534,39.914,0.652,relieves
+NEWHALL_1_N002,3,Newhall (PG&E),WILSON 230,"weak (moves with Dairyland r=0.98, PANOCHE only 0.54; remapped to Dairyland's bus)",29.6,0.25,0.243,1.0,518.955,-0.0,33.862,0.553,40.872,0.667,relieves
+LTBERA03_7_N001,4,Little Bear / Mendota,PANOCHE 230,"weak (PANOCHE r=0.69, but closer to Newhall/Dairyland (0.90/0.81))",29.0,0.167,0.08,1.0,514.39,-0.0,35.454,0.579,42.66,0.696,relieves
+PANOCHE_2_N055,5,Westlands,PANOCHE 230,verified (PANOCHE r=0.98),14.1,0.167,0.08,1.0,514.39,-0.0,25.208,0.412,34.118,0.557,relieves
+Q526C2_7_N006,6,Huron / Schindler,PANOCHE 230,verified (PANOCHE r=0.95 vs GATES 0.47; remapped from GATES),9.0,0.167,0.08,1.0,514.39,-0.0,29.29,0.478,38.782,0.633,relieves
+TEJON_6_N001,7,Tejon / Grapevine,MIDWAY 230,weak (Kern-south nodes move together (r=0.95-0.99); MIDWAY only 0.59),8.5,0.158,0.135,1.0,985.927,0.01,21.923,0.358,28.772,0.47,relieves
+SUNHRVST_7_N001,8,Sun Harvest / Dos Palos,PANOCHE 230,verified (PANOCHE r=0.89 vs LOSBANOS 0.19),13.2,0.167,0.08,1.0,514.39,-0.0,23.627,0.386,31.983,0.522,relieves
+SNBRNRD_6_N001,9,San Bernard (Kern),MIDWAY 230,weak (Kern-south nodes move together (r=0.95-0.99); MIDWAY only 0.40),12.6,0.158,0.135,1.0,985.927,0.01,22.273,0.364,29.087,0.475,relieves
+S621AC_7_N001,10,Adobe Solar / Wheeler Ridge,MIDWAY 230,weak (Kern-south nodes move together (r=0.95-0.99); MIDWAY only 0.23),20.6,0.158,0.135,1.0,985.927,0.01,22.537,0.368,29.378,0.48,relieves
