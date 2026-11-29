@@ -1,0 +1,4 @@
+node,set,pocket,pocket_group,wecc_bus,bus_mapping,major_freight_route,km_to_major_route,truck_5axle_aadt,relief/MW,gate network,gate mapping,gate freight,candidate,passes all,flag,rank metric,absorbed MWh/day,solar_MW,battery_MW,battery_MWh,connection_MW,fails,pick rank,"beats baseline, rank metric","beats baseline, MWh absorbed"
+SNBRNRD_6_N001,econ,San Bernard (Kern),Midway,MIDWAY 230,weak,SR-99,8.7,10203,0.158,True,True,True,True,True,weak mapping,345.2,30.7,,,,,,1,True,True
+PANOCHE_2_N055,econ,Westlands,Panoche,PANOCHE 230,verified,I-5,3.8,8665,0.167,True,True,True,True,True,,294.7,33.3,,,,,,2,True,True
+LOSBANOS_5_B1,congestion,Los Banos / Pacheco,Los Banos,LOSBANOS 230,verified,SR-33,0.3,2368,0.141,True,True,True,True,True,,151.3,9.4,,,,,,3,False,True
