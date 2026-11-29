@@ -540,6 +540,27 @@ rating-weighted proxy, and it ranks Newhall and Dairyland first. Storage adds +2
 (Ranking B). At peak that is 0.1–0.4% of the key line's rating: real, correctly signed relief at the margin, not a
 cleared constraint.
 
+**N-1 in a CONSTRUCTED midday export hour, beside the snapshot (2026-11-29, `analysis/stage3_n1_constructed.ipynb`
+→ `n1_constructed.csv`, `n1_snapshot_vs_constructed.csv`).** Constructed, not measured: California load × 0.5; solar
+injected at each pocket bus (2.0–3.7 GW) until its worst export line reaches 100% of rateC under N-1. That is the
+export-constrained hour itself, built this way because WECC240's pocket buses hold almost no generation. Los Banos is
+already over its limit (a Path 15 through-path in WECC240). Metcalf gets spring load only.
+
+| Pocket | Worst export-line N-1 %, **snapshot** (before → with hub) | **CONSTRUCTED** (before → with hub) | Caused, snapshot / constructed |
+|---|---|---|---|
+| Gates | 70.6 → 70.4 | 100.0 → 99.9 | 0 / 0 |
+| Panoche | 69.5 → 69.4 | 100.0 → 99.8 | 0 / 0 |
+| Wilson | 34.8 → 35.1 | 100.0 → 99.5 | 0 / 0 |
+| Midway | 126.5 → 126.7 | 100.0 → 99.9 | 0 / 0 |
+| Tesla | 83.1 → 83.0 | 100.0 → 99.9 | 0 / 0 |
+| Los Banos | 126.5 → 126.4 | 145.7 → 145.5 | 0 / 0 |
+| Metcalf | 37.7 → 37.6 | 31.9 → 31.8 | 0 / 0 |
+
+In the export-limited hour **the hub relieves the binding export line at every pocket** (−0.08 to −0.47 pp at 9.9
+MW). The snapshot's rises at Wilson and Midway were the snapshot's flow direction. **No caused violation in either
+hour.** Constructed-hour hosting capacity is 25–1,389 MW. The low values are set by remote lines at the edge of
+the constructed balance (Imperial–Devers 230 for Panoche), not by headroom at the pocket.
+
 **Key lines checked against CAISO's binding constraints (2026-11-29, `analysis/stage3_binding_constraints.ipynb`,
 code `constraints.py` → `binding_constraints_*.csv`).** CAISO OASIS day-ahead shadow prices for every binding
 constraint in 2025 (`PRC_NOMOGRAM`, 437 constraints):
@@ -1015,7 +1036,7 @@ versus outside it.
   mappings corrected; full-year 2025 prices; Q2 sizing at all 14 nodes (storage knee,
   connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
-- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints. **Done.**
+- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints; N-1 in a constructed midday export hour. **Done.**
 - **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
