@@ -913,15 +913,14 @@ equipment cost and deployment pace are uncertain. Acceptable for a 2030–2035 h
 
 ## 8. Division of labour
 
-Roles as of **2026-11-29** for Alice's column. Kelsey's column was last set on 2026-11-13
-and is *to confirm with Kelsey*. Roles have shifted since the pitch deck, where Alice led
-modelling and Kelsey led geospatial siting.
+Roles as of **2026-11-29**, both columns. Roles have shifted since the pitch deck, where
+Alice led modelling and Kelsey led geospatial siting.
 
-| | Kelsey *(to confirm)* | Alice |
+| | Kelsey | Alice |
 |---|---|---|
-| **Now** | L12 study framing, poster | Current Wilson anchor node (to test Dairyland's mapping); adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar profiles |
-| **Next** | Poster | ~~FAF5 freight flows~~ **done 11/29**; revenue line (fleet charging price, LCFS, retail EV tariff) |
-| **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check** |
+| **Now** | Adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT code), agreed with Alice 2026-11-29; poster: the story, which results go on it, figures, layout | Current Wilson anchor node (to test Dairyland's mapping); PVWatts solar profiles |
+| **Next** | L12 study framing; mock run-through | ~~FAF5 freight flows~~ **done 11/29**; revenue line (fleet charging price, LCFS, retail EV tariff) |
+| **Done** | Repo and OUTLINE (single source of truth through 11/20); 6-bus mechanism figure; curtailment trend; **8,760-hour charging profile**, including the dwell-gate fix that set the 9.9 MW peak every later result uses; **WECC240 network screen**: reader, shift factors, LODFs validated by brute force, distributed slack proven slack-invariant with a weighting sensitivity, name-stem pockets, Pacheco corridor, parallel-circuit fix, first N-1 sweep, the negative result that retired the constructed snapshot, siting-relief and hosting-capacity figures (392–4,104 MW); **moving the anchor to economic curtailment** and the status-quo argument (`METCALF` +0.096); econ screen re-run at 9.9 MW and made to run outside Colab; **dropping on-site solar** on the 17:00-peak evidence (confirmed by the co-optimisation) | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check** |
 
 ### Kelsey — charging load profiles
 
@@ -1022,7 +1021,7 @@ at 5 MW / 10 MWh.
 - **FAF5 freight flows** — `freight_faf5.ipynb`, `freight.py`: I-5 and Kern nodes need 6–8% of passing CU trucks for
   9.9 MW; the SR-33 nodes (Little Bear, Newhall, Sun Harvest) have ~100–145 CU trucks/day within 10 miles.
 
-**Open:** a current Wilson anchor node; the adequacy gate; PVWatts solar (now a clear-sky placeholder); the revenue line.
+**Open:** a current Wilson anchor node; PVWatts solar (now a clear-sky placeholder); the revenue line.
 
 ### Working agreement
 
@@ -1091,7 +1090,7 @@ versus outside it.
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
 - ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints; N-1 in a constructed midday export hour. **Done.**
 - ~~**11/29**~~ — FAF5 freight flows at each node; demand-based hub size. **Done.**
-- **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
+- **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT; Kelsey); PVWatts solar (Alice); poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
 - **11/27–12/03** — poster design; mock run-through.
