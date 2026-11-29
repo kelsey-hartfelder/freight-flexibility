@@ -545,8 +545,8 @@ connection), with every violation labelled caused or inherited:
 | N-1 hosting capacity | **405–2,844 MW** per bus before a new overloaded branch (Wilson 405 … Tesla 2,844); 9.9 MW is 0.3–2.4% of it. Per outage *case*, northern nodes have 4–26 MW, because the Tesla transformer already sits at 99–100% in 47 cases (inherited) |
 
 The snapshot is a heavy-load case, not a midday export hour: Path 15 flows into Midway in it, so a Kern-south hub
-slightly *raises* Midway–Los Banos 500 here and would relieve it in a curtailment hour. Adequacy (ΔLOLE / ΔEUE, below)
-is still open.
+slightly *raises* Midway–Los Banos 500 here and would relieve it in a curtailment hour. Adequacy (ΔLOLE / ΔEUE) passes too —
+see below.
 
 **Stronger congestion metric (same notebook, Part A → `congestion_line_flows.csv`).** The hub's hourly grid draw is
 pushed through the shift factors onto each export line and summed over binding hours (congestion component < 0). On
@@ -618,9 +618,42 @@ Each surviving design must pass, not score:
 The two gates run on different systems. Security needs branch topology and lives on
 WECC240; adequacy is zonal and runs anywhere. Say which is which.
 
-The adequacy check reuses the COPT → LOLP → LOLE machinery already written for
-PSET 2 ([L4](../Study/L4-ReliabilityEvaluation.md)). Adding a hub raises load and
-should worsen LOLE slightly; the check is whether the battery offsets it.
+**Adequacy done 2026-11-29 — passes** (`analysis/stage3_adequacy.ipynb` → `data/processed/adequacy_*.csv`).
+PSET 2's COPT → LOLP → LOLE machinery ([L4](../Study/L4-ReliabilityEvaluation.md)), generalised from five
+identical units to WECC240's 104 California units (92 GW) by adding one unit at a time; it reproduces
+PSET 2's binomial table exactly. One forced-outage rate (6%) for every unit, since WECC240 has no fuel
+types. CAISO 2025 hourly load, scaled ×1.824 so the base case meets the 1-in-10 standard (0.1 days/yr);
+imports are folded into that calibration.
+
+| Case | LOLE (days/yr) | Δ LOLE | EUE (MWh/yr) | Δ EUE |
+|---|---|---|---|---|
+| No hub | 0.1000 | — | 433.1 | — |
+| Hub, trucks only (9.9 MW) | 0.1004 | +0.0004 | 434.5 | +1.4 |
+| Hub + 6 MW / 18 MWh battery | 0.1003 | +0.0003 | 434.1 | +1.0 |
+
+- **Not measurably degraded:** +0.4% of the standard, one extra day short every ~2,400 years. Robust to the
+  outage rate (4–8%: Δ LOLE 0.0003–0.0004 days/yr).
+- **The battery shrinks the increase but doesn't erase it** (EUE increase down a third, LOLE down a quarter).
+  The hub peaks at 17:00 and the system at 18:00, so a battery spent holding the hub to 5.9 MW is empty by
+  the system's peak. Run against the system's peak instead, it would help more; the gate doesn't need it.
+- *Poster line:* "Adequacy not degraded: a 9.9 MW hub adds 0.0004 days/yr to a 0.1 days/yr loss-of-load
+  standard." 
+
+**Why the result is the same at every node.** The check is single-area ("copper plate"): every California
+generator can serve every MW of load. That is PSET 2's logic — five units serving one load, no network —
+and the COPT → LOLE method assumes it by construction. It is also how system adequacy is judged in practice
+(CAISO's planning reserve margin and the 1-in-10 standard are system-wide); location is handled separately,
+through local capacity requirements and deliverability.
+
+In reality location cuts the project's way. A hub in an **export-constrained** pocket (Avenal, Westlands,
+Adobe Solar) is served by generation that is already stranded and needs no import capability, so the zonal
+number *overstates* its effect. A hub at `METCALF`, inside the Bay Area's **import-constrained** load
+pocket, draws on scarce import capability, so the zonal number *understates* it
+([L8 §2](../Study/L8-ResourceAdequacy.md)). The locational reliability test is N-1, which passes at every
+node. Showing the adequacy difference in numbers needs a multi-area model (a COPT per zone, linked by
+transmission limits) — out of scope, and at 9.9 MW it would not change the answer. *Poster clause:* "zonal
+check (PSET 2 method); in an export-constrained pocket the hub is served by stranded local generation, so
+the real effect is smaller still."
 
 **Cost side:** annualize hub capital and the interconnection saving with the DCF and
 CRF methods from [L2](../Study/L2-EngineeringEconomics.md). Benchmark the saving against
@@ -784,7 +817,7 @@ turns it into MWh/day of curtailment avoided, with and without a battery.
 | Check | Result reported as |
 |---|---|
 | N-1 / N-1-1 performance | Pass / fail. Loading magnitudes are reported with the mechanism (§2), not here |
-| Δ LOLE, Δ EUE | Unchanged or better — adequacy not degraded |
+| Δ LOLE, Δ EUE | Unchanged or better — adequacy not degraded. **Passes:** +0.0004 days/yr, +1.4 MWh/yr (§4, Stage 3) |
 
 Say plainly which numbers the model produced and which are estimates. CO₂ and diesel
 PM co-benefits, if included, are post-processing estimates — not model outputs.
@@ -922,9 +955,9 @@ Alice led modelling and Kelsey led geospatial siting.
 
 | | Kelsey | Alice |
 |---|---|---|
-| **Now** | Adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT code), agreed with Alice 2026-11-29; poster: the story, which results go on it, figures, layout | Current Wilson anchor node (to test Dairyland's mapping); PVWatts solar profiles |
-| **Next** | L12 study framing; mock run-through | ~~FAF5 freight flows~~ **done 11/29**; revenue line (fleet charging price, LCFS, retail EV tariff) |
-| **Done** | Repo and OUTLINE (single source of truth through 11/20); 6-bus mechanism figure; curtailment trend; **8,760-hour charging profile**, including the dwell-gate fix that set the 9.9 MW peak every later result uses; **WECC240 network screen**: reader, shift factors, LODFs validated by brute force, distributed slack proven slack-invariant with a weighting sensitivity, name-stem pockets, Pacheco corridor, parallel-circuit fix, first N-1 sweep, the negative result that retired the constructed snapshot, siting-relief and hosting-capacity figures (392–4,104 MW); **moving the anchor to economic curtailment** and the status-quo argument (`METCALF` +0.096); econ screen re-run at 9.9 MW and made to run outside Colab; **dropping on-site solar** on the 17:00-peak evidence (confirmed by the co-optimisation) | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check** |
+| **Now** | Poster: the story, which results go on it, figures, layout | Current Wilson anchor node (to test Dairyland's mapping); PVWatts solar profiles |
+| **Next** | L12 study framing; mock run-through | Revenue line (fleet charging price, LCFS, retail EV tariff) |
+| **Done** | **Network screen (Q1):** WECC240 reader, shift factors, LODFs validated by brute force, distributed slack proven slack-invariant, name-stem pockets, Pacheco corridor, parallel-circuit fix, first N-1 sweep, the negative result that retired the constructed snapshot, siting-relief and hosting-capacity figures (392–4,104 MW). **Charging profile:** 8,760-hour food-delivery and warehouse profiles, including the dwell-gate fix that set the 9.9 MW peak every later result uses. **Framing decisions:** anchor moved to economic curtailment; the status-quo argument (`METCALF` +0.096); on-site solar dropped on the 17:00-peak evidence (later confirmed by the co-optimisation). **11/29:** FAF5 freight gate (drops Little Bear, Newhall, Sun Harvest, Dairyland) and Westlands as the Q2 Panoche case; poster figure set (`poster_figures.py`), colour-checked for accessibility; **adequacy gate** (`stage3_adequacy.ipynb`, passes). **Also:** repo, OUTLINE upkeep through 11/20, 6-bus mechanism figure, curtailment trend, econ screen re-run at 9.9 MW | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check**, **CAISO binding-constraint check and relief on the confirmed lines, N-1 in a constructed export hour, scaling against transmission-induced and economic curtailment, wind-value Ranking B, siting vs status quo, FAF5 freight flows** |
 
 ### Kelsey — charging load profiles
 
@@ -1094,10 +1127,8 @@ versus outside it.
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
 - ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints; N-1 in a constructed midday export hour. **Done.**
 - ~~**11/29**~~ — FAF5 freight flows at each node; demand-based hub size. **Done.**
-- **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT; Kelsey); PVWatts solar (Alice); poster.
-- **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
-  PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.
-- **11/27–12/03** — poster design; mock run-through.
+- ~~**11/29**~~ — FAF5 freight gate; poster figures; adequacy gate (passes). **Done** (Kelsey).
+- **11/30–12/03** — poster: final results table and headline, layout; mock run-through. PVWatts solar (Alice).
 - **12/4** — poster session, 1:30–2:50 PM.
 
-Fifteen days. Q2 is the long pole and the poster needs a week.
+Every gate has run. What's left is the poster.
