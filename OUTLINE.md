@@ -54,6 +54,10 @@ headline numbers.
 > out of the pocket hits its limit. Put load **inside** that pocket and the energy is
 > used locally, without touching the constrained line.
 
+**What the project found (2026-11-29):** the same 9.9 MW hub absorbs **4–5× more** curtailed
+energy inside an export-constrained solar pocket than at today's freight-led site (`METCALF`),
+with no new N-1 overload and no measurable loss of adequacy. The headline table is in §5.
+
 ### The mechanism
 
 From [L7 — Shift Factors](../Study/L7-ShiftFactorsPlanning.md): a 1 MW injection at
@@ -67,14 +71,17 @@ So the siting rule is not "where there is sun." It is: **where the shift factor 
 binding line has the sign that unloads it, during the hours it binds, near real
 freight demand.**
 
-### The number this produces
+### The numbers this produces
 
-**Post-contingency loading on the binding line**, base vs. each candidate, as a % of
-emergency rating — e.g. *98% → 91%*.
+- **Curtailment absorbed**, MWh/day, at each site against the status quo — the headline (§5).
+- **Relief per MW** on the pocket's own export corridor, from shift factors — a gate: does a hub
+  here help or hurt? (below).
+- **The trucks' relief value on the lines CAISO confirms bind**, at CAISO's shadow prices — the
+  check that the model's relief lands on real constraints (§4, Stage 3).
 
-This is the mechanism made measurable, so it belongs with the mechanism rather than in
-the benefit table. Under a *maintaining*-reliability scope we report the freed margin
-as evidence that siting works; we do not claim it as a benefit.
+*Planned but not the headline:* post-contingency loading on the binding line (e.g. *98% → 91%*).
+On WECC240 a 9.9 MW hub moves it by only −0.08 to −0.47 pp, and only in a constructed export
+hour; a real operating point is needed for a loading headline. The 6-bus case keeps that job.
 
 ### The hub's parts
 
@@ -91,8 +98,13 @@ is not. We do not assume trucks will wait.
 
 A reviewer will catch this if we blur it:
 
-- **Curtailment absorbed** = battery charging **from the grid** during belly hours.
-- **Interconnection reduced** = battery buffering of the 17:00 peak.
+- **Curtailment absorbed** = the hub drawing grid energy in negative-price hours: the trucks
+  directly (22–28 MWh/day at the econ sites with no battery), plus what the battery stores then
+  and delivers later (+8–11 MWh/day).
+- **Interconnection reduced** = the battery holding the hub below its 17:00 peak.
+
+The two compete for the same battery: capping the connection at 9 MW keeps 87–91% of its
+curtailment gain, but at 6 MW it all goes to the peak (§4, Stage 2).
 
 On-site solar does **not** absorb grid curtailment. It reduces grid draw, and only in
 the hours the pocket is already spilling. That is why it was dropped (§4, Stage 2).
@@ -104,14 +116,16 @@ ranking we had been working from rests on the CAISO transmission-induced *outage
 report, which measures capacity forced offline — an upper bound, not energy the market
 actually backed down. `analysis/screening/econ_nodes_screen_complete.ipynb` now ranks
 every CAISO pricing node on **economic** curtailment: how often its real-time price
-goes negative, across 24 sample days.
+goes negative — first across 24 sample days, then all of 2025.
 
 **No Altamont node appears in the top ten.** The ten are Avenal,
 Dairyland/Adera, Newhall (PG&E, near Firebaugh), Little Bear/Mendota, Westlands (Panoche),
 Huron/Schindler (`Q526C2`), Tejon/Grapevine, Sun Harvest/Dos Palos, San Bernard (Kern) and
 Adobe Solar/Wheeler Ridge. *Names corrected 2026-11-24 from node coordinates; several
 earlier labels (Corcoran, San Bernardino, Arvin, Santa Clarita Newhall) were the wrong
-place.* Three sit in Kern County on `MIDWAY` 230.
+place.* Three sit in Kern County on `MIDWAY` 230. Four later fail the FAF5 freight gate
+(Little Bear, Newhall, Sun Harvest, Dairyland), leaving six: Avenal, Huron, Westlands, Adobe
+Solar, San Bernard and Tejon.
 
 **So the anchor is economic curtailment, and the anchor pockets are solar.** Every one
 of the ten is negative in more than half of daytime intervals and almost never at
@@ -125,8 +139,9 @@ Two things follow:
   to Altamont and goes with Altamont. Recorded below so we do not re-derive it.
 - **The charging profile's midday share now matters again.** Food delivery draws 39.6%
   of its energy between 10:00 and 15:00 (§8), which lines up with a solar pocket.
-  Warehouse delivery, at 4.4%, does not. That makes food the right primary case for a
-  reason it did not have before.
+  Warehouse delivery, at 4.4%, does not. *Tested 2026-11-29:* without a battery, warehouse and
+  beverage trucks absorb 59–71% less; with the 6 MW / 18 MWh battery every profile draws 48–55%
+  of its energy from curtailed power, and the site order holds (§4, Stage 2).
 
 *Rejected, recorded so we do not re-argue it:* the wind-pocket framing. Altamont Pass
 (Mulqueeney Ranch, Vasco Winds, Golden Hills, ~576 MW) swings only 1.95× across the
@@ -134,20 +149,23 @@ day, so hour-matching there is not where the value is and the battery would be a
 interconnection-reduction device only. True of Altamont, and Altamont is no longer the
 anchor.
 
-### Two screens, and why neither works alone
+### Three screens, and why none works alone
 
 | | measures | says |
 |---|---|---|
 | Curtailment (Alice, OASIS) | where energy is actually stranded | *is there anything here to absorb?* |
 | Shift factors (`network_screen.ipynb`) | where a load unloads the corridor | *can a load here act on it?* |
+| Freight (FHWA FAF5) | trucks passing within 10 miles | *would 250 trucks a day actually stop here?* |
 
 The status-quo site makes the point in one number. `METCALF` 230 relieves **its own**
-export corridor at **+0.096/MW** — better than Los Banos manages on Pacheco. It is
-still the wrong site, because it is a 625 MW load bus in San Jose with nothing
-stranded behind it.
+export corridor at **+0.096/MW**, in the same range as the study pockets (+0.15 to +0.17).
+It is still the wrong site: a load bus in San Jose with almost nothing stranded behind it
+(5.2 MWh/day absorbed, against 22–28 inside the pockets). Freight cuts the other way: Little
+Bear absorbs the most of any node but sees about 100 trucks a day.
 
 > **Relief without curtailment is worthless. Curtailment without relief is
-> unreachable.** Neither screen picks a site; only the product does.
+> unreachable. Neither is worth anything without the trucks.** No single screen picks a
+> site; the three together do (`site_selection.ipynb`).
 
 ### Network result (updated 2026-11-19)
 
@@ -194,6 +212,16 @@ high-voltage lines; Tesla sits in a Bay Area mesh of fourteen export branches th
 diffuses any injection. The two screens disagree, and the disagreement is the
 finding.
 
+**The study pockets, same method** (`figures/poster/relief_study_pockets`): `GATES` +0.148
+(7 lines), `PANOCHE` +0.167 (6), `MIDWAY` +0.158 (6), `METCALF` +0.096 (8). A hub outside a
+pocket scores near zero on it, and exactly 0.000 on `PANOCHE`, whose evenly rated lines cancel
+any through-flow. A load outside a pocket can't change what the pocket exports.
+
+**Check against reality (§4, Stage 3).** CAISO's 2025 binding constraints show the congestion
+is real but often sits on 70–115 kV lines WECC240 doesn't model, and on the three binding lines
+it does model, Los Banos comes out *negative* (−$440k/yr): it sits at the receiving end. The
+shift-factor relief is the right sign for the pocket, not always for the line that binds.
+
 **Hosting capacity does not discriminate.** 392–4,104 MW at an assumed 85% corridor
 loading, against a 9.9 MW hub — 40× to 400× headroom. Relief and hosting are the same lever pointed
 opposite ways — high sensitivity means a node can help most or hurt most.
@@ -201,7 +229,8 @@ opposite ways — high sensitivity means a node can help most or hurt most.
 **What we do not claim.** A "98% → 91% of emergency rating" headline. That needs a
 real operating point, and WECC240 ships one snapshot with no cost curves behind it. A
 constructed surplus hour was tried and discarded: with no fuel labels or costs, any
-dispatch would have been arithmetic dressed as a study. The 6-bus case keeps that job.
+dispatch would have been arithmetic dressed as a study. The 6-bus case keeps that job. (Alice's
+constructed midday hour, §4 Stage 3, is used only as a pass/fail N-1 check, not as a headline.)
 
 ### The trade-off worth studying
 
@@ -211,7 +240,10 @@ The two goals pull against each other:
 - Absorb curtailment → **maximize** grid draw during belly hours.
 
 The answer is a **small but well-timed** grid draw: low peak, high load factor,
-concentrated in the belly. Finding that balance is the interesting part.
+concentrated in the belly. *What the model found:* the first megawatt off the connection is
+nearly free (9 MW keeps 87–91% of the battery's curtailment gain), the next ones are not, and
+once equipment costs are counted the economic battery is small (Avenal 0.8 MW / 3.8 MWh, Adobe
+Solar 1.3 / 2.3, with the 30% tax credit) and nobody shrinks the connection voluntarily.
 
 ---
 
@@ -778,9 +810,37 @@ link within 10 miles. The 9.9 MW profile is 250 trucks/day, so the share of pass
 
 ## 5. Benefit (4 pts)
 
-Report everything as a **difference from the status-quo site**.
+Report every site's own value, with the status-quo site (`METCALF`) as a row of the same
+table, so the comparison is read across rows rather than built into the numbers.
 
-**Siting versus the status quo (2026-11-29, `analysis/siting_vs_status_quo.ipynb` →
+**Headline table (2026-11-29, `figures/poster/headline_table`, data in
+`data/processed/poster_headline_table.csv`).** One 9.9 MW food-delivery hub at every site that
+passes the three gates, and at Metcalf. All of 2025, perfect-foresight dispatch.
+
+| Site (pocket) | Relief / MW | Trucks needed | Absorbed, trucks only → + 6/18 battery (MWh/day) | Battery value before cost ($k/yr) | Trucks' relief value on CAISO-binding lines ($k/yr) | N-1 new overloads |
+|---|---|---|---|---|---|---|
+| **Avenal** (Gates) | +0.148 | 8% | 27.8 → 39.1 | 690 | +189 | 0 |
+| **Westlands** (Panoche) | +0.167 | 8% | 23.9 → 33.3 | 295 | +150 | 0 |
+| **Adobe Solar** (Midway) | +0.158 | 6% | 23.2 → 31.2 | 368 | +49 | 0 |
+| Huron (Panoche) | +0.167 | 8% | 27.6 → 38.0 | 287 | +150 | 0 |
+| San Bernard (Midway) | +0.158 | 6% | 22.6 → 30.7 | 345 | +49 | 0 |
+| Tejon (Midway) | +0.158 | 6% | 21.9 → 30.1 | 312 | +49 | 0 |
+| Los Banos (outage pocket) | +0.141 | 8.5% | 6.5 → 9.4 | 151 | −440 | 0 |
+| Westside Kern (outage pocket) | +0.158 | 7% | 9.8 → 13.7 | 113 | +49 | 0 |
+| *Metcalf (status quo)* | +0.096 | 31% | 5.2 → 7.5 | 202 | −18 | 0 |
+
+*Battery value is before the battery's cost:* with 2025 costs and the 30% tax credit only Avenal
+and Adobe Solar build one, and a small one; without the credit none does. *The binding-line
+column is the trucks alone*, on the three 230/500 kV lines CAISO confirmed bind; local
+70–115 kV constraints are not in WECC240. *Adequacy:* +0.0004 days/yr, every site.
+
+**Poster headline:** *"Inside a curtailment pocket, the same hub absorbs 4–5× more"* — 21.9–27.8
+vs 5.2 MWh/day with trucks only, 30.1–39.1 vs 7.5 with the battery, no new N-1 overload anywhere.
+**Robustness:** the site order holds for warehouse and beverage duty cycles (§4, Stage 2), for
+outage rates of 4–8% in the adequacy check; how the shortlist moves with the freight and mapping
+gate settings is tabled in `site_selection.ipynb`.
+
+**Supporting: siting versus the status quo (2026-11-29, `analysis/siting_vs_status_quo.ipynb` →
 `data/processed/siting_vs_status_quo.csv`).** The same 9.9 MW trucks-only hub at each node, minus the same hub at
 Metcalf. Metcalf's own row is the zero anchor.
 
@@ -812,17 +872,19 @@ constraints bind, the same load lowers them. Gates and Tesla export in the snaps
 Altamont (−0.06) show the expected sign. It is reported to be transparent about the snapshot, not as evidence
 the hub worsens these lines.
 
-**Poster takeaway:** **Same 9.9 MW of truck charging, sited inside an export-constrained pocket instead of San Jose: 17–30 MWh/day more curtailed energy absorbed and up to 22 MWh/day taken off the pocket's binding export line under N-1, while the San Jose hub adds flow to those lines, and no new N-1 violation at either site.**
+*This supporting table is Alice's difference-from-Metcalf view. It includes the four nodes that
+later failed the freight gate, and its key-line relief uses the model's key lines, which mostly
+don't bind in practice — the headline table's CAISO-binding column replaces it.*
 
 
-As delivered on the 10/28 deck:
+As delivered on the 10/28 deck, and what each became:
 
-| Metric evaluated | Benefit / outcome |
-|---|---|
-| **Δ Post-contingency loading on the binding line** (% of emergency rating, base vs. candidate) | Adding load frees headroom instead of consuming it — the mechanism made measurable |
-| **Δ Curtailment** (MWh/yr) | Renewable energy used instead of spilled, with no new generation built |
-| **Interconnection capacity required** (MW) vs. hub charging power | A 20 MW hub may need only a ~6 MW grid connection — cheaper, faster interconnection |
-| **Peak grid draw and load factor** (MW, %) | Flatter, smaller connection puts less stress on the network |
+| Metric evaluated | Promised | Result |
+|---|---|---|
+| **Δ Post-contingency loading on the binding line** | Adding load frees headroom | Right sign but small: −0.08 to −0.47 pp in a constructed export hour. Not a headline (§2) |
+| **Δ Curtailment** | Renewable energy used instead of spilled | **The headline:** 4–5× more absorbed inside a pocket than at Metcalf |
+| **Interconnection capacity required** vs. charging power | A 20 MW hub may need only ~6 MW | A 9.9 MW hub can get to 5.9 MW with a 6 MW / 18 MWh battery, but only by giving up its curtailment gain; 9 MW keeps 87–91% of it. With costs, no node shrinks the connection |
+| **Peak grid draw and load factor** | Flatter, smaller connection | Food delivery: 9.9 MW peak, 25.8% load factor; the battery cuts the peak, not the energy |
 
 ~~**Open gap:** the Approach slide ranks on congestion relieved and nothing measures
 it.~~ **Closed 2026-11-19.** The share of real-time intervals at a negative price is
@@ -835,14 +897,14 @@ turns it into MWh/day of curtailment avoided, with and without a battery.
 | Metric | Why |
 |---|---|
 | Avoided interconnection cost ($/yr) | No defensible $/kW exists for *load* interconnection, and NREL's EVI-X explicitly excludes grid upgrade costs. Would need the Kevala substation and feeder tables in the DOE Multi-State Transportation Electrification Impact Study. Revive only if those come together |
-| Corridor nodes that can host the hub (count) | Needs the two-pass screen explained first, and there was no slide space. **Keep for the poster** — it is exactly the result a station-design project cannot produce |
+| Corridor nodes that can host the hub (count) | Every node hosts the 9.9 MW hub 40–400× over (N-1 hosting 405–2,844 MW per bus), so the count is "all of them" and the two-pass screen was dropped |
 | Solar self-consumption (%) | Partly duplicates peak grid draw |
 
 **Reliability rows — reported as gates, not benefits:**
 
 | Check | Result reported as |
 |---|---|
-| N-1 / N-1-1 performance | Pass / fail. Loading magnitudes are reported with the mechanism (§2), not here |
+| N-1 / N-1-1 performance | Pass / fail. **Passes:** no new overload at any node, in the snapshot or the constructed export hour (§4, Stage 3). The local 70–115 kV system needs PG&E's model |
 | Δ LOLE, Δ EUE | Unchanged or better — adequacy not degraded. **Passes:** +0.0004 days/yr, +1.4 MWh/yr (§4, Stage 3) |
 
 Say plainly which numbers the model produced and which are estimates. CO₂ and diesel
