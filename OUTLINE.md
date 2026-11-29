@@ -720,14 +720,15 @@ equipment cost and deployment pace are uncertain. Acceptable for a 2030–2035 h
 
 ## 8. Division of labour
 
-Roles as of **2026-11-13**. These have shifted since the pitch deck, where Alice led
+Roles as of **2026-11-29** for Alice's column. Kelsey's column was last set on 2026-11-13
+and is *to confirm with Kelsey*. Roles have shifted since the pitch deck, where Alice led
 modelling and Kelsey led geospatial siting.
 
-| | Kelsey | Alice |
+| | Kelsey *(to confirm)* | Alice |
 |---|---|---|
-| **Now** | Reliability gates, L12 study framing, poster | Solar + storage + connection co-optimisation per node; current Wilson anchor node |
-| **Next** | Poster | Revenue line (charging price, LCFS, tariff); 2024-price robustness |
-| **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, **node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check** |
+| **Now** | L12 study framing, poster | Current Wilson anchor node (to test Dairyland's mapping); adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar profiles |
+| **Next** | Poster | FAF5 freight flows (demand-based hub size); revenue line (fleet charging price, LCFS, retail EV tariff) |
+| **Done** | 6-bus figure, curtailment trend, repo, WECC240 shift-factor screen, 8,760-hour load shape | Pocket ranking, freight overlay, Appendix A cross-check, workbook, OASIS pull and economic-curtailment screen, node locations + freight access, full-year 2025 prices, Q2 storage sizing (14 nodes), bus-mapping price check, **site-selection rule (Rankings A and B), solar + storage + connection co-optimisation, line-flow congestion metric, N-1 security check** |
 
 ### Kelsey — charging load profiles
 
@@ -786,7 +787,7 @@ Two things decide the shape:
   turns out not to be where the value is, so the profile does not need to chase a
   particular hour.
 
-### Alice — geospatial siting
+### Alice — siting, sizing and network checks
 
 **Done — the OASIS pull and the economic-curtailment screen.** 12 Colab notebooks
 (`data/CAISO LMP - *.ipynb`) pulling CAISO real-time 15-minute LMPs for every pricing
@@ -808,6 +809,25 @@ at 5 MW / 10 MWh.
   untested (§4, Stage 2). Still open: a current Wilson anchor node, and a better bus
   for Kern-south.
 - Node locations, freight distances and trading hubs: `data/processed/nodes_master.csv`.
+
+**Done since 2026-11-24** (details in §4):
+- **Node locations and freight access** — `screening/nodes_master.ipynb` → `nodes_master.csv`: lat/lon for 14
+  nodes, km to the nearest route with ≥ 2,000 five-axle trucks/day, trading hub. It corrected five node labels
+  (Newhall, San Bernard, Adobe Solar, Q526C2, Sun Harvest).
+- **Q2 storage sizing at 14 nodes** — `stage2_storage_sizing.ipynb`, `stage2_storage_value.ipynb`,
+  `stage2_congestion_pockets.ipynb`: knee about 6 MW / 18 MWh everywhere. Avenal leads in dollars, Little Bear in
+  MWh. The transmission pockets come last.
+- **Bus-mapping price check** — econ notebook Step 7b: three verified, two remapped, the rest weak or untested.
+- **Site-selection rule** — `site_selection.ipynb`: three gates, then a rank, one site per pocket. Ranking A
+  (before costs): San Bernard, Westlands, Los Banos. Ranking B (with costs): Adobe Solar, Westlands, Los Banos.
+- **Solar + storage + connection co-optimisation** — `stage3_cooptimisation.ipynb`, `cooptimize.py`, on NREL ATB
+  2025 costs: no solar in any curtailment pocket; storage pays only at Adobe Solar and Avenal, with the ITC.
+- **Line-flow congestion metric and N-1 check** — `stage3_network.ipynb`, `network.py`: 11–17.5 MWh/day of relief
+  on the key export line (N-1) at the econ nodes; no caused N-1 violation at any node; hosting capacity
+  405–2,844 MW per bus.
+
+**Open:** a current Wilson anchor node; the adequacy gate; PVWatts solar (now a clear-sky placeholder); FAF5
+freight flows; the revenue line.
 
 ### Working agreement
 
