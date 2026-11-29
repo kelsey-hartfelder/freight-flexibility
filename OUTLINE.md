@@ -540,6 +540,27 @@ rating-weighted proxy, and it ranks Newhall and Dairyland first. Storage adds +2
 (Ranking B). At peak that is 0.1–0.4% of the key line's rating: real, correctly signed relief at the margin, not a
 cleared constraint.
 
+**Key lines checked against CAISO's binding constraints (2026-11-29, `analysis/stage3_binding_constraints.ipynb`,
+code `constraints.py` → `binding_constraints_*.csv`).** CAISO OASIS day-ahead shadow prices for every binding
+constraint in 2025 (`PRC_NOMOGRAM`, 437 constraints):
+
+| Pocket | WECC240 key line binds? | What actually binds | Explains the node's congestion hours |
+|---|---|---|---|
+| Wilson | no | Le Grand–Adera Tap **115 kV** (2,637 h) | 70% |
+| Midway (Kern-south) | no | SC21A tap–Arvin **70 kV** (2,111 h, $237) | 41% |
+| Panoche | no | Los Banos–Panoche 230 #2 (1,598 h, $126), Panoche–Gates 230 #2 | 45–49% |
+| Gates (Avenal) | yes (627 h) | Kettleman–Gates **70 kV** (923 h, $90) | 24% (key line 9%) |
+| Los Banos | **yes** (1,598 h, $126, top constraint) | same | 20% |
+| Tesla | no | Tesla–Los Banos 500 (316 h) | ~0% |
+
+**The congestion is real; the key lines mostly aren't it.** Two of seven bind, neither under the model's critical
+outage. In four pockets the binding element is a **70–115 kV line WECC240 doesn't model**. Consequences: (1) the
+congestion metric has the right pocket but often the wrong line. Re-run it on the binding lines WECC240 has; for the
+local lines, a hub on the constrained side relieves nearly one-for-one, and those lines are rated tens of MW, so a 9.9
+MW hub is material. (2) The N-1 gate must be repeated on the local 70–115 kV system (needs PG&E's model). (3) Siting
+must name the constrained-side substation (Arvin 70 kV, Adera 115 kV, Kettleman 70 kV), not just the pocket. Day-ahead
+binding hours are compared with real-time congestion, so the overlaps are conservative.
+
 Each surviving design must pass, not score:
 
 | Check | Standard | Source |
@@ -994,7 +1015,7 @@ versus outside it.
   mappings corrected; full-year 2025 prices; Q2 sizing at all 14 nodes (storage knee,
   connection trade-off, LMP value); bus mappings checked against congestion prices. **Done.**
 - ~~**11/29**~~ — solar + storage + connection co-optimisation (Ranking B); line-flow congestion metric; N-1 check. **Done.**
-- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B. **Done.**
+- ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints. **Done.**
 - **Next** — adequacy gate (ΔLOLE / ΔEUE, PSET 2 COPT); PVWatts solar; poster.
 - **11/24–11/27** — Stage 3 reliability gates: N-1 on WECC240, ΔLOLE/ΔEUE from the
   PSET 2 COPT code. Cut N-1 first if time runs short — it is a pass/fail gate.

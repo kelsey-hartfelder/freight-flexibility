@@ -1,0 +1,8 @@
+pocket,key line,CAISO constraint names matched,binding hours 2025,mean |shadow| $/MWh,share binding under the model's critical outage,node negative-congestion hours,share of those hours the key line binds,path nomogram,path binding hours,share of node hours the path binds,verdict
+Gates,MIDWAY–GATES1 500,30055_GATES1  _500_30060_MIDWAY  _500_BR_1 _1; 30056_GATES2  _500_30060_MIDWAY  _500_BR_2 _1; 30900_GATES   _230_30970_MIDWAY  _230_BR_1 _1,651,25.295593124087592,0.0,3585,0.09316596931659693,,0,0.0,"binds, but explains little of the node's congestion"
+Panoche,PANOCHE–MOSSLAND 230,,0,,,3200,0.0,,0,0.0,not found binding: the pocket's congestion runs through another constraint (see top list)
+Wilson,WILSON–BELLOTA 230,,0,,,3548,0.0,,0,0.0,not found binding: the pocket's congestion runs through another constraint (see top list)
+Midway,MIDWAY–LOSBANOS 500,,0,,,3955,0.0,,0,0.0,not found binding: the pocket's congestion runs through another constraint (see top list)
+Tesla,BELLOTA–TESLA 230,,0,,,844,0.0,,0,0.0,not found binding: the pocket's congestion runs through another constraint (see top list)
+Los Banos,PANOCHE–LOSBANOS 230,30765_LOSBANOS_230_30790_PANOCHE _230_BR_2 _1,1760,124.8667899318569,0.0,1117,0.22560429722470904,,0,0.0,"binds, but explains little of the node's congestion"
+Metcalf,NEWARK–METCALF 230,,0,,,975,0.0,,0,0.0,not found binding: the pocket's congestion runs through another constraint (see top list)
