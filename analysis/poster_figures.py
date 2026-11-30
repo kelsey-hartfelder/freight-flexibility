@@ -1,24 +1,21 @@
 """
-Poster figures, drawn from the saved results. Nothing here re-solves a model.
+The four poster figures, drawn from the saved results. Nothing here re-solves a model.
 
     python analysis/poster_figures.py        ->  figures/poster/*.svg|png|pdf
 
-Which nodes appear is decided in one place: every node that passes all three
-site-selection gates (`site_selection.csv`, column "passes all"), economic or
-outage-report pocket alike, plus the status-quo site as the baseline. Change the gates in `site_selection.ipynb`,
-re-run it, re-run this, and the figures follow. The three Stage 2 nodes are
-highlighted; the other passing nodes are drawn faint.
+    relief_study_pockets   why it works    shift-factor relief, hub inside vs outside each pocket
+    site_screen            where           all 14 nodes, which pass the three gates and why
+    headline_table         what happens    every passing site and Metcalf on every test
+    battery_cost_cases     what to build   economic battery size and net benefit by cost case
 
-The full-record figures in `figures/` (every node, from the analysis
-notebooks) are left alone.
+Every figure is 13 x 7 in on a white background, with no title (the poster layout carries it).
+Which nodes appear is decided in one place: every node that passes all three site-selection
+gates (`site_selection.csv`, column "passes all"), plus the status-quo site. Change the gates
+in `site_selection.ipynb`, re-run it, re-run this, and the figures follow.
 
-Inputs (all in data/processed/ unless noted):
-    site_selection.csv                  which nodes pass, and why the rest fail
-    storage_all_nodes.csv               absorption with no battery, all 14 nodes
-    storage_sweep[_congestion_pockets]  study 2 battery sweeps
-    storage_tradeoff.csv                connection cap vs curtailment absorbed
-    storage_value_knee[_congestion_pockets]  study 3 bill saving, floored at -$150
-    data/raw/wecc240[4].m               for the relief figure (gitignored)
+Inputs (data/processed/ unless noted): site_selection.csv, storage_all_nodes.csv,
+profile_sensitivity.csv, storage_value_sweep.csv, storage_sweep_congestion_pockets.csv,
+n1_security.csv, cooptimisation_all_cases.csv; data/raw/wecc240[4].m (gitignored).
 """
 from pathlib import Path
 
@@ -45,6 +42,7 @@ BLUE = "#3b5f8a"         # third highlight; OKLab ΔE >= 16 from INK, SAND and C
                          # normal, protan, deutan and tritan vision; 6.6:1 on white
 # Every highlighted line is also direct-labelled, so identity never rests on colour alone.
 PAPER = "#ffffff"        # poster background: white, for printing
+FIG_SIZE = (13, 7)        # inches, every poster figure
 
 # ---- the node set -------------------------------------------------------------
 Q2 = {                                   # Stage 2 nodes, OUTLINE §4 (revised 2026-11-29)
@@ -77,25 +75,6 @@ def subtitle(fig, y, text):
     fig.text(0.02, y, text, fontsize=9.5, color=TEXT_MUTED, va="top", linespacing=1.4)
 
 
-def line_style(n):
-    if n in Q2:
-        return dict(color=Q2_COLOUR[n], lw=2.6, zorder=3)
-    if n == BASELINE:
-        return dict(color=style.INK, lw=1.4, ls=(0, (4, 3)), zorder=2)
-    return dict(color=CONTEXT, lw=1.2, zorder=1)
-
-
-OUTAGE = set(sel.index[sel.set == "congestion"])     # pockets from the CAISO outage report
-
-
-def end_label(ax, x, y, n):
-    if n in OUTAGE:
-        ax.text(x, y, "  " + SHORT[n] + " (outage pocket)", va="center", fontsize=9, color=TEXT_MUTED)
-    if n in Q2 or n == BASELINE:
-        ax.text(x, y, "  " + SHORT[n], va="center", fontsize=9.5,
-                color=style.INK, fontweight="bold" if n in Q2 else "normal")
-
-
 # ---- 1. relief on the study pockets --------------------------------------------
 def fig_relief():
     net = Network(CASE)
@@ -109,7 +88,7 @@ def fig_relief():
         r = np.array([s * net.psi_d[k, net.idx[num[hub]]] for k, s in ex])
         return float((r * rc).sum() / rc.sum()), len(ex)
 
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7.2))
+    fig, axes = plt.subplots(2, 2, figsize=FIG_SIZE)
     for ax, corridor in zip(axes.flat, buses):
         vals = {hub: relief(corridor, hub)[0] for hub in buses}
         n_lines = relief(corridor, corridor)[1]
@@ -133,77 +112,14 @@ def fig_relief():
         ax.tick_params(axis="y", length=0)
         ax.grid(axis="x", lw=0.6)
         tidy(ax)
-    style.title(fig, 0.02, 0.955, "Put the load inside the pocket it is meant to help")
-    subtitle(fig, 0.935, "Each panel holds one pocket's export corridor fixed and moves the 9.9 MW hub. "
+    subtitle(fig, 0.975, "Each panel holds one pocket's export corridor fixed and moves the 9.9 MW hub. "
                          "Sand = the hub inside that pocket.\nWECC240 DC shift factors, distributed slack. "
                          "Relief rises as the line count falls, so read down a panel, not across.")
-    fig.subplots_adjust(top=0.83, bottom=0.08, left=0.12, right=0.98, hspace=0.55, wspace=0.42)
+    fig.subplots_adjust(top=0.84, bottom=0.08, left=0.11, right=0.98, hspace=0.6, wspace=0.38)
     return fig, "relief_study_pockets"
 
 
-# ---- 2. curtailment absorbed vs battery size -------------------------------------
-def fig_storage():
-    s2 = pd.read_csv(OUT / "storage_sweep.csv")
-    cp = pd.read_csv(OUT / "storage_sweep_congestion_pockets.csv")
-    cp = cp[cp.study == 2]
-    sw = pd.concat([s2, cp], ignore_index=True)
-    sw = sw[(sw["pass"] == "energy") & sw.node.isin(SHOW)]
-    knee = pd.concat([pd.read_csv(OUT / "storage_knee.csv"),
-                      pd.read_csv(OUT / "storage_knee_congestion_pockets.csv")]).set_index("node")
-
-    fig, ax = plt.subplots(figsize=(9.5, 6))
-    order = [n for n in SHOW if n not in Q2] + list(Q2)          # highlighted lines on top
-    for n in order:
-        d = sw[sw.node == n].sort_values("E_MWh")
-        if d.empty:
-            continue
-        ax.plot(d.E_MWh, d.absorbed_MWh_day, **line_style(n))
-        k = knee.loc[n]
-        if n in Q2:
-            ax.plot(k.E_MWh, k.absorbed_MWh_day, "o", color=Q2_COLOUR[n], ms=7, zorder=4)
-        end_label(ax, d.E_MWh.iloc[-1], d.absorbed_MWh_day.iloc[-1], n)
-    ax.set_xlabel("battery energy, MWh  (at 6 MW)", fontsize=10)
-    ax.set_ylabel("curtailment absorbed, MWh/day", fontsize=10)
-    ax.set_ylim(0, None)
-    ax.grid(axis="y", lw=0.6)
-    tidy(ax, keep_left=True)
-    style.title(fig, 0.02, 0.94, "One battery size fits every site; the site sets the payoff")
-    subtitle(fig, 0.905, "Dots: the knee, 6 MW / 18 MWh (3 h). Faint: other nodes that pass all three "
-                         "gates. Dashed: status quo.\nAll of 2025, hourly LP with perfect "
-                         "foresight, so an upper bound.")
-    fig.subplots_adjust(top=0.79, bottom=0.11, left=0.09, right=0.84)
-    return fig, "storage_absorbed"
-
-
-# ---- 3. connection size vs curtailment absorbed ---------------------------------
-def fig_tradeoff():
-    tr = pd.read_csv(OUT / "storage_tradeoff.csv")
-    tr = tr[tr.node.isin(SHOW) & tr.feasible]
-    base = pd.read_csv(OUT / "storage_all_nodes.csv").set_index("node")["absorbed, no batt"]
-
-    fig, ax = plt.subplots(figsize=(9.5, 6))
-    for n in [n for n in SHOW if n not in Q2] + list(Q2):
-        d = tr[tr.node == n].sort_values("connection_MW")
-        if d.empty:
-            continue
-        ax.plot(d.connection_MW, d.absorbed_MWh_day, marker="o", ms=3.5, **line_style(n))
-        if n in Q2:
-            ax.axhline(base[n], color=Q2_COLOUR[n], lw=0.8, ls=":", zorder=1)
-            end_label(ax, d.connection_MW.iloc[0], d.absorbed_MWh_day.iloc[0], n)
-    ax.set_xlim(10.05, 5.3)
-    ax.set_xlabel("grid connection, MW  (the trucks peak at 9.9)", fontsize=10)
-    ax.set_ylabel("curtailment absorbed, MWh/day", fontsize=10)
-    ax.grid(axis="y", lw=0.6)
-    tidy(ax, keep_left=True)
-    style.title(fig, 0.02, 0.94, "The first megawatt off the connection is nearly free")
-    subtitle(fig, 0.905, "Knee-size battery (6 MW / 18 MWh), connection capped from 9.9 down to 6 MW. "
-                         "Dotted: the same node with no battery.\n9 MW keeps 87–91% of the battery's "
-                         "curtailment gain; at 6 MW it is all spent on the 17:00 peak.")
-    fig.subplots_adjust(top=0.79, bottom=0.11, left=0.09, right=0.84)
-    return fig, "connection_tradeoff"
-
-
-# ---- 4. what the battery is worth -------------------------------------------------
+# ---- battery value at 6 MW / 18 MWh (used by the headline table) -------------------------------------------------
 def battery_value_618():
     """Study 3 bill saving with the 6 MW / 18 MWh battery at every node, prices floored at -$150."""
     a = pd.read_csv(OUT / "storage_value_sweep.csv")
@@ -212,36 +128,6 @@ def battery_value_618():
     v = pd.concat([a, b], ignore_index=True)
     v = v[(v.P_MW == 6) & (v.E_MWh == 18) & (v["pass"] == "energy") & (v.case == "floor -150")]
     return v.drop_duplicates("node").set_index("node")
-
-
-def fig_value():
-    v = battery_value_618()
-    v = v[v.index.isin(SHOW)].sort_values("saving_k$")
-
-    fig, ax = plt.subplots(figsize=(9.5, 0.5 * len(v) + 2.4))
-    y = np.arange(len(v))
-    cong = v["saving_congestion_k$"].clip(lower=0)
-    rest = v["saving_k$"] - cong
-    ax.barh(y, cong, 0.62, color=style.SAND, edgecolor=style.INK, lw=0.5, label="congestion")
-    ax.barh(y, rest, 0.62, left=cong, color=style.LINE, edgecolor=style.INK, lw=0.5, label="energy and losses")
-    for yi, (n, r) in zip(y, v.iterrows()):
-        ax.text(r["saving_k$"] + 8, yi, f"\\${r['saving_k$']:.0f}k", va="center", fontsize=9)
-    labels = [SHORT[n] + ("  (outage pocket)" if n in OUTAGE else "") for n in v.index]
-    ax.set_yticks(y, labels, fontsize=10)
-    for t, n in zip(ax.get_yticklabels(), v.index):
-        if n in Q2:
-            t.set_fontweight("bold"); t.set_color(style.INK)
-    ax.set_xlabel("bill saving from a 6 MW / 18 MWh battery, \\$k/yr  (nodal LMP, floored at −\\$150)", fontsize=10)
-    ax.tick_params(axis="y", length=0)
-    ax.grid(axis="x", lw=0.6)
-    ax.legend(frameon=False, fontsize=9, loc="lower right")
-    tidy(ax)
-    style.title(fig, 0.02, 0.95, "Most of what the battery earns is congestion relief")
-    subtitle(fig, 0.915, "Bill-minimising dispatch, all of 2025, perfect foresight. Wholesale value at "
-                         "nodal prices, not a utility tariff,\nand before the battery's cost — with "
-                         "costs, only Avenal and Adobe Solar build one, and only with the 30% ITC.")
-    fig.subplots_adjust(top=0.8, bottom=0.1, left=0.27, right=0.95)
-    return fig, "battery_value"
 
 
 # ---- 5. the screen: fourteen nodes in, which pass ---------------------------------
@@ -263,7 +149,7 @@ def fig_screen():
             out.append("no relief")
         return "fails: " + "; ".join(out)
 
-    fig, ax = plt.subplots(figsize=(10.5, 0.46 * len(t) + 2.3))
+    fig, ax = plt.subplots(figsize=FIG_SIZE)
     y = np.arange(len(t))
     for yi, (n, r) in zip(y, t.iterrows()):
         ok = bool(r["passes all"])
@@ -282,11 +168,10 @@ def fig_screen():
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="x", lw=0.6)
     tidy(ax)
-    style.title(fig, 0.02, 0.955, "Fourteen nodes in; the best grid sites are not where the trucks are")
-    subtitle(fig, 0.92, "Sand: passes all three gates — the hub relieves its pocket's export lines, the "
+    subtitle(fig, 0.975, "Sand: passes all three gates — the hub relieves its pocket's export lines, the "
                         "bus mapping is supported by CAISO prices,\nand enough trucks pass that a 9.9 MW "
                         "hub needs at most 10% of them (FHWA FAF5). Grey: fails a gate.")
-    fig.subplots_adjust(top=0.82, bottom=0.08, left=0.17, right=0.98)
+    fig.subplots_adjust(top=0.87, bottom=0.09, left=0.14, right=0.98)
     return fig, "site_screen"
 
 
@@ -300,7 +185,7 @@ def fig_costcases():
     for col in ("battery_MW", "battery_MWh", "net_benefit_k$", "solar_MW"):
         d[col] = d[col].clip(lower=0).round(2)
     x = np.arange(len(cases))
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.6))
+    fig, axes = plt.subplots(1, 2, figsize=FIG_SIZE)
     builders = [n for n in SHOW if d[d.node == n].battery_MWh.max() > 2]     # sites that build a real battery
     # label offsets (points) for the middle case, so the two labels clear each other and the lines
     mid = {"battery_MWh": {"AVENAL_6_GN001": ((-10, 4), "right"), "S621AC_7_N001": ((10, -14), "left")},
@@ -330,12 +215,11 @@ def fig_costcases():
         ax.set_ylim(-0.04 * d[col].max(), d[col].max() * 1.22)
         ax.grid(axis="y", lw=0.6)
         tidy(ax, keep_left=True)
-    style.title(fig, 0.02, 0.94, "The siting result holds today; the battery arrives as costs fall")
-    subtitle(fig, 0.905, "Least-cost solar + battery + grid connection for each 9.9 MW hub (NREL ATB, 7% real, "
+    subtitle(fig, 0.975, "Least-cost solar + battery + grid connection for each 9.9 MW hub (NREL ATB, 7% real, "
                          "all of 2025, perfect foresight). No solar is built in any curtailment pocket in any\n"
                          "case (the only solar is 0.8 MW at Metcalf with 2035 costs), and no site shrinks its "
                          "connection voluntarily. San Bernard adds 0.4 MW / 1.1 MWh in 2035.")
-    fig.subplots_adjust(top=0.79, bottom=0.13, left=0.07, right=0.88, wspace=0.42)
+    fig.subplots_adjust(top=0.86, bottom=0.12, left=0.07, right=0.88, wspace=0.38)
     return fig, "battery_cost_cases"
 
 
@@ -383,7 +267,7 @@ def fig_headline_table():
             ("N-1 new\noverloads", "N-1 new overloads", "{:d}")]
     x = [0.0, 0.13, 0.27, 0.36, 0.46, 0.57, 0.69, 0.81, 0.92]       # column left edges (axes fraction)
     n_rows = len(t) + len(GROUPS)
-    fig, ax = plt.subplots(figsize=(13.5, 0.36 * n_rows + 3.4))
+    fig, ax = plt.subplots(figsize=FIG_SIZE)
     ax.set_axis_off(); ax.set_xlim(0, 1); ax.set_ylim(n_rows + 1.4, -0.9)
     # spanning header over the two curtailment columns
     ax.text((x[4] + x[5] + 0.14) / 2, -0.25, "Curtailment absorbed, MWh/day", ha="center", va="bottom",
@@ -406,8 +290,7 @@ def fig_headline_table():
                 ax.text(xi + (0 if xi < 0.3 else 0.07), y, txt, ha="left" if xi < 0.3 else "right",
                         va="center", fontsize=10, color=style.INK, fontweight=bold)
         ax.plot([0, 1], [y + 0.45, y + 0.45], color=style.LINE, lw=0.8)
-    style.title(fig, 0.02, 0.955, "Inside a curtailment pocket, the same hub absorbs 4\u20135\u00d7 more")
-    subtitle(fig, 0.915, "One 9.9 MW food-delivery hub (250 trucks/day) at every site that passes the three "
+    subtitle(fig, 0.975, "One 9.9 MW food-delivery hub (250 trucks/day) at every site that passes the three "
                          "site-selection gates, and at today's freight-led site.\nAll of 2025; hourly dispatch "
                          "with perfect foresight, so curtailment and value are upper bounds.")
     notes = "\n".join([
@@ -420,7 +303,7 @@ def fig_headline_table():
         "CAISO's shadow prices; negative = adds to congestion. Local 70\u2013115 kV constraints are not in WECC240.",
         "Adequacy: +0.0004 days/yr on a 0.1 days/yr loss-of-load standard (zonal, the same at every site)."])
     fig.text(0.02, 0.03, notes, fontsize=8, color=TEXT_MUTED, va="bottom", linespacing=1.5)
-    fig.subplots_adjust(top=0.85, bottom=0.15, left=0.03, right=0.97)
+    fig.subplots_adjust(top=0.89, bottom=0.17, left=0.03, right=0.97)
     return fig, "headline_table"
 
 
@@ -431,7 +314,7 @@ if __name__ == "__main__":
     mpl.rcParams.update({"xtick.color": TEXT_MUTED, "ytick.color": TEXT_MUTED,
                          "xtick.labelcolor": TEXT_MUTED, "ytick.labelcolor": TEXT_MUTED,
                          "figure.facecolor": PAPER, "savefig.facecolor": PAPER, "axes.facecolor": PAPER})
-    for make in (fig_screen, fig_relief, fig_storage, fig_tradeoff, fig_value, fig_headline_table, fig_costcases):
+    for make in (fig_relief, fig_screen, fig_headline_table, fig_costcases):
         fig, name = make()
         for p in style.save(fig, FIGS / name):
             print("wrote", p.relative_to(ROOT))
