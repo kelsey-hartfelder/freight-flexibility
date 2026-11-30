@@ -290,6 +290,55 @@ def fig_screen():
     return fig, "site_screen"
 
 
+# ---- 7. what is worth building: the co-optimisation cost cases ---------------------
+def fig_costcases():
+    """Economic battery size and net benefit under three cost cases (stage3_cooptimisation.ipynb)."""
+    cases = [("atb2025", "2025 costs"), ("atb2025_itc", "2025 costs\n+ 30% tax credit"),
+             ("atb2035_itc", "2035 costs\n+ 30% tax credit")]
+    d = pd.read_csv(OUT / "cooptimisation_all_cases.csv")
+    d = d[d.node.isin(SHOW) & d.case.isin([c for c, _ in cases])].copy()
+    for col in ("battery_MW", "battery_MWh", "net_benefit_k$", "solar_MW"):
+        d[col] = d[col].clip(lower=0).round(2)
+    x = np.arange(len(cases))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.6))
+    builders = [n for n in SHOW if d[d.node == n].battery_MWh.max() > 2]     # sites that build a real battery
+    # label offsets (points) for the middle case, so the two labels clear each other and the lines
+    mid = {"battery_MWh": {"AVENAL_6_GN001": ((-10, 4), "right"), "S621AC_7_N001": ((10, -14), "left")},
+           "net_benefit_k$": {"S621AC_7_N001": ((-10, 4), "right"), "AVENAL_6_GN001": ((10, -14), "left")}}
+    for ax, col, ylab in [(axes[0], "battery_MWh", "economic battery size, MWh"),
+                          (axes[1], "net_benefit_k$", "net benefit, \\$k/yr  (after equipment cost)")]:
+        for n in SHOW:
+            v = d[d.node == n].set_index("case").reindex([c for c, _ in cases])[col].fillna(0).to_numpy()
+            if n in builders:
+                c = Q2_COLOUR.get(n, style.INK)
+                ax.plot(x, v, marker="o", ms=7, lw=2.6, color=c, zorder=3)
+                ax.text(x[-1] + 0.08, v[-1], SHORT[n], va="center", fontsize=10, fontweight="bold", color=style.INK)
+                for xi, (cs, _) in zip(x, cases):
+                    r = d[(d.node == n) & (d.case == cs)].iloc[0]
+                    if r[col] > 0.05:
+                        lab = (f"{r.battery_MW + 1e-9:.1f} MW / {r.battery_MWh + 1e-9:.1f} MWh"
+                               if col == "battery_MWh" else f"\\${r[col]:.0f}k")
+                        off, ha = mid[col].get(n, ((0, 9), "center")) if xi == 1 else ((0, 9), "center")
+                        ax.annotate(lab, (xi, r[col]), textcoords="offset points", xytext=off,
+                                    ha=ha, fontsize=8.5, color=style.INK)
+            else:
+                ax.plot(x, v, marker="o", ms=3.5, lw=1.0, color=CONTEXT, zorder=1)
+        ax.text(x[-1] + 0.08, 0, "every other site:\nnone or almost none", va="center", fontsize=9, color=TEXT_MUTED)
+        ax.set_xticks(x, [lab for _, lab in cases], fontsize=9.5)
+        ax.set_xlim(-0.3, len(cases) - 0.2)
+        ax.set_ylabel(ylab, fontsize=10)
+        ax.set_ylim(-0.04 * d[col].max(), d[col].max() * 1.22)
+        ax.grid(axis="y", lw=0.6)
+        tidy(ax, keep_left=True)
+    style.title(fig, 0.02, 0.94, "The siting result holds today; the battery arrives as costs fall")
+    subtitle(fig, 0.905, "Least-cost solar + battery + grid connection for each 9.9 MW hub (NREL ATB, 7% real, "
+                         "all of 2025, perfect foresight). No solar is built in any curtailment pocket in any\n"
+                         "case (the only solar is 0.8 MW at Metcalf with 2035 costs), and no site shrinks its "
+                         "connection voluntarily. San Bernard adds 0.4 MW / 1.1 MWh in 2035.")
+    fig.subplots_adjust(top=0.79, bottom=0.13, left=0.07, right=0.88, wspace=0.42)
+    return fig, "battery_cost_cases"
+
+
 # ---- 6. the headline table: every passing site and the status quo, every test -------
 GROUPS = [("Stage 2 sites", list(Q2)),
           ("Other sites that pass", ["Q526C2_7_N006", "SNBRNRD_6_N001", "TEJON_6_N001"]),
@@ -382,7 +431,7 @@ if __name__ == "__main__":
     mpl.rcParams.update({"xtick.color": TEXT_MUTED, "ytick.color": TEXT_MUTED,
                          "xtick.labelcolor": TEXT_MUTED, "ytick.labelcolor": TEXT_MUTED,
                          "figure.facecolor": PAPER, "savefig.facecolor": PAPER, "axes.facecolor": PAPER})
-    for make in (fig_screen, fig_relief, fig_storage, fig_tradeoff, fig_value, fig_headline_table):
+    for make in (fig_screen, fig_relief, fig_storage, fig_tradeoff, fig_value, fig_headline_table, fig_costcases):
         fig, name = make()
         for p in style.save(fig, FIGS / name):
             print("wrote", p.relative_to(ROOT))

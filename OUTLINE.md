@@ -1217,7 +1217,7 @@ versus outside it.
 - ~~**11/29**~~ — siting vs status quo; scaling against CAISO transmission-induced and economic curtailment; wind-value Ranking B; key lines checked against CAISO binding constraints; N-1 in a constructed midday export hour. **Done.**
 - ~~**11/29**~~ — FAF5 freight flows at each node; demand-based hub size. **Done.**
 - ~~**11/29**~~ — FAF5 freight gate; poster figures; adequacy gate (passes); duty-cycle sensitivity. **Done** (Kelsey).
-- **11/30–12/03** — poster: final results table and headline, layout; mock run-through. PVWatts solar (Alice).
+- **11/30–12/03** — poster layout and mock run-through. Four figures (`figures/poster/`): `relief_study_pockets` (why it works), `site_screen` (where), `headline_table` (what happens), `battery_cost_cases` (what to build); duty-cycle robustness as a one-line callout. PVWatts solar (Alice).
 - **12/4** — poster session, 1:30–2:50 PM.
 
 Every gate has run. What's left is the poster.

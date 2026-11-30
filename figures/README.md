@@ -9,6 +9,8 @@ Each figure is saved three ways: `.svg` (drop into PowerPoint, stays sharp), `.p
 
 ## `poster/` — the poster set
 
+**On the poster (4):** `relief_study_pockets` (why), `site_screen` (where), `headline_table` (what happens), `battery_cost_cases` (what to build). The rest are for the report or a handout.
+
 Made by `analysis/poster_figures.py` from the saved results; it re-solves nothing.
 Shows only nodes that pass all three site-selection gates (`site_selection.csv`), economic or outage-report,
 plus the status-quo site. The three Stage 2 sites — Avenal, Westlands, Adobe Solar —
@@ -22,6 +24,7 @@ are highlighted. Change the gates, re-run `site_selection.ipynb`, re-run the scr
 | `connection_tradeoff` | Curtailment absorbed as the grid connection is capped from 9.9 to 6 MW |
 | `battery_value` | Bill saving from a 6 MW / 18 MWh battery, split into congestion and energy |
 | `headline_table` | Every passing site and Metcalf on every test: relief, trucks needed, curtailment absorbed, battery value before cost, relief value on CAISO-binding lines, N-1. Data: `data/processed/poster_headline_table.csv` |
+| `battery_cost_cases` | The co-optimisation's economic battery size and net benefit under 2025 costs, 2025 + 30% tax credit, and 2035 + credit: only Avenal and Adobe Solar build one, growing as costs fall; no solar in any pocket |
 
 ## Full record
 
