@@ -72,7 +72,8 @@ def tidy(ax, keep_left=False):
 
 
 def subtitle(fig, y, text):
-    fig.text(0.02, y, text, fontsize=9.5, color=TEXT_MUTED, va="top", linespacing=1.4)
+    """Explanatory note at the bottom of the figure; y is the baseline of its last line."""
+    fig.text(0.02, y, text, fontsize=9.5, color=TEXT_MUTED, va="bottom", linespacing=1.4)
 
 
 # ---- 1. relief on the study pockets --------------------------------------------
@@ -112,10 +113,10 @@ def fig_relief():
         ax.tick_params(axis="y", length=0)
         ax.grid(axis="x", lw=0.6)
         tidy(ax)
-    subtitle(fig, 0.975, "Each panel holds one pocket's export corridor fixed and moves the 9.9 MW hub. "
+    subtitle(fig, 0.025, "Each panel holds one pocket's export corridor fixed and moves the 9.9 MW hub. "
                          "Sand = the hub inside that pocket.\nWECC240 DC shift factors, distributed slack. "
                          "Relief rises as the line count falls, so read down a panel, not across.")
-    fig.subplots_adjust(top=0.84, bottom=0.08, left=0.11, right=0.98, hspace=0.6, wspace=0.38)
+    fig.subplots_adjust(top=0.94, bottom=0.2, left=0.11, right=0.98, hspace=0.6, wspace=0.38)
     return fig, "relief_study_pockets"
 
 
@@ -168,10 +169,10 @@ def fig_screen():
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="x", lw=0.6)
     tidy(ax)
-    subtitle(fig, 0.975, "Sand: passes all three gates — the hub relieves its pocket's export lines, the "
+    subtitle(fig, 0.025, "Sand: passes all three gates — the hub relieves its pocket's export lines, the "
                         "bus mapping is supported by CAISO prices,\nand enough trucks pass that a 9.9 MW "
                         "hub needs at most 10% of them (FHWA FAF5). Grey: fails a gate.")
-    fig.subplots_adjust(top=0.87, bottom=0.09, left=0.14, right=0.98)
+    fig.subplots_adjust(top=0.98, bottom=0.21, left=0.14, right=0.98)
     return fig, "site_screen"
 
 
@@ -215,11 +216,11 @@ def fig_costcases():
         ax.set_ylim(-0.04 * d[col].max(), d[col].max() * 1.22)
         ax.grid(axis="y", lw=0.6)
         tidy(ax, keep_left=True)
-    subtitle(fig, 0.975, "Least-cost solar + battery + grid connection for each 9.9 MW hub (NREL ATB, 7% real, "
+    subtitle(fig, 0.025, "Least-cost solar + battery + grid connection for each 9.9 MW hub (NREL ATB, 7% real, "
                          "all of 2025, perfect foresight). No solar is built in any curtailment pocket in any\n"
                          "case (the only solar is 0.8 MW at Metcalf with 2035 costs), and no site shrinks its "
                          "connection voluntarily. San Bernard adds 0.4 MW / 1.1 MWh in 2035.")
-    fig.subplots_adjust(top=0.86, bottom=0.12, left=0.07, right=0.88, wspace=0.38)
+    fig.subplots_adjust(top=0.97, bottom=0.25, left=0.07, right=0.88, wspace=0.38)
     return fig, "battery_cost_cases"
 
 
@@ -290,7 +291,7 @@ def fig_headline_table():
                 ax.text(xi + (0 if xi < 0.3 else 0.07), y, txt, ha="left" if xi < 0.3 else "right",
                         va="center", fontsize=10, color=style.INK, fontweight=bold)
         ax.plot([0, 1], [y + 0.45, y + 0.45], color=style.LINE, lw=0.8)
-    subtitle(fig, 0.975, "One 9.9 MW food-delivery hub (250 trucks/day) at every site that passes the three "
+    subtitle(fig, 0.17, "One 9.9 MW food-delivery hub (250 trucks/day) at every site that passes the three "
                          "site-selection gates, and at today's freight-led site.\nAll of 2025; hourly dispatch "
                          "with perfect foresight, so curtailment and value are upper bounds.")
     notes = "\n".join([
@@ -303,7 +304,7 @@ def fig_headline_table():
         "CAISO's shadow prices; negative = adds to congestion. Local 70\u2013115 kV constraints are not in WECC240.",
         "Adequacy: +0.0004 days/yr on a 0.1 days/yr loss-of-load standard (zonal, the same at every site)."])
     fig.text(0.02, 0.03, notes, fontsize=8, color=TEXT_MUTED, va="bottom", linespacing=1.5)
-    fig.subplots_adjust(top=0.89, bottom=0.17, left=0.03, right=0.97)
+    fig.subplots_adjust(top=0.98, bottom=0.25, left=0.03, right=0.97)
     return fig, "headline_table"
 
 
